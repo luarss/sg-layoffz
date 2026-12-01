@@ -2,6 +2,7 @@ import * as readline from 'node:readline';
 import { readCsv, writeCsv, appendCsv } from '../src/lib/csv';
 import { LayoffEntry, ReviewEntry, INDUSTRIES } from '../src/lib/types';
 import { validateCsv } from './validate';
+import { EntryStatus, entryStatusMachine } from '../src/lib/entryStatus';
 
 const REVIEW_QUEUE = 'review-queue.csv';
 const LAYOFFS_CSV = 'layoffs.csv';
@@ -77,8 +78,8 @@ async function editEntry(
     { key: 'notes', label: 'Notes' },
     {
       key: 'status',
-      label: 'Status (rumored/confirmed/reference)',
-      validate: (v: string) => ['rumored', 'confirmed', 'reference'].includes(v),
+      label: `Status (${entryStatusMachine.entryStates.join('/')})`,
+      validate: (v: string) => entryStatusMachine.entryStates.includes(v as EntryStatus),
     },
     { key: 'event_id', label: 'Event id (kebab-case)' },
   ];

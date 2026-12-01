@@ -14,6 +14,7 @@ import { LayoffEntry } from '../src/lib/types';
 import { ProviderConfig, getProviderChain, callJsonWithChain, describeChain } from './llm-provider';
 import { SYSTEM_PROMPT, buildUserPrompt, parseModelVerdict, type ModelVerdict } from './llm-prompt';
 import { VAGUE_COMPANY, HEDGE_NOTES } from './validate';
+import { isAcceptVerdict } from '../src/lib/verdict';
 
 // An accept-set row whose own company name is a generic placeholder, or whose
 // notes hedge while marked confirmed, fails the project's own integrity checks —
@@ -270,7 +271,7 @@ async function runGolden(): Promise<void> {
   }
   console.log('\n');
 
-  const accepts = (verdict: string) => verdict === 'confirmed' || verdict === 'rumored';
+  const accepts = isAcceptVerdict;
 
   // ---- core metrics ----
   const verdictCorrect = results.filter((r) => r.v.verdict === r.c.expected_verdict).length;
@@ -426,7 +427,7 @@ async function main() {
 
   async function run(entry: LayoffEntry, groundTruth: 'accept' | 'reject', category: string) {
     const verdict = await evaluateEntry(chain, entry);
-    const llmAccepts = verdict.verdict === 'confirmed' || verdict.verdict === 'rumored';
+    const llmAccepts = isAcceptVerdict(verdict.verdict);
     const correct = groundTruth === 'accept' ? llmAccepts : !llmAccepts;
     results.push({ entry, groundTruth, category, verdict, correct });
     done++;
@@ -488,8 +489,7 @@ async function main() {
   const tierRows = results.filter(
     (r) =>
       r.groundTruth === 'accept' &&
-      (r.entry.status === 'confirmed' || r.entry.status === 'rumored') &&
-      (r.verdict.verdict === 'confirmed' || r.verdict.verdict === 'rumored')
+      isAcceptVerdict(r.entry.status) && isAcceptVerdict(r.verdict.verdict)
   );
   const tierMatch = tierRows.filter((r) => r.entry.status === r.verdict.verdict).length;
   const overConfident = tierRows.filter(

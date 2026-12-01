@@ -9,6 +9,7 @@
 // label contract regardless of which provider answered.
 import { z } from 'zod';
 import { INDUSTRIES } from './types';
+import { defineMachine } from './stateMachine';
 
 export const VERDICTS = ['confirmed', 'rumored', 'rejected', 'needs_review'] as const;
 export const CONFIDENCES = ['high', 'medium', 'low'] as const;
@@ -17,6 +18,43 @@ export const CONFIDENCES = ['high', 'medium', 'low'] as const;
 export const SCOPES = ['singapore', 'partial', 'global', 'unknown'] as const;
 
 export type Verdict = (typeof VERDICTS)[number];
+export type AcceptVerdict = Extract<Verdict, 'confirmed' | 'rumored'>;
+
+export const CANDIDATE_STATES = ['queued', 'accepted', 'rejected', 'published', 'discarded'] as const;
+export type CandidateState = (typeof CANDIDATE_STATES)[number];
+export type CandidateEvent = Verdict | 'commit' | 'hold_back';
+
+export const candidateMachine = defineMachine<CandidateState, CandidateEvent>({
+  name: 'triage-candidate',
+  description:
+    'Lifecycle of a scraped candidate. queued = data/review-queue.csv, published = data/layoffs.csv, ' +
+    'discarded = data/rejected.csv. A verdict stages the row as accepted or rejected; the integrity ' +
+    'screen then commits it or holds it back into the queue for manual review.',
+  entryStates: ['queued'],
+  transitions: {
+    queued: {
+      confirmed: 'accepted',
+      rumored: 'accepted',
+      rejected: 'rejected',
+      needs_review: 'queued',
+    },
+    accepted: { commit: 'published', hold_back: 'queued' },
+    rejected: { commit: 'discarded', hold_back: 'queued' },
+    published: {},
+    discarded: {},
+  },
+});
+
+export type TriageOutcome = Extract<CandidateState, 'queued' | 'accepted' | 'rejected'>;
+
+export function triageOutcome(verdict: unknown): TriageOutcome {
+  const staged = candidateMachine.next('queued', verdict);
+  return staged === 'accepted' || staged === 'rejected' ? staged : 'queued';
+}
+
+export function isAcceptVerdict(verdict: unknown): verdict is AcceptVerdict {
+  return triageOutcome(verdict) === 'accepted';
+}
 export type Confidence = (typeof CONFIDENCES)[number];
 export type Scope = (typeof SCOPES)[number];
 

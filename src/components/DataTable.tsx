@@ -12,6 +12,7 @@ import {
 import { Fragment, useMemo, useState } from 'react';
 import { LayoffEntry } from '@/lib/types';
 import { safeHttpUrl } from '@/lib/safeUrl';
+import StatusBadge from './StatusBadge';
 
 import {
   GroupedEventEntry,
@@ -173,16 +174,7 @@ function buildColumns(
     {
       accessorKey: 'status',
       header: 'Status',
-      cell: (info) => {
-        const s = info.getValue<string>();
-        const cls =
-          s === 'confirmed'
-            ? 'status-badge status-confirmed'
-            : s === 'reference'
-            ? 'status-badge status-reference'
-            : 'status-badge status-rumored';
-        return <span className={cls}>{s}</span>;
-      },
+      cell: (info) => <StatusBadge status={info.getValue<string>()} />,
     },
     {
       accessorKey: 'source_link',
@@ -382,17 +374,7 @@ export default function DataTable({ entries }: DataTableProps) {
                                     )}
                                   </td>
                                   <td className="px-3 py-2 whitespace-nowrap">
-                                    <span
-                                      className={`status-badge text-[10px] ${
-                                        fu.status === 'confirmed'
-                                          ? 'status-confirmed'
-                                          : fu.status === 'reference'
-                                          ? 'status-reference'
-                                          : 'status-rumored'
-                                      }`}
-                                    >
-                                      {fu.status}
-                                    </span>
+                                    <StatusBadge status={fu.status} className="text-[10px]" />
                                   </td>
                                   <td className="px-3 py-2 whitespace-nowrap">
                                     <a

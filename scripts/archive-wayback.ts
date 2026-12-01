@@ -101,7 +101,7 @@ interface SpnStatusResponse {
   exception?: string;
 }
 
-class RateLimited extends Error {
+export class RateLimited extends Error {
   retryAfterMs: number;
   constructor(message: string, retryAfterMs: number) {
     super(message);
@@ -200,6 +200,85 @@ async function checkAvailability(url: string): Promise<{ timestamp: string } | n
   return null;
 }
 
+const MAX_ATTEMPTS = 4;
+const NETWORK_RETRY_WAIT_MS = 10_000;
+const TRANSIENT_NETWORK_CODES = new Set(['ECONNRESET', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET', 'ETIMEDOUT']);
+const SNAPSHOT_EXISTS = /same snapshot had been made|You can make new capture of this URL after/i;
+
+export type ArchiveOutcome =
+  | { kind: 'archived'; timestamp: string }
+  | { kind: 'failed'; reason: string };
+
+export type FailurePlan =
+  | { kind: 'retry'; waitMs: number; notice: string }
+  | { kind: 'give-up'; reason: string };
+
+function errorCause(err: unknown): { code?: string; message?: string } | undefined {
+  return err instanceof Error ? (err.cause as { code?: string; message?: string } | undefined) : undefined;
+}
+
+function failureReason(err: unknown): string {
+  const message = err instanceof Error ? err.message : String(err);
+  const cause = errorCause(err);
+  return cause ? `${message} (cause: ${cause.code || cause.message || String(cause)})` : message;
+}
+
+export function planAfterFailure(err: unknown, attempt: number, maxAttempts = MAX_ATTEMPTS): FailurePlan {
+  const attemptsLeft = attempt < maxAttempts;
+  if (err instanceof RateLimited) {
+    if (!attemptsLeft) return { kind: 'give-up', reason: `${err.message} (still rate limited after ${maxAttempts} attempts)` };
+    return {
+      kind: 'retry',
+      waitMs: err.retryAfterMs,
+      notice: `  ⏸ rate limited; sleeping ${Math.round(err.retryAfterMs / 1000)}s (attempt ${attempt}/${maxAttempts})`,
+    };
+  }
+  const code = errorCause(err)?.code;
+  if (attemptsLeft && code && TRANSIENT_NETWORK_CODES.has(code)) {
+    return {
+      kind: 'retry',
+      waitMs: NETWORK_RETRY_WAIT_MS,
+      notice: `  ↻ network error (${code}); retry ${attempt}/${maxAttempts} in ${NETWORK_RETRY_WAIT_MS / 1000}s`,
+    };
+  }
+  return { kind: 'give-up', reason: failureReason(err) };
+}
+
+async function captureSnapshot(url: string, auth: string): Promise<string> {
+  try {
+    const submit = await submitSave(url, auth);
+    if (!submit.job_id) {
+      const reason = submit.message || submit.status_ext || submit.status || JSON.stringify(submit);
+      throw new Error(`no job_id: ${reason}`);
+    }
+    const status = await pollStatus(submit.job_id, auth);
+    if (status.status !== 'success' || !status.timestamp) {
+      throw new Error(`job ${submit.job_id} ${status.status}: ${status.message || status.status_ext || status.exception || ''}`);
+    }
+    return status.timestamp;
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (!SNAPSHOT_EXISTS.test(message)) throw err;
+    const existing = await checkAvailability(url);
+    if (!existing) throw err;
+    console.log(`  ↩ reusing existing snapshot (${existing.timestamp})`);
+    return existing.timestamp;
+  }
+}
+
+async function archiveWithRetries(url: string, auth: string): Promise<ArchiveOutcome> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return { kind: 'archived', timestamp: await captureSnapshot(url, auth) };
+    } catch (err) {
+      const plan = planAfterFailure(err, attempt);
+      if (plan.kind === 'give-up') return { kind: 'failed', reason: plan.reason };
+      console.warn(plan.notice);
+      await sleep(plan.waitMs);
+    }
+  }
+}
+
 async function main() {
   loadDotEnv();
   const args = parseArgs();
@@ -245,67 +324,23 @@ async function main() {
     const label = `[${n + 1}/${slice.length}] row ${rowIdx + 2} ${entry.company}`;
     process.stdout.write(`${label} -> submitting…\n`);
 
-    let succeeded = false;
-    for (let attempt = 1; attempt <= 4 && !succeeded; attempt++) {
-      try {
-        let timestamp: string | null = null;
-        try {
-          const submit = await submitSave(url, auth);
-          if (!submit.job_id) {
-            const reason = submit.message || submit.status_ext || submit.status || JSON.stringify(submit);
-            throw new Error(`no job_id: ${reason}`);
-          }
-          const status = await pollStatus(submit.job_id, auth);
-          if (status.status !== 'success' || !status.timestamp) {
-            throw new Error(`job ${submit.job_id} ${status.status}: ${status.message || status.status_ext || status.exception || ''}`);
-          }
-          timestamp = status.timestamp;
-        } catch (subErr) {
-          const msg = subErr instanceof Error ? subErr.message : String(subErr);
-          // SPN refuses to recapture URLs snapshotted recently — fall back to the existing snapshot.
-          if (/same snapshot had been made|You can make new capture of this URL after/i.test(msg)) {
-            const existing = await checkAvailability(url);
-            if (!existing) throw subErr;
-            console.log(`  ↩ reusing existing snapshot (${existing.timestamp})`);
-            timestamp = existing.timestamp;
-          } else {
-            throw subErr;
-          }
-        }
-
-        // Build the permalink from the URL we submitted, NOT from SPN's
-        // returned original_url — some sites (e.g. straitstimes.com) redirect
-        // to an unrelated article, and the snapshot itself is keyed on the
-        // submitted URL anyway.
-        const newUrl = waybackUrl(timestamp!, url);
-        console.log(`  ✔ ${newUrl}`);
-        if (!args.dryRun) {
-          entries[rowIdx].source_link = newUrl;
-          writeCsv(args.file, entries as LayoffEntry[]);
-        }
-        changed++;
-        succeeded = true;
-      } catch (err) {
-        if (err instanceof RateLimited) {
-          const wait = err.retryAfterMs;
-          console.warn(`  ⏸ rate limited; sleeping ${Math.round(wait / 1000)}s (attempt ${attempt}/4)`);
-          await sleep(wait);
-          continue;
-        }
-        // Transient network errors — short backoff and retry
-        const code = err instanceof Error ? (err as any).cause?.code : undefined;
-        if (attempt < 4 && (code === 'ECONNRESET' || code === 'UND_ERR_CONNECT_TIMEOUT' || code === 'UND_ERR_SOCKET' || code === 'ETIMEDOUT')) {
-          console.warn(`  ↻ network error (${code}); retry ${attempt}/4 in 10s`);
-          await sleep(10_000);
-          continue;
-        }
-        const cause = err instanceof Error && (err as any).cause ? ` (cause: ${(err as any).cause?.code || (err as any).cause?.message || String((err as any).cause)})` : '';
-        const reason = (err instanceof Error ? err.message : String(err)) + cause;
-        console.error(`  ✗ ${reason}`);
-        failures.push({ row: rowIdx + 2, url, reason });
-        failed++;
-        break;
+    const outcome = await archiveWithRetries(url, auth);
+    if (outcome.kind === 'archived') {
+      // Build the permalink from the URL we submitted, NOT from SPN's
+      // returned original_url — some sites (e.g. straitstimes.com) redirect
+      // to an unrelated article, and the snapshot itself is keyed on the
+      // submitted URL anyway.
+      const newUrl = waybackUrl(outcome.timestamp, url);
+      console.log(`  ✔ ${newUrl}`);
+      if (!args.dryRun) {
+        entries[rowIdx].source_link = newUrl;
+        writeCsv(args.file, entries as LayoffEntry[]);
       }
+      changed++;
+    } else {
+      console.error(`  ✗ ${outcome.reason}`);
+      failures.push({ row: rowIdx + 2, url, reason: outcome.reason });
+      failed++;
     }
 
     if (n < slice.length - 1) await sleep(pacingMs);
@@ -318,7 +353,9 @@ async function main() {
   }
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (process.argv[1] && process.argv[1].endsWith('archive-wayback.ts')) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

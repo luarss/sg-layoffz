@@ -13,13 +13,9 @@
 
 import { readCsv, readCsvRaw, writeCsvRaw, CsvRow } from '../src/lib/csv';
 import { LayoffEntry } from '../src/lib/types';
-import { RecheckStatus } from './rumor-recheck';
+import { entryStatusMachine } from '../src/lib/entryStatus';
 import { companyKey } from './normalize';
 import { analyzeDataset, newWarnings, readDistinctEventPairs, IntegrityWarning } from './validate';
-
-// The verdicts that actually mutate a row's status. "still-rumored" is intentionally
-// excluded — it means "leave the row as-is".
-const APPLIED_STATUSES: RecheckStatus[] = ['confirmed', 'denied', 'expired'];
 
 export interface RecheckResult {
   company: string;
@@ -41,6 +37,7 @@ export interface ApplyOutcome {
   patched: number;
   skipped: number;
   unmatched: RecheckResult[];
+  refused: RecheckResult[];
   changes: AppliedChange[];
 }
 
@@ -63,6 +60,11 @@ function appendEvidence(notes: unknown, url: string): string {
   return base ? `${base} | Evidence: ${url}` : `Evidence: ${url}`;
 }
 
+function leavesRumorOpen(outcome: string): boolean {
+  const target = entryStatusMachine.next('rumored', outcome);
+  return target === null || target === 'rumored';
+}
+
 // Pure application logic: given the current layoffs rows and the recheck results,
 // return a new row set with statuses patched and evidence appended. Rows are matched by
 // (company, date_announced), comparing companies by companyKey; each row is patched by at
@@ -82,28 +84,37 @@ export function applyResults(rows: CsvRow[], results: RecheckResult[]): ApplyOut
   let patched = 0;
   let skipped = 0;
   const unmatched: RecheckResult[] = [];
+  const refused: RecheckResult[] = [];
   const changes: AppliedChange[] = [];
 
   for (const result of results) {
-    if (!APPLIED_STATUSES.includes(result.new_status as RecheckStatus)) {
+    if (leavesRumorOpen(result.new_status)) {
       skipped++;
       continue;
     }
-    const rowIndex = index.get(lookupKey(result.company, result.date_announced))?.find((i) => !claimed.has(i));
-    if (rowIndex === undefined) {
+    const available = (index.get(lookupKey(result.company, result.date_announced)) ?? []).filter(
+      (i) => !claimed.has(i)
+    );
+    if (available.length === 0) {
       unmatched.push(result);
+      continue;
+    }
+    const rowIndex = available.find(
+      (i) => entryStatusMachine.next(rows[i].status, result.new_status) !== null
+    );
+    if (rowIndex === undefined) {
+      refused.push(result);
       continue;
     }
     claimed.add(rowIndex);
     const row = rows[rowIndex];
     changes.push({ rowIndex, result, previousStatus: row.status, previousNotes: row.notes });
-    // Change ONLY the status field; append evidence to notes.
-    row.status = result.new_status;
+    row.status = entryStatusMachine.next(row.status, result.new_status);
     row.notes = appendEvidence(row.notes, result.evidence_url);
     patched++;
   }
 
-  return { rows, patched, skipped, unmatched, changes };
+  return { rows, patched, skipped, unmatched, refused, changes };
 }
 
 function changesImplicatedBy(changes: AppliedChange[], warnings: IntegrityWarning[]): AppliedChange[] {
@@ -177,6 +188,10 @@ function main() {
   console.log(`  unmatched : ${outcome.unmatched.length}`);
   for (const u of outcome.unmatched) {
     console.log(`    ! no layoffs.csv row for ${u.company} @ ${u.date_announced}`);
+  }
+  console.log(`  refused   : ${outcome.refused.length} (row is no longer rumored)`);
+  for (const r of outcome.refused) {
+    console.log(`    ! ${r.company} @ ${r.date_announced} cannot move to ${r.new_status}`);
   }
   console.log(`  held back : ${outcome.heldBack.length} (would add integrity warnings)`);
   for (const held of outcome.heldBack) {

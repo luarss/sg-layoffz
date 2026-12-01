@@ -216,6 +216,31 @@ describe('applyResults — patches layoffs rows defensively', () => {
   });
 });
 
+describe('applyResults — only rumored rows may change status', () => {
+  it('patches the rumored row when a confirmed row shares its (company, date)', () => {
+    const rows: CsvRow[] = [
+      { company: 'Acme', date_announced: '2026-06-01', status: 'confirmed', notes: 'official' },
+      { company: 'Acme', date_announced: '2026-06-01', status: 'rumored', notes: 'talk' },
+    ];
+    const { rows: out, patched } = applyResults(rows, [
+      { company: 'Acme', date_announced: '2026-06-01', new_status: 'expired', evidence_url: '' },
+    ]);
+    expect(patched).toBe(1);
+    expect(out.map((r) => r.status)).toEqual(['confirmed', 'expired']);
+  });
+
+  it('refuses to move a row that is no longer rumored', () => {
+    const rows: CsvRow[] = [{ company: 'Acme', date_announced: '2026-06-01', status: 'confirmed', notes: 'official' }];
+    const { rows: out, patched, refused, unmatched } = applyResults(rows, [
+      { company: 'Acme', date_announced: '2026-06-01', new_status: 'expired', evidence_url: 'https://x' },
+    ]);
+    expect(patched).toBe(0);
+    expect(unmatched).toHaveLength(0);
+    expect(refused).toHaveLength(1);
+    expect(out[0]).toMatchObject({ status: 'confirmed', notes: 'official' });
+  });
+});
+
 describe('applyResultsSafely — holds back changes that add integrity warnings', () => {
   function baseRows(): CsvRow[] {
     return [

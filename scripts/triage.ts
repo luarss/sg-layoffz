@@ -17,6 +17,7 @@ import {
   type ClusterNode,
 } from './cluster';
 import { checkIntegrity } from './validate';
+import { Verdict, isAcceptVerdict, triageOutcome } from '../src/lib/verdict';
 
 type ResolvedRow = {
   company: string;
@@ -32,8 +33,6 @@ type ResolvedRow = {
   event_id: string;
   canonical_url: string;
 };
-
-type Verdict = 'confirmed' | 'rumored' | 'rejected' | 'queue';
 
 // Manual override map: keyed by row index in the resolved JSON file (0-based).
 // Use this when a row needs a verdict, a curated company name, a different
@@ -350,7 +349,7 @@ function preClassify(row: ResolvedRow, idx: number): PreClassification {
   }
 
   return {
-    verdict: 'queue',
+    verdict: 'needs_review',
     override: {},
     reason: 'Unclassified — kept in review queue for manual triage',
     eventRuleMatched: false,
@@ -375,10 +374,7 @@ function toLayoffEntry(row: ResolvedRow, verdict: Verdict, override: Override): 
     industry: finalIndustry,
     source_link: row.canonical_url || row.source_link,
     notes: override.notes ?? row.notes ?? '',
-    status:
-      verdict === 'rejected' || verdict === 'queue'
-        ? ((row.status as LayoffEntry['status']) || 'rumored')
-        : (verdict as LayoffEntry['status']),
+    status: isAcceptVerdict(verdict) ? verdict : (row.status as LayoffEntry['status']) || 'rumored',
     event_id,
   };
 }
@@ -452,7 +448,7 @@ function main() {
   // window didn't align), keep only the first.
   const seenMonthKey = new Set<string>();
   for (let i = 0; i < rows.length; i++) {
-    if (finalVerdict[i] !== 'confirmed' && finalVerdict[i] !== 'rumored') continue;
+    if (!isAcceptVerdict(finalVerdict[i])) continue;
     const company = finalOverride[i].company || rows[i].company;
     const date = finalOverride[i].date_announced || rows[i].date_announced || '';
     if (!company || !date) continue;
@@ -477,7 +473,7 @@ function main() {
     const verdict = finalVerdict[idx];
     const override = finalOverride[idx];
     const reason = finalReason[idx];
-    if (verdict === 'queue') {
+    if (triageOutcome(verdict) === 'queued') {
       queued.push(row);
       summary.push({ idx, verdict, company: override.company || row.company, reason });
       return;

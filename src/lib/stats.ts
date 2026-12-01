@@ -1,5 +1,6 @@
 import { LayoffEntry, AggregateStats } from './types';
 import { getEventKey, rollupEvent } from './groupEvents';
+import { EntryStatus } from './entryStatus';
 
 // An "event" is a set of rows sharing an event_id. Multiple rows are follow-up
 // coverage of one layoff event, so all aggregation happens per event, never per row:
@@ -10,6 +11,7 @@ import { getEventKey, rollupEvent } from './groupEvents';
 //   - an event is bucketed (month / industry) by its EARLIEST row's date_announced
 interface EventAgg {
   eventId: string;
+  status: EntryStatus;
   confirmed: boolean;
   jobsSg: number | null; // max jobs_cut_sg across rows, null if none disclosed
   earliestDate: string; // earliest date_announced among rows
@@ -29,7 +31,7 @@ function buildEvents(entries: LayoffEntry[]): EventAgg[] {
 
   const events: EventAgg[] = [];
   for (const [eventId, rows] of map) {
-    const { confirmed, maxJobsSg: jobsSg } = rollupEvent(rows);
+    const { status, confirmed, maxJobsSg: jobsSg } = rollupEvent(rows);
 
     const sortedByAnnounced = [...rows].sort((a, b) =>
       String(a.date_announced).localeCompare(String(b.date_announced))
@@ -42,6 +44,7 @@ function buildEvents(entries: LayoffEntry[]): EventAgg[] {
 
     events.push({
       eventId,
+      status,
       confirmed,
       jobsSg,
       earliestDate,
@@ -56,7 +59,7 @@ function buildEvents(entries: LayoffEntry[]): EventAgg[] {
 export function computeStats(entries: LayoffEntry[]): AggregateStats {
   const events = buildEvents(entries);
   const confirmedEvents = events.filter((e) => e.confirmed);
-  const rumoredEvents = events.filter((e) => !e.confirmed);
+  const rumoredEvents = events.filter((e) => e.status === 'rumored');
 
   // Total SG jobs cut = sum over confirmed EVENTS of the event's SG headcount.
   const totalJobsCut = confirmedEvents.reduce((sum, e) => sum + (e.jobsSg ?? 0), 0);

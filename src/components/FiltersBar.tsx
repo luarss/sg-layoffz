@@ -1,52 +1,21 @@
 'use client';
 
-import { LayoffEntry, INDUSTRIES } from '@/lib/types';
-
-export interface Filters {
-  search: string;
-  industry: string;
-  status: string;
-  year: string;
-  range: string;
-}
-
-export const EMPTY_FILTERS: Filters = {
-  search: '',
-  industry: 'all',
-  status: 'all',
-  year: 'all',
-  range: 'all',
-};
+import { INDUSTRIES } from '@/lib/types';
+import { ENTRY_STATUS_LABELS, EntryStatus } from '@/lib/entryStatus';
+import { Filters, decodeStatusFilter } from '@/lib/filters';
+import PeriodSelect from './PeriodSelect';
 
 interface FiltersBarProps {
   filters: Filters;
+  years: number[];
+  statuses: EntryStatus[];
   onChange: (next: Filters) => void;
 }
 
-export function applyFilters(entries: LayoffEntry[], filters: Filters): LayoffEntry[] {
-  const search = filters.search.trim().toLowerCase();
-  const months = filters.range !== 'all' ? parseInt(filters.range, 10) : null;
-  const now = new Date();
-  const rangeCutoff =
-    months !== null ? new Date(now.getFullYear(), now.getMonth() - months, 1) : null;
+const SELECT_CLASS =
+  'px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700 focus:border-transparent';
 
-  return entries.filter((e) => {
-    if (search) {
-      const hit =
-        e.company.toLowerCase().includes(search) ||
-        e.industry.toLowerCase().includes(search) ||
-        (e.notes && e.notes.toLowerCase().includes(search));
-      if (!hit) return false;
-    }
-    if (filters.industry !== 'all' && e.industry !== filters.industry) return false;
-    if (filters.status !== 'all' && e.status !== filters.status) return false;
-    if (filters.year !== 'all' && !e.date_announced.startsWith(`${filters.year}-`)) return false;
-    if (rangeCutoff && new Date(e.date_announced) < rangeCutoff) return false;
-    return true;
-  });
-}
-
-export default function FiltersBar({ filters, onChange }: FiltersBarProps) {
+export default function FiltersBar({ filters, years, statuses, onChange }: FiltersBarProps) {
   function update<K extends keyof Filters>(key: K, value: Filters[K]) {
     onChange({ ...filters, [key]: value });
   }
@@ -66,7 +35,7 @@ export default function FiltersBar({ filters, onChange }: FiltersBarProps) {
         value={filters.industry}
         aria-label="Filter by industry"
         onChange={(e) => update('industry', e.target.value)}
-        className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700 focus:border-transparent"
+        className={SELECT_CLASS}
       >
         <option value="all">All Industries</option>
         {INDUSTRIES.map((ind) => (
@@ -79,25 +48,23 @@ export default function FiltersBar({ filters, onChange }: FiltersBarProps) {
       <select
         value={filters.status}
         aria-label="Filter by status"
-        onChange={(e) => update('status', e.target.value)}
-        className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700 focus:border-transparent"
+        onChange={(e) => update('status', decodeStatusFilter(e.target.value))}
+        className={SELECT_CLASS}
       >
         <option value="all">All Status</option>
-        <option value="confirmed">Confirmed</option>
-        <option value="rumored">Rumored</option>
+        {statuses.map((status) => (
+          <option key={status} value={status}>
+            {ENTRY_STATUS_LABELS[status]}
+          </option>
+        ))}
       </select>
 
-      <select
-        value={filters.range}
-        aria-label="Filter by time range"
-        onChange={(e) => update('range', e.target.value)}
-        className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-700 focus:border-transparent"
-      >
-        <option value="all">All Time</option>
-        <option value="6">Past 6 Months</option>
-        <option value="12">Past 12 Months</option>
-        <option value="24">Past 2 Years</option>
-      </select>
+      <PeriodSelect
+        period={filters.period}
+        years={years}
+        onChange={(period) => update('period', period)}
+        className={SELECT_CLASS}
+      />
     </div>
   );
 }

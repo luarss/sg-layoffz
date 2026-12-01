@@ -1,5 +1,6 @@
 import { LayoffEntry } from './types';
 import { rowQualityScore } from './rowQuality';
+import { EntryStatus, countsAsConfirmed, rollupStatus } from './entryStatus';
 
 export interface GroupedEventEntry extends LayoffEntry {
   eventId: string;
@@ -15,6 +16,7 @@ export function getEventKey(entry: LayoffEntry, index: number): string {
 }
 
 export interface EventRollup {
+  status: EntryStatus;
   confirmed: boolean;
   maxJobsSg: number | null;
   maxJobsGlobal: number | null;
@@ -26,8 +28,10 @@ function maxOrNull(values: (number | null)[]): number | null {
 }
 
 export function rollupEvent(rows: LayoffEntry[]): EventRollup {
+  const status = rollupStatus(rows.map((r) => r.status));
   return {
-    confirmed: rows.some((r) => r.status === 'confirmed' || r.status === 'reference'),
+    status,
+    confirmed: countsAsConfirmed(status),
     maxJobsSg: maxOrNull(rows.map((r) => r.jobs_cut_sg)),
     maxJobsGlobal: maxOrNull(rows.map((r) => r.jobs_cut_global)),
   };
@@ -68,16 +72,12 @@ export function groupEntriesByEvent(entries: LayoffEntry[]): GroupedEventEntry[]
     const sorted = [...rows].sort(compareCanonical);
     const primary = sorted[0];
     const followUps = sorted.slice(1);
-    const { confirmed, maxJobsSg, maxJobsGlobal } = rollupEvent(rows);
+    const { status, maxJobsSg, maxJobsGlobal } = rollupEvent(rows);
 
     result.push({
       ...primary,
       eventId,
-      status: confirmed
-        ? primary.status === 'confirmed' || primary.status === 'reference'
-          ? primary.status
-          : 'confirmed'
-        : primary.status,
+      status: countsAsConfirmed(primary.status) ? primary.status : status,
       jobs_cut_sg: primary.jobs_cut_sg ?? maxJobsSg,
       jobs_cut_global: primary.jobs_cut_global ?? maxJobsGlobal,
       followUps,

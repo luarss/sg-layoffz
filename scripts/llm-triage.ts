@@ -16,6 +16,7 @@ import { readCsv, appendCsv, writeCsv } from '../src/lib/csv';
 import { LayoffEntry } from '../src/lib/types';
 import { companyKey, eventIdFor } from './normalize';
 import { todayIso } from '../src/lib/dates';
+import { isAcceptVerdict, triageOutcome } from '../src/lib/verdict';
 import { ProviderConfig, getProviderChain, callJsonWithChain, describeChain } from './llm-provider';
 import {
   SYSTEM_PROMPT,
@@ -308,17 +309,16 @@ async function main() {
         industry: verdict.industry,
         source_link: entry.source_link,
         notes: verdict.notes,
-        status: (verdict.verdict === 'confirmed' || verdict.verdict === 'rumored')
-          ? verdict.verdict
-          : (entry.status as LayoffEntry['status']) || 'rumored',
+        status: isAcceptVerdict(verdict.verdict) ? verdict.verdict : entry.status || 'rumored',
         event_id: verdict.event_id || entry.event_id || eventIdFor(verdict.company, date_announced),
       };
 
-      if (verdict.verdict === 'confirmed' || verdict.verdict === 'rumored') {
+      const outcome = triageOutcome(verdict.verdict);
+      if (outcome === 'accepted') {
         accepted.push(layoffEntry);
         acceptedByIdx.set(queueIdx, layoffEntry);
         originByRow.set(layoffEntry, { entry, summary: summaryRow });
-      } else if (verdict.verdict === 'rejected') {
+      } else if (outcome === 'rejected') {
         const rejectedEntry: LayoffEntry = {
           ...layoffEntry,
           notes: `[LLM rejected: ${verdict.rejection_reason || 'see notes'}] ${verdict.notes}`,

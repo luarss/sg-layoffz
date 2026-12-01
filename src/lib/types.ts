@@ -1,3 +1,5 @@
+import type { EntryStatus } from './entryStatus';
+
 export interface LayoffEntry {
   company: string;
   date_announced: string; // YYYY-MM-DD — when the layoff event happened / was announced by the company
@@ -8,7 +10,7 @@ export interface LayoffEntry {
   industry: string;
   source_link: string;
   notes: string;
-  status: 'rumored' | 'confirmed' | 'reference' | 'denied' | 'expired';
+  status: EntryStatus;
   event_id: string; // kebab-case slug identifying the underlying event; follow-up rows share one id
 }
 
@@ -24,7 +26,7 @@ export interface AggregateStats {
   totalJobsCut: number;
   totalCompanies: number; // distinct companies with at least one confirmed event
   totalConfirmed: number; // distinct confirmed EVENTS (event_id with ≥1 confirmed row)
-  totalRumored: number; // distinct rumored EVENTS (event_id with only rumored rows)
+  totalRumored: number; // distinct EVENTS whose rolled-up status is rumored (denied / expired rumors excluded)
   undisclosedEvents: number; // confirmed events with no SG headcount disclosed
   latestEntryDate: string;
   monthlyBreakdown: { month: string; jobs: number; count: number; rumoredCount: number }[];

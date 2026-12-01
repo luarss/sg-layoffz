@@ -73,6 +73,17 @@ describe('computeStats — event-level aggregation', () => {
     expect(stats.totalJobsCut).toBe(40);
   });
 
+  it('does not count denied or expired rumors as rumored events', () => {
+    const stats = computeStats([
+      entry({ event_id: 'r1', status: 'rumored', jobs_cut_sg: null }),
+      entry({ event_id: 'x1', status: 'expired', jobs_cut_sg: null, company: 'B' }),
+      entry({ event_id: 'd1', status: 'denied', jobs_cut_sg: null, company: 'C' }),
+    ]);
+    expect(stats.totalRumored).toBe(1);
+    expect(stats.totalConfirmed).toBe(0);
+    expect(stats.monthlyBreakdown.reduce((sum, m) => sum + m.rumoredCount, 0)).toBe(1);
+  });
+
   it('buckets an event into its earliest row month and counts events, not rows', () => {
     const stats = computeStats([
       entry({ event_id: 'm1', date_announced: '2026-05-20', jobs_cut_sg: 30 }),

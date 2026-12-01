@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import Papa from 'papaparse';
 import { readCsv } from '../src/lib/csv';
 import { LayoffEntry, INDUSTRIES } from '../src/lib/types';
+import { ENTRY_STATUSES, isEntryStatus } from '../src/lib/entryStatus';
 import { companyKey } from './normalize';
 import { daysBetween, todayIso } from '../src/lib/dates';
 import { isSafeHttpUrl } from '../src/lib/safeUrl';
@@ -227,9 +228,8 @@ export function validateEntry(entry: LayoffEntry, rowIndex: number): ValidationE
     errors.push({ row: r, field: 'industry', message: `Must be one of: ${INDUSTRIES.join(', ')}` });
   }
 
-  const validStatuses = ['rumored', 'confirmed', 'reference', 'denied', 'expired'];
-  if (!validStatuses.includes(entry.status)) {
-    errors.push({ row: r, field: 'status', message: `Must be one of: ${validStatuses.join(', ')}` });
+  if (!isEntryStatus(entry.status)) {
+    errors.push({ row: r, field: 'status', message: `Must be one of: ${ENTRY_STATUSES.join(', ')}` });
   }
 
   if (!entry.source_link || String(entry.source_link).trim() === '') {

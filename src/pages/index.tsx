@@ -5,7 +5,8 @@ import { loadMomBenchmark, buildBenchmarkComparison, BenchmarkComparisonRow } fr
 import { LayoffEntry } from '@/lib/types';
 import Layout from '@/components/Layout';
 import Headline, { ENTRIES_SECTION_ID } from '@/components/Headline';
-import FiltersBar, { Filters, EMPTY_FILTERS, applyFilters } from '@/components/FiltersBar';
+import FiltersBar from '@/components/FiltersBar';
+import { Filters, EMPTY_FILTERS, applyFilters, availableStatuses } from '@/lib/filters';
 import DataTable from '@/components/DataTable';
 import ChartsSection from '@/components/ChartsSection';
 import MomBenchmark from '@/components/MomBenchmark';
@@ -22,10 +23,11 @@ interface HomeProps {
 export default function Home({ entries, years, latestYear, globalLatestDate, momComparison }: HomeProps) {
   const [filters, setFilters] = useState<Filters>({
     ...EMPTY_FILTERS,
-    year: latestYear !== null ? String(latestYear) : 'all',
+    period: latestYear !== null ? { kind: 'year', year: latestYear } : EMPTY_FILTERS.period,
   });
 
   const filtered = useMemo(() => applyFilters(entries, filters), [entries, filters]);
+  const statuses = useMemo(() => availableStatuses(entries), [entries]);
   const stats = useMemo(() => computeStats(filtered), [filtered]);
 
   return (
@@ -42,9 +44,9 @@ export default function Home({ entries, years, latestYear, globalLatestDate, mom
             jobsCut={stats.totalJobsCut}
             companies={stats.totalCompanies}
             undisclosedEvents={stats.undisclosedEvents}
-            year={filters.year}
+            period={filters.period}
             years={years}
-            onYearChange={(year) => setFilters({ ...filters, year })}
+            onPeriodChange={(period) => setFilters({ ...filters, period })}
           />
         </div>
 
@@ -59,7 +61,7 @@ export default function Home({ entries, years, latestYear, globalLatestDate, mom
         >
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
             <h2 id="entries-heading" className="text-base font-semibold text-gray-900">Entries</h2>
-            <FiltersBar filters={filters} onChange={setFilters} />
+            <FiltersBar filters={filters} years={years} statuses={statuses} onChange={setFilters} />
           </div>
           <DataTable entries={filtered} />
         </section>

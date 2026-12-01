@@ -1,6 +1,8 @@
 'use client';
 
 import { ReactNode } from 'react';
+import { Period } from '@/lib/filters';
+import PeriodSelect from './PeriodSelect';
 
 export const ENTRIES_SECTION_ID = 'entries';
 
@@ -8,9 +10,9 @@ interface HeadlineProps {
   jobsCut: number;
   companies: number;
   undisclosedEvents: number;
-  year: string;
+  period: Period;
   years: number[];
-  onYearChange: (year: string) => void;
+  onPeriodChange: (period: Period) => void;
 }
 
 interface HeadlineItemProps {
@@ -51,9 +53,9 @@ export default function Headline({
   jobsCut,
   companies,
   undisclosedEvents,
-  year,
+  period,
   years,
-  onYearChange,
+  onPeriodChange,
 }: HeadlineProps) {
   return (
     <ul className="flex flex-col items-start gap-y-2 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-3 text-base sm:text-lg text-gray-700">
@@ -74,19 +76,12 @@ export default function Headline({
         </HeadlineItem>
       )}
       <HeadlineItem withSeparator>
-        <select
-          value={year}
-          onChange={(e) => onYearChange(e.target.value)}
-          aria-label="Filter by year"
+        <PeriodSelect
+          period={period}
+          years={years}
+          onChange={onPeriodChange}
           className="px-2 py-1 border border-gray-300 rounded-md text-sm bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-sky-700 focus:border-transparent"
-        >
-          <option value="all">All time</option>
-          {years.map((y) => (
-            <option key={y} value={String(y)}>
-              In {y}
-            </option>
-          ))}
-        </select>
+        />
       </HeadlineItem>
     </ul>
   );

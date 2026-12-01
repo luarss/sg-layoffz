@@ -24,9 +24,10 @@ import { ProviderConfig, ChatClient, getProviderChain, callJsonWithChain, descri
 import { searchGoogleNews, semanticSearch, SearchHit } from './search';
 import { sleep } from '../src/lib/async';
 import { DAY_MS, todayIso } from '../src/lib/dates';
+import { RECHECK_OUTCOMES, RecheckOutcome, entryStatusMachine } from '../src/lib/entryStatus';
 
-export const RECHECK_STATUSES = ['confirmed', 'denied', 'expired', 'still-rumored'] as const;
-export type RecheckStatus = (typeof RECHECK_STATUSES)[number];
+export const RECHECK_STATUSES = RECHECK_OUTCOMES;
+export type RecheckStatus = RecheckOutcome;
 
 export interface RecheckVerdict {
   new_status: RecheckStatus;
@@ -94,7 +95,7 @@ export function selectStaleRumors(
   now: Date
 ): LayoffEntry[] {
   return rows.filter((r) => {
-    if (r.status !== 'rumored') return false;
+    if (entryStatusMachine.isTerminal(r.status)) return false;
     if (opts.all) return true;
     return ageInDays(r.date_announced, now) >= opts.days;
   });
