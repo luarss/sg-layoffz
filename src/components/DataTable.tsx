@@ -9,9 +9,11 @@ import {
   flexRender,
   Header,
 } from '@tanstack/react-table';
+import Link from 'next/link';
 import { Fragment, useMemo, useState } from 'react';
 import { LayoffEntry } from '@/lib/types';
 import { safeHttpUrl } from '@/lib/safeUrl';
+import { companyPath } from '@/lib/site';
 import StatusBadge from './StatusBadge';
 
 import {
@@ -25,7 +27,10 @@ export { groupEntriesByEvent, getEventKey };
 
 interface DataTableProps {
   entries: LayoffEntry[];
+  companySlugs?: Record<string, string>;
 }
+
+const NO_COMPANY_SLUGS: Record<string, string> = {};
 
 const SORT_DIRECTION_LABELS = {
   asc: 'ascending',
@@ -71,7 +76,8 @@ function SortableHeader({ header }: { header: Header<GroupedEventEntry, unknown>
 
 function buildColumns(
   expandedIds: Set<string>,
-  toggleExpand: (eventId: string) => void
+  toggleExpand: (eventId: string) => void,
+  companySlugs: Record<string, string>
 ): ColumnDef<GroupedEventEntry>[] {
   return [
     {
@@ -81,9 +87,19 @@ function buildColumns(
         const item = info.row.original;
         const hasFollowUps = item.followUps.length > 0;
         const isExpanded = expandedIds.has(item.eventId);
+        const slug = companySlugs[item.company];
         return (
           <span className="inline-flex items-center gap-2">
-            <span className="font-semibold text-gray-900">{info.getValue<string>()}</span>
+            {slug ? (
+              <Link
+                href={companyPath(slug)}
+                className="font-semibold text-gray-900 underline decoration-gray-300 underline-offset-2 hover:decoration-gray-900"
+              >
+                {info.getValue<string>()}
+              </Link>
+            ) : (
+              <span className="font-semibold text-gray-900">{info.getValue<string>()}</span>
+            )}
             {hasFollowUps && (
               <button
                 type="button"
@@ -212,7 +228,7 @@ function buildColumns(
   ];
 }
 
-export default function DataTable({ entries }: DataTableProps) {
+export default function DataTable({ entries, companySlugs = NO_COMPANY_SLUGS }: DataTableProps) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
@@ -253,8 +269,8 @@ export default function DataTable({ entries }: DataTableProps) {
   };
 
   const columns = useMemo(
-    () => buildColumns(expandedIds, toggleExpand),
-    [expandedIds]
+    () => buildColumns(expandedIds, toggleExpand, companySlugs),
+    [expandedIds, companySlugs]
   );
 
   const table = useReactTable({

@@ -2,7 +2,7 @@ import Layout from '@/components/Layout';
 
 export default function About() {
   return (
-    <Layout>
+    <Layout title="About" path="/about">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16">
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-gray-900 mb-8">About</h1>
 
@@ -28,6 +28,8 @@ export default function About() {
               <li><strong>Confirmed</strong>: Reported by at least one credible news source</li>
               <li><strong>Rumored</strong>: Reported but not yet independently verified</li>
               <li><strong>Reference</strong>: Official MOM statistics for context</li>
+              <li><strong>Denied</strong>: A rumor the company or credible reporting later denied or walked back</li>
+              <li><strong>Expired</strong>: A rumor with no follow-up coverage that was never substantiated</li>
             </ul>
           </section>
 

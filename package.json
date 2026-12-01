@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "npm run export:data && next dev",
+    "build": "npm run export:data && next build",
+    "export:data": "tsx scripts/export-public-data.ts",
     "start": "next start",
     "scrape": "tsx scripts/scrape-google-news.ts",
     "scrape:sources": "tsx scripts/scrape-sources.ts",

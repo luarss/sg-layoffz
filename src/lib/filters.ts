@@ -91,3 +91,48 @@ export function applyFilters(entries: LayoffEntry[], filters: Filters, now: Date
     return matchesPeriod(entry.date_announced, filters.period, now);
   });
 }
+
+const QUERY_KEYS = { search: 'q', industry: 'industry', status: 'status', period: 'period' } as const;
+
+export function filtersToQuery(filters: Filters, defaults: Filters): string {
+  const params = new URLSearchParams();
+  const search = filters.search.trim();
+  if (search) params.set(QUERY_KEYS.search, search);
+  if (filters.industry !== defaults.industry) params.set(QUERY_KEYS.industry, filters.industry);
+  if (filters.status !== defaults.status) params.set(QUERY_KEYS.status, filters.status);
+  if (encodePeriod(filters.period) !== encodePeriod(defaults.period)) {
+    params.set(QUERY_KEYS.period, encodePeriod(filters.period));
+  }
+  return params.toString();
+}
+
+export interface FilterChoices {
+  industries: readonly string[];
+  statuses: readonly EntryStatus[];
+  years: readonly number[];
+}
+
+function isOfferedPeriod(period: Period, choices: FilterChoices): boolean {
+  if (period.kind === 'year') return choices.years.includes(period.year);
+  if (period.kind === 'months') return (RECENT_MONTH_WINDOWS as readonly number[]).includes(period.months);
+  return true;
+}
+
+function periodFromQuery(value: string | null, fallback: Period, choices: FilterChoices): Period {
+  if (value === null) return fallback;
+  const period = decodePeriod(value);
+  const wellFormed = encodePeriod(period) === value;
+  return wellFormed && isOfferedPeriod(period, choices) ? period : fallback;
+}
+
+export function queryToFilters(query: string, defaults: Filters, choices: FilterChoices): Filters {
+  const params = new URLSearchParams(query);
+  const industry = params.get(QUERY_KEYS.industry);
+  const status = decodeStatusFilter(params.get(QUERY_KEYS.status) ?? '');
+  return {
+    search: params.get(QUERY_KEYS.search) ?? defaults.search,
+    industry: industry !== null && choices.industries.includes(industry) ? industry : defaults.industry,
+    status: status !== 'all' && choices.statuses.includes(status) ? status : defaults.status,
+    period: periodFromQuery(params.get(QUERY_KEYS.period), defaults.period, choices),
+  };
+}

@@ -1,20 +1,54 @@
 import Head from 'next/head';
 import Link from 'next/link';
 import { ReactNode } from 'react';
+import { DATA_CSV_PATH, FEED_PATH, SITE_NAME, SITE_TITLE, SITE_URL, absoluteUrl } from '@/lib/site';
 
 interface LayoutProps {
   children: ReactNode;
   lastUpdated?: string;
+  title?: string;
+  description?: string;
+  path?: string;
 }
 
-export default function Layout({ children, lastUpdated }: LayoutProps) {
+const DEFAULT_DESCRIPTION = 'Tracking layoffs and retrenchments across Singapore companies.';
+const OG_IMAGE_URL = absoluteUrl('/og.png');
+const OG_IMAGE_ALT = `${SITE_NAME}: ${SITE_TITLE}. Publicly reported layoffs and retrenchments, counted by Singapore headcount.`;
+
+export default function Layout({
+  children,
+  lastUpdated,
+  title,
+  description = DEFAULT_DESCRIPTION,
+  path,
+}: LayoutProps) {
+  const pageTitle = title ? `${title} — ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TITLE}`;
+  const canonical = SITE_URL && path !== undefined ? absoluteUrl(path) : null;
+
   return (
     <>
       <Head>
-        <title>sg-layoffz — Singapore Layoff Tracker</title>
-        <meta name="description" content="Tracking layoffs and retrenchments across Singapore companies." />
+        <title>{pageTitle}</title>
+        <meta name="description" content={description} />
+        <meta property="og:site_name" content={SITE_NAME} />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={OG_IMAGE_URL} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={OG_IMAGE_ALT} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={OG_IMAGE_URL} />
+        <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+        {canonical && <meta property="og:url" content={canonical} />}
+        {canonical && <link rel="canonical" href={canonical} />}
+        <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — new events`} href={FEED_PATH} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       </Head>
 
       <div className="min-h-screen flex flex-col">
@@ -53,6 +87,11 @@ export default function Layout({ children, lastUpdated }: LayoutProps) {
                 </a>
               </div>
               <div className="text-xs text-gray-500 flex flex-col sm:flex-row gap-1 sm:gap-4">
+                <span>
+                  <a href={DATA_CSV_PATH} className="underline hover:text-gray-900">Download data</a>
+                  {' · '}
+                  <a href={FEED_PATH} className="underline hover:text-gray-900">RSS feed</a>
+                </span>
                 <span>Data sourced from public news reports. Not affiliated with any government agency.</span>
                 {lastUpdated && <span>Last updated: {lastUpdated}</span>}
               </div>
