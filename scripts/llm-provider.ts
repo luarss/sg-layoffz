@@ -9,11 +9,13 @@
 //   MIMO_BASE_URL       MiMo OpenAI-compatible endpoint
 //   MIMO_MODEL          model override (default: mimo-v2.5)
 //   OPENROUTER_API_KEY  OpenRouter key (base URL: https://openrouter.ai/api/v1)
-//   OPENROUTER_MODEL    model override (default: openrouter/owl-alpha)
+//   OPENROUTER_MODEL    model override (default: DEFAULT_OPENROUTER_MODEL)
 //   LLM_PROVIDER        force a single provider: deepseek | mimo | openrouter
 
 import OpenAI from 'openai';
 import { sleep } from '../src/lib/async';
+
+export const DEFAULT_OPENROUTER_MODEL = 'google/gemma-4-31b-it:free';
 
 export interface ProviderConfig {
   name: string;
@@ -100,7 +102,7 @@ export function getProviderChain(): ProviderConfig[] {
           'X-Title': 'sg-layoffz',
         },
       }),
-      model: process.env.OPENROUTER_MODEL || 'openrouter/owl-alpha',
+      model: process.env.OPENROUTER_MODEL || DEFAULT_OPENROUTER_MODEL,
     });
   }
 
