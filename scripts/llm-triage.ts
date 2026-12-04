@@ -38,6 +38,7 @@ import {
   type ClusterNode,
 } from './cluster';
 import { screenTriageBatch, datasetAnalyzer, type TriageCandidate } from './triage-guard';
+import { ALL_PROVIDERS_FAILED_PREFIX } from './triage-health';
 
 interface SummaryRow {
   original_company: string;
@@ -166,7 +167,7 @@ function allProvidersFailedVerdict(entry: LayoffEntry, errors: string[]): ModelV
     jobs_cut_global: entry.jobs_cut_global,
     pct_workforce: entry.pct_workforce,
     event_id: null,
-    notes: `All providers failed: ${errors.join(' | ')}`,
+    notes: `${ALL_PROVIDERS_FAILED_PREFIX} ${errors.join(' | ')}`,
   };
 }
 
