@@ -121,6 +121,16 @@ jobs:
         if: fromJSON(steps.count.outputs.count) > 30
         run: echo "::warning::Review queue has ${{ steps.count.outputs.count }} entries. Consider reviewing soon."
 
+      - name: Check LLM provider health
+        env:
+          TRIAGE_OUTCOME: ${{ steps.llm_triage.outcome }}
+        run: |
+          if [ "$TRIAGE_OUTCOME" != "success" ]; then
+            echo "::error::LLM triage step did not succeed (outcome: $TRIAGE_OUTCOME)"
+            exit 1
+          fi
+          npx tsx scripts/triage-health.ts data/llm-triage-summary.json
+
       - name: Report scraper failures
         if: failure() || steps.scrape_news.outcome == 'failure' || steps.scrape_sources.outcome == 'failure' || steps.scrape_exa.outcome == 'failure' || steps.scrape_layoffsg.outcome == 'failure'
         run: |
