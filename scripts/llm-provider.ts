@@ -36,7 +36,9 @@ export interface JsonCallOptions<T> {
   user: string;
   parse: (raw: string) => T | null;
   attempts?: number;
+  rateLimitRetries?: number;
   log?: (message: string) => void;
+  wait?: (ms: number) => Promise<void>;
 }
 
 export interface JsonCallResult<T> {
@@ -123,14 +125,53 @@ export function describeChain(chain: ChatProvider[]): string {
 }
 
 const RETRY_BACKOFF_MS = 500;
+const DEFAULT_RATE_LIMIT_RETRIES = 4;
+const RATE_LIMIT_BASE_WAIT_MS = 15_000;
+const RATE_LIMIT_MAX_WAIT_MS = 65_000;
 
 type AttemptOutcome<T> =
   | { ok: true; value: T }
-  | { ok: false; error: string; notice: string | null };
+  | { ok: false; error: string; notice: string | null; retryAfterMs: number | null };
+
+interface HttpErrorShape {
+  status?: unknown;
+  headers?: { get?: (name: string) => string | null | undefined };
+}
+
+function readHeader(err: HttpErrorShape, name: string): string | null {
+  const value = err.headers?.get?.(name);
+  return value ?? null;
+}
+
+function parseRetryAfterMs(err: HttpErrorShape, now: number): number | null {
+  const retryAfter = readHeader(err, 'retry-after');
+  if (retryAfter !== null) {
+    const seconds = Number(retryAfter);
+    if (Number.isFinite(seconds)) return Math.max(0, seconds * 1000);
+    const date = Date.parse(retryAfter);
+    if (Number.isFinite(date)) return Math.max(0, date - now);
+  }
+  const reset = Number(readHeader(err, 'x-ratelimit-reset'));
+  if (Number.isFinite(reset) && reset > 0) {
+    const resetMs = reset < 1e12 ? reset * 1000 : reset;
+    return Math.max(0, resetMs - now);
+  }
+  return null;
+}
+
+export function rateLimitWaitMs(err: unknown, rateLimitAttempt: number, now = Date.now()): number | null {
+  if (typeof err !== 'object' || err === null) return null;
+  const httpError = err as HttpErrorShape;
+  if (httpError.status !== 429) return null;
+  const hinted = parseRetryAfterMs(httpError, now);
+  const backoff = RATE_LIMIT_BASE_WAIT_MS * 2 ** (rateLimitAttempt - 1);
+  return Math.min(RATE_LIMIT_MAX_WAIT_MS, hinted ?? backoff);
+}
 
 async function attemptProvider<T>(
   provider: ChatProvider,
-  options: JsonCallOptions<T>
+  options: JsonCallOptions<T>,
+  rateLimitAttempt: number
 ): Promise<AttemptOutcome<T>> {
   try {
     const response = await provider.client.chat.completions.create({
@@ -149,15 +190,21 @@ async function attemptProvider<T>(
         ok: false,
         error: `${provider.name}: response truncated (finish_reason=length)`,
         notice: ` [${provider.name} truncated, trying next]`,
+        retryAfterMs: null,
       };
     }
     const raw = choice?.message?.content || '{}';
     const value = options.parse(raw);
     if (value !== null) return { ok: true, value };
-    return { ok: false, error: `${provider.name}: unparseable response (raw: ${raw.slice(0, 80)})`, notice: null };
+    return { ok: false, error: `${provider.name}: unparseable response (raw: ${raw.slice(0, 80)})`, notice: null, retryAfterMs: null };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    return { ok: false, error: `${provider.name}: ${message}`, notice: ` [${provider.name} failed, trying next]` };
+    return {
+      ok: false,
+      error: `${provider.name}: ${message}`,
+      notice: ` [${provider.name} failed, trying next]`,
+      retryAfterMs: rateLimitWaitMs(err, rateLimitAttempt),
+    };
   }
 }
 
@@ -166,17 +213,27 @@ export async function callJsonWithChain<T>(
   options: JsonCallOptions<T>
 ): Promise<JsonCallResult<T>> {
   const attempts = Math.max(1, options.attempts ?? 1);
+  const rateLimitRetries = Math.max(0, options.rateLimitRetries ?? DEFAULT_RATE_LIMIT_RETRIES);
   const log = options.log ?? ((message: string) => process.stdout.write(message));
+  const wait = options.wait ?? sleep;
   const errors: string[] = [];
 
   for (const provider of chain) {
     let notice: string | null = null;
-    for (let attempt = 1; attempt <= attempts; attempt++) {
-      const outcome = await attemptProvider(provider, options);
+    let rateLimitAttempt = 0;
+    let attempt = 1;
+    while (attempt <= attempts) {
+      const outcome = await attemptProvider(provider, options, rateLimitAttempt + 1);
       if (outcome.ok) return { value: outcome.value, provider: provider.name, errors };
       errors.push(outcome.error);
       notice = outcome.notice;
-      if (attempt < attempts) await sleep(RETRY_BACKOFF_MS * attempt);
+      if (outcome.retryAfterMs !== null && rateLimitAttempt < rateLimitRetries) {
+        rateLimitAttempt++;
+        await wait(outcome.retryAfterMs);
+        continue;
+      }
+      if (attempt < attempts) await wait(RETRY_BACKOFF_MS * attempt);
+      attempt++;
     }
     if (notice) log(notice);
   }
