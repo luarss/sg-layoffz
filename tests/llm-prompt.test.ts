@@ -9,7 +9,7 @@ import {
   withEntryDefaults,
   type EventHints,
 } from '../scripts/llm-prompt';
-import { callJsonWithChain, type ChatProvider } from '../scripts/llm-provider';
+import { callJsonWithChain, injectedProvider, type ChatClient, type ChatProvider } from '../scripts/llm-provider';
 import type { LayoffEntry } from '../src/lib/types';
 
 function entry(overrides: Partial<LayoffEntry> = {}): LayoffEntry {
@@ -162,24 +162,21 @@ describe('callJsonWithChain (mocked clients)', () => {
   type FakeResponse = { content?: string; finish_reason?: string } | Error;
 
   function fakeProvider(name: string, responses: FakeResponse[]): ChatProvider & { calls: number } {
-    const provider = {
-      name,
-      model: `${name}-model`,
-      calls: 0,
-      client: {
-        chat: {
-          completions: {
-            create: async () => {
-              const next = responses[Math.min(provider.calls, responses.length - 1)];
-              provider.calls++;
-              if (next instanceof Error) throw next;
-              return { choices: [{ message: { content: next.content }, finish_reason: next.finish_reason }] };
-            },
+    const counter = { calls: 0 };
+    const client = {
+      chat: {
+        completions: {
+          create: async () => {
+            const next = responses[Math.min(counter.calls, responses.length - 1)];
+            counter.calls++;
+            if (next instanceof Error) throw next;
+            return { choices: [{ message: { content: next.content }, finish_reason: next.finish_reason }] };
           },
         },
       },
-    };
-    return provider as unknown as ChatProvider & { calls: number };
+    } as unknown as ChatClient;
+    const provider = injectedProvider(name, client, `${name}-model`);
+    return Object.defineProperty(provider, 'calls', { get: () => counter.calls }) as ChatProvider & { calls: number };
   }
 
   const parse = (raw: string) => {

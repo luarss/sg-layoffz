@@ -20,7 +20,7 @@
 
 import { readCsv, writeCsvRaw } from '../src/lib/csv';
 import { LayoffEntry } from '../src/lib/types';
-import { ProviderConfig, ChatClient, getProviderChain, callJsonWithChain, describeChain } from './llm-provider';
+import { ProviderConfig, ChatClient, getProviderChain, callJsonWithChain, describeChain, injectedProvider } from './llm-provider';
 import { searchGoogleNews, semanticSearch, SearchHit } from './search';
 import { sleep } from '../src/lib/async';
 import { DAY_MS, todayIso } from '../src/lib/dates';
@@ -177,7 +177,7 @@ export async function classifyRumor(
   rumor: LayoffEntry,
   hits: SearchHit[]
 ): Promise<RecheckVerdict | null> {
-  const { value } = await callJsonWithChain([{ name: model, client, model }], recheckRequest(rumor, hits));
+  const { value } = await callJsonWithChain([injectedProvider(model, client, model)], recheckRequest(rumor, hits));
   return value;
 }
 
