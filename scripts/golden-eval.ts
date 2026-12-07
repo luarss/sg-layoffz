@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { LayoffEntry } from '../src/lib/types';
 import { isAcceptVerdict } from '../src/lib/verdict';
 import { ProviderConfig, callJsonWithChain } from './llm-provider';
+import { capTierBySource } from './source-policy';
 import { SYSTEM_PROMPT, buildUserPrompt, parseModelVerdict, type ModelVerdict } from './llm-prompt';
 
 export type ExpectedVerdict = 'confirmed' | 'rumored' | 'rejected';
@@ -115,7 +116,7 @@ export async function evaluateEntry(
     log: () => {},
     wait,
   });
-  return value ?? allProvidersFailedVerdict(entry);
+  return value ? capTierBySource(value, entry.source_link) : allProvidersFailedVerdict(entry);
 }
 
 export interface GoldenRunOptions {
