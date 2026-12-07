@@ -29,6 +29,7 @@ import {
   type EventHints,
   type ModelVerdict,
 } from './llm-prompt';
+import { capTierBySource } from './source-policy';
 import {
   buildClusters,
   resolveCluster,
@@ -194,7 +195,7 @@ async function evaluateEntry(
 
   if (!value) return { verdict: allProvidersFailedVerdict(entry, errors), provider, errors };
   if (value.discardedEventId) logDiscardedEventId(entry, value.discardedEventId, hintedIds);
-  return { verdict: withEntryDefaults(value.verdict, entry), provider, errors };
+  return { verdict: capTierBySource(withEntryDefaults(value.verdict, entry), entry.source_link), provider, errors };
 }
 
 async function main() {

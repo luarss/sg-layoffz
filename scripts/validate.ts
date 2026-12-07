@@ -10,6 +10,7 @@ import { daysBetween, todayIso } from '../src/lib/dates';
 import { isSafeHttpUrl } from '../src/lib/safeUrl';
 import { extractGnFingerprint } from './deduplicate';
 import { normalizeUrl } from './url-normalize';
+import { isReputableSource } from './source-policy';
 import { DOUBLE_COUNT_REVIEW_WINDOW_DAYS, SAME_EVENT_WINDOW_DAYS } from './same-event';
 import { COVERAGE_RATIO, CoverageGap, findCoverageGaps } from './coverage-alarm';
 import {
@@ -171,40 +172,6 @@ function significantTokens(entry: LayoffEntry): Set<string> {
 // Company aliasing is shared with the scrape/dedup pipeline — see the single
 // COMPANY_ALIASES source of truth in scripts/normalize.ts. Integrity grouping
 // lowercases the normalized key so case differences never split a company.
-
-// Reputable direct domains that don't require Wayback archiving for confirmed status.
-// news.google.com covers RSS-sourced entries that haven't been archived yet but
-// link to legitimate outlets; resolve-gnews.ts handles those.
-const REPUTABLE_DOMAINS = [
-  'straitstimes.com',
-  'channelnewsasia.com',
-  'businesstimes.com.sg',
-  'todayonline.com',
-  'mothership.sg',
-  'vulcanpost.com',
-  'reuters.com',
-  'bloomberg.com',
-  'ft.com',
-  'theonlinecitizen.com',
-  'asiaone.com',
-  'hrsea.economictimes.indiatimes.com',
-  'fintechnews.sg',
-  'stomp.sg',
-  'ntuc.org.sg',
-  'webintravel.com',
-  'sg.finance.yahoo.com',
-  '36kr.com',
-  'news.google.com',
-  'citywire.com',
-  'law.asia',
-  'asiaasset.com',
-];
-
-function isReputableSource(url: string): boolean {
-  if (!url) return false;
-  if (url.includes('web.archive.org') || url.includes('archive.ph') || url.includes('archive.is')) return true;
-  return REPUTABLE_DOMAINS.some((d) => url.includes(d));
-}
 
 export function validateEntry(entry: LayoffEntry, rowIndex: number): ValidationError[] {
   const errors: ValidationError[] = [];
