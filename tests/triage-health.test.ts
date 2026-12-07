@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { assessTriageHealth, formatHealthReport, type TriageSummary } from '../scripts/triage-health';
+import { assessTriageHealth, formatHealthReport, tallyProviderErrors, type TriageSummary } from '../scripts/triage-health';
 
 const OUTAGE_NOTES =
   'All providers failed: deepseek: 402 Insufficient Balance (request_id: abc) | openrouter: 404 openrouter/owl-alpha is no longer available on OpenRouter';
@@ -77,5 +77,31 @@ describe('formatHealthReport', () => {
   it('reports a clean run with a single line', () => {
     const health = assessTriageHealth({ total: 1, needs_review: 0, rows: [{ verdict: 'rejected', provider: 'deepseek' }] });
     expect(formatHealthReport(health)).toEqual(['LLM triage healthy: 1/1 rows reached a provider.']);
+  });
+
+  it('warns about providers that were skipped on a healthy run, most frequent first', () => {
+    const health = assessTriageHealth({
+      total: 1,
+      needs_review: 0,
+      rows: [{ verdict: 'rejected', provider: 'openrouter' }],
+      provider_errors: { 'zai: HTTP 400: model not found': 2, 'deepseek: 402 Insufficient Balance': 5 },
+    });
+    expect(formatHealthReport(health)).toEqual([
+      'LLM triage healthy: 1/1 rows reached a provider.',
+      '::warning::provider fell through 5x: deepseek: 402 Insufficient Balance',
+      '::warning::provider fell through 2x: zai: HTTP 400: model not found',
+    ]);
+  });
+});
+
+describe('tallyProviderErrors', () => {
+  it('counts each distinct error across calls, ignoring request ids', () => {
+    expect(
+      tallyProviderErrors([
+        ['deepseek: 402 Insufficient Balance (request_id: a)', 'zai: HTTP 404'],
+        ['deepseek: 402 Insufficient Balance (request_id: b)'],
+        [],
+      ])
+    ).toEqual({ 'deepseek: 402 Insufficient Balance': 2, 'zai: HTTP 404': 1 });
   });
 });

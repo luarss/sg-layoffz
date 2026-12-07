@@ -9,6 +9,8 @@ export const OPENROUTER_FALLBACK_MODELS = [
   'google/gemma-4-26b-a4b-it:free',
   'nvidia/nemotron-3-ultra-550b-a55b:free',
 ];
+export const ZAI_FREE_MODELS = ['glm-4.7-flash', 'glm-4.5-flash'];
+export const NVIDIA_MODELS = ['nvidia/nemotron-3-ultra-550b-a55b', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
 
 export type ProviderConfig = ChainProvider;
 export type ChatProvider = ChainProvider;
@@ -48,8 +50,8 @@ function chainSpecs(): ChainSpec[] {
   return [
     { name: 'deepseek', model: process.env.DEEPSEEK_MODEL || 'deepseek-v4-flash', ...requestLimits() },
     { name: 'mimo', model: process.env.MIMO_MODEL || 'mimo-v2.5', ...requestLimits() },
-    { name: 'zai', ...requestLimits() },
-    { name: 'nvidia', ...requestLimits() },
+    { name: 'zai', models: ZAI_FREE_MODELS, ...requestLimits() },
+    { name: 'nvidia', models: NVIDIA_MODELS, ...requestLimits() },
     { name: 'openrouter', models: openrouterModels(), headers: OPENROUTER_HEADERS, ...requestLimits() },
   ];
 }
