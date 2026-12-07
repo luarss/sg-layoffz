@@ -4,6 +4,7 @@ import { normalizeCompany, parseDate, extractJobsFromText } from './normalize';
 import { todayIso } from '../src/lib/dates';
 import { buildDedupIndex, companyDateKey, isDuplicateIndexed } from './deduplicate';
 import { titleFingerprint, SearchHit } from './search';
+import { cacheSourceQuotes } from './headcount-grounding';
 
 export const POTENTIAL_DUPLICATE_NOTE = 'POTENTIAL DUPLICATE - verify manually';
 
@@ -56,6 +57,7 @@ export function hitToReviewEntry(
     event_id: '',
     candidate_urls: hit.url,
     snippet: snippet.slice(0, 300),
+    source_text: `${title}. ${snippet}`,
   };
 }
 
@@ -126,6 +128,8 @@ export function ingestCandidates(
   }
 
   writeToQueue(accepted);
+  const cached = cacheSourceQuotes(accepted);
+  if (cached > 0) console.log(`  📝 Cached ${cached} source quote(s)`);
   const counts = { newEntries: accepted.length, duplicates, potentialDupes };
   console.log(`  📊 ${duplicates} duplicates skipped, ${potentialDupes} potential duplicates flagged`);
   printScrapeResult(source, counts);

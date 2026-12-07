@@ -118,6 +118,7 @@ jobs:
             data/rejected.csv
             data/exa-budget.json
             data/llm-triage-summary.json
+            data/source-quotes.csv
           commit_message: "review: classify scrape/daily candidates — ${{ steps.triage_result.outputs.confirmed || 0 }} confirmed, ${{ steps.triage_result.outputs.rumored || 0 }} rumored, ${{ steps.triage_result.outputs.rejected || 0 }} rejected (${{ steps.count.outputs.date }})"
 
       - name: Warn if queue is large

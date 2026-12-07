@@ -17,5 +17,5 @@ Checks from an ambitious run that could not pass honestly. Each entry records wh
 
 **To unblock the full check:**
 1. Fill `data/source-quotes.csv` with verbatim quotes. The `jobs_cut_sg` backfill in #30 is the natural producer.
-2. Have the scrape/triage path write the snippet for every accepted row with a headcount into the cache, and add the file to the Scheduled Scrape auto-commit `file_pattern`.
+2. ~~Have the scrape/triage path write the snippet for every accepted row with a headcount into the cache, and add the file to the Scheduled Scrape auto-commit `file_pattern`.~~ Done 2026-12-07: `ingestCandidates` caches each new candidate's verbatim headline + snippet when it contains a number. layoffsg.com candidates are excluded because their text is a third-party summary.
 3. Once coverage is near 100%, promote `ungrounded-headcount` to a hard error. Also add a "confirmed headcount with no cached text" warning for new rows only, so the baseline gate stops new ungrounded rows from landing.
