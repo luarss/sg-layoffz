@@ -197,6 +197,7 @@ const REPUTABLE_DOMAINS = [
   'news.google.com',
   'citywire.com',
   'law.asia',
+  'asiaasset.com',
 ];
 
 function isReputableSource(url: string): boolean {

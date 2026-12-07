@@ -30,10 +30,19 @@ sg-layoffz tracks publicly reported layoff and retrenchment events at companies 
 ## Capabilities and Constraints
 
 - Next.js with `output: 'export'`: a static site with all data baked in at build time and no backend. This is how it is built today, not a stated requirement.
-- Status vocabulary: **confirmed** (reported by at least one credible news source), **rumored** (reported but not independently verified), and **reference** (official MOM statistics for context).
+- Status vocabulary: **confirmed** (reported by at least one credible news source), **rumored** (reported but not independently verified), and **reference** (official MOM statistics for context). See Data Policy for the exact rules.
 - Events can have follow-up entries grouped under one `event_id`. Headcount is often undisclosed, and those events are counted separately rather than as zero.
 - Coverage is limited to publicly reported layoffs. Small or unreported retrenchments, attrition, and contract non-renewals are generally not captured, and the copy must keep saying so.
 - Must keep the disclaimer that the data comes from public news reports and the site is not affiliated with any government agency.
+
+## Data Policy
+
+These rules decide how a reported event enters the dataset. Triage, manual review and backfills apply them the same way.
+
+1. **One event, one entry; follow-ups are duplicates.** Later reports on an event already in `data/layoffs.csv` (new figures, closure dates, reactions) are filed in `data/rejected.csv` as duplicates of the existing `event_id`. They update the existing entry rather than adding rows. This is why monthly counts measure events, not articles.
+2. **`jobs_cut_sg` needs an explicit Singapore figure.** Fill it only when a source states how many Singapore jobs are cut, and record the verbatim quote. A global or regional total goes in `jobs_cut_global` and is never apportioned or estimated down to Singapore. When no Singapore figure is reported, leave it blank and count the event as undisclosed.
+3. **Singapore nexus.** An event qualifies only if it affects staff working in Singapore, or the company is based in Singapore. A Singapore-headquartered company cutting staff abroad qualifies; a foreign company with a Singapore office does not, unless Singapore staff are affected.
+4. **Confirmed versus rumored.** An entry is **confirmed** when it names the company, comes from a source on the reputable-source list in `scripts/validate.ts` (or an archived copy), and the cuts have happened or been formally announced. Plans, proposals, reviews and future closures that have not been formally announced are **rumored**, as is anything sourced only from outlets off the list. Rumored entries are rechecked weekly and upgraded when a qualifying source appears.
 
 ## Brand Commitments
 
