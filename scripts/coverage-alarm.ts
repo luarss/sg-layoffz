@@ -30,12 +30,27 @@ export function median(values: number[]): number {
   return sorted.length % 2 === 1 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 }
 
-export function monthlyRowCounts(entries: LayoffEntry[]): Map<string, number> {
-  const counts = new Map<string, number>();
-  for (const entry of entries) {
-    if (entry.status === 'reference') continue;
+function eventKey(entry: LayoffEntry, index: number): string {
+  return entry.event_id ? `event:${entry.event_id}` : `row:${index}`;
+}
+
+function firstMonthPerEvent(entries: LayoffEntry[]): Map<string, string> {
+  const firstMonths = new Map<string, string>();
+  entries.forEach((entry, index) => {
+    if (entry.status === 'reference') return;
     const month = monthOf(entry.date_announced);
-    if (month) counts.set(month, (counts.get(month) ?? 0) + 1);
+    if (!month) return;
+    const key = eventKey(entry, index);
+    const known = firstMonths.get(key);
+    if (!known || month < known) firstMonths.set(key, month);
+  });
+  return firstMonths;
+}
+
+export function monthlyEventCounts(entries: LayoffEntry[]): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const month of firstMonthPerEvent(entries).values()) {
+    counts.set(month, (counts.get(month) ?? 0) + 1);
   }
   return counts;
 }
@@ -53,7 +68,7 @@ function trailingWindow(month: string): string[] {
 }
 
 export function findCoverageGaps(entries: LayoffEntry[], currentMonth: string): CoverageGap[] {
-  const counts = monthlyRowCounts(entries);
+  const counts = monthlyEventCounts(entries);
   const countOf = (month: string) => counts.get(month) ?? 0;
   const gaps: CoverageGap[] = [];
   for (const month of completedMonths(counts, currentMonth)) {

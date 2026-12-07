@@ -665,7 +665,7 @@ function coverageWarning(gap: CoverageGap): IntegrityWarning {
     eventIds: [],
     rows: [],
     identity: gap.month,
-    message: `Coverage gap: ${gap.month} has ${gap.count} rows, below ${COVERAGE_RATIO * 100}% of the trailing median ${gap.trailingMedian} (${window}) — check that scraping and triage ran that month`,
+    message: `Coverage gap: ${gap.month} has ${gap.count} events, below ${COVERAGE_RATIO * 100}% of the trailing median ${gap.trailingMedian} (${window}) — check that scraping and triage ran that month`,
   };
 }
 
