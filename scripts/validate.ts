@@ -12,6 +12,17 @@ import { extractGnFingerprint } from './deduplicate';
 import { normalizeUrl } from './url-normalize';
 import { DOUBLE_COUNT_REVIEW_WINDOW_DAYS, SAME_EVENT_WINDOW_DAYS } from './same-event';
 import { COVERAGE_RATIO, CoverageGap, findCoverageGaps } from './coverage-alarm';
+import {
+  GroundingCoverage,
+  SOURCE_QUOTES_FILE,
+  SourceQuotes,
+  groundingCoverage,
+  hasConfirmedHeadcount,
+  isHeadcountGrounded,
+  parseSourceQuotes,
+  readSourceQuotes,
+  sourceTextFor,
+} from './headcount-grounding';
 
 const SUPERSEDED_RUMOR_WINDOW_DAYS = 30;
 const MIN_NAME_SPLIT_KEY_LENGTH = 4;
@@ -38,7 +49,8 @@ export type IntegrityWarningType =
   | 'same-day-same-event'
   | 'name-split'
   | 'headline-company'
-  | 'coverage-gap';
+  | 'coverage-gap'
+  | 'ungrounded-headcount';
 
 export interface IntegrityWarning {
   type: IntegrityWarningType;
@@ -60,6 +72,7 @@ const PER_ROW_ADVISORY_TYPES = new Set<IntegrityWarningType>([
   'global-figure',
   'vague-company',
   'cross-file-contradiction',
+  'ungrounded-headcount',
 ]);
 
 const NUMERIC_COLUMNS = {
@@ -740,21 +753,41 @@ export interface DatasetAnalysis {
   errors: ValidationError[];
   hardIntegrityErrors: IntegrityWarning[];
   warnings: IntegrityWarning[];
+  grounding: GroundingCoverage;
+}
+
+export function findUngroundedHeadcounts(entries: LayoffEntry[], quotes: SourceQuotes): IntegrityWarning[] {
+  return indexEntries(entries)
+    .filter(({ entry }) => hasConfirmedHeadcount(entry))
+    .filter(({ entry }) => {
+      const texts = sourceTextFor(entry, quotes);
+      return texts.length > 0 && !isHeadcountGrounded(entry.jobs_cut_sg as number, texts);
+    })
+    .map((item) =>
+      rowWarning(
+        'ungrounded-headcount',
+        item,
+        `Headcount not in cached source text: "${item.entry.company}" jobs_cut_sg=${item.entry.jobs_cut_sg} does not appear in the quote for ${item.entry.source_link}`
+      )
+    );
 }
 
 export function analyzeDataset(
   entries: LayoffEntry[],
   rejected: LayoffEntry[] | null,
   distinctPairs: Set<string>,
-  allowedNeighbours: Set<string> = readAllowedNeighbours()
+  allowedNeighbours: Set<string> = readAllowedNeighbours(),
+  quotes: SourceQuotes = readSourceQuotes()
 ): DatasetAnalysis {
   const errors = entries.flatMap((entry, i) => validateEntry(entry, i));
   const findings = checkIntegrity(entries, distinctPairs, allowedNeighbours);
   if (rejected) findings.push(...checkCrossFileContradictions(entries, rejected));
+  findings.push(...findUngroundedHeadcounts(entries, quotes));
   return {
     errors,
     hardIntegrityErrors: findings.filter((w) => HARD_INTEGRITY_ERROR_TYPES.has(w.type)),
     warnings: findings.filter((w) => !HARD_INTEGRITY_ERROR_TYPES.has(w.type)),
+    grounding: groundingCoverage(entries, quotes),
   };
 }
 
@@ -820,6 +853,10 @@ function printSummary(filename: string, entries: LayoffEntry[], analysis: Datase
   console.log(`\nSummary — ${filename}`);
   for (const [label, count] of lines) console.log(`  ${label.padEnd(width)}  ${String(count).padStart(5)}`);
   console.log(`  rows ${stats.rows} | distinct event_ids ${stats.events} | confirmed distinct events ${stats.confirmedEvents}`);
+  const { withSourceText, confirmedHeadcounts } = analysis.grounding;
+  console.log(
+    `  headcount grounding: ${withSourceText} of ${confirmedHeadcounts} confirmed SG headcounts have cached source text (data/${SOURCE_QUOTES_FILE})`
+  );
 }
 
 export function validateCsv(
@@ -868,10 +905,13 @@ export function warningsAtRef(ref: string, filename: string): IntegrityWarning[]
   if (raw === null) return [];
   const rejectedRaw = filename === 'layoffs.csv' ? gitShow(ref, 'data/rejected.csv') : null;
   const distinctRaw = gitShow(ref, 'data/distinct-events.csv');
+  const quotesRaw = gitShow(ref, `data/${SOURCE_QUOTES_FILE}`);
   return analyzeDataset(
     parseLayoffEntries(raw),
     rejectedRaw === null ? null : parseLayoffEntries(rejectedRaw),
-    distinctRaw === null ? new Set() : parseDistinctEventPairs(distinctRaw)
+    distinctRaw === null ? new Set() : parseDistinctEventPairs(distinctRaw),
+    readAllowedNeighbours(),
+    quotesRaw === null ? new Map() : parseSourceQuotes(quotesRaw)
   ).warnings;
 }
 
