@@ -2,242 +2,356 @@
   "run_date": "2026-12-07",
   "providers": [
     {
+      "name": "deepseek",
+      "model": "deepseek-v4-flash",
+      "models": [
+        "deepseek-v4-flash"
+      ]
+    },
+    {
+      "name": "mimo",
+      "model": "mimo-v2.5",
+      "models": [
+        "mimo-v2.5"
+      ]
+    },
+    {
+      "name": "zai",
+      "model": "glm-4.7-flash",
+      "models": [
+        "glm-4.7-flash",
+        "glm-4.5-flash"
+      ]
+    },
+    {
+      "name": "nvidia",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b",
+      "models": [
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "nvidia/nemotron-3.5-lightning-30b-a3b"
+      ]
+    },
+    {
       "name": "openrouter",
-      "model": "google/gemma-4-31b-it:free"
+      "model": "google/gemma-4-31b-it:free",
+      "models": [
+        "google/gemma-4-31b-it:free",
+        "google/gemma-4-26b-a4b-it:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ]
     }
   ],
   "timed_out": false,
-  "total": 25,
-  "confirmed": 0,
-  "rumored": 0,
-  "rejected": 0,
-  "needs_review": 25,
-  "remaining_queue": 25,
+  "total": 31,
+  "confirmed": 1,
+  "rumored": 6,
+  "rejected": 18,
+  "needs_review": 6,
+  "remaining_queue": 6,
+  "provider_errors": {
+    "deepseek: HTTP 402: Insufficient Balance": 31,
+    "mimo: HTTP 400: Unsupported model mimo-v2.5": 31,
+    "zai: HTTP 429: The service may be temporarily overloaded, please try again later": 60,
+    "zai: HTTP 429: Rate limit reached for requests": 27,
+    "zai: response truncated (finish_reason=length)": 8
+  },
   "rows": [
     {
       "original_company": "Singapore's Firth Investment Management Shuts Down - Asia Asset Management",
-      "llm_company": "Singapore's Firth Investment Management Shuts Down - Asia Asset Management",
+      "llm_company": "Firth Investment Management",
       "source_link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzd1anhseG40bVJzZVppcjFCQ3k4QVFfUllmV0VtdUdhc09nRTlzS2dFVlB3SW5OR081QnRjVzdFMXBZQjJkVG96LXVUMGdicTdCV1FteFMxNGxvOUlKWXRSeVZwalRMTlR4eHdIRnVkQmctQk9rbmhGTUNLb05CWVdXLUN4WGtsLUlCSmV6RVA2UkNXMkpDdHZR?oc=5",
       "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Singapore-based Firth Investment Management has shut down, implying job losses."
     },
     {
       "original_company": "Citi Private Banking Job",
-      "llm_company": "Citi Private Banking Job",
+      "llm_company": "Citi",
       "source_link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNDRITUhpS0dqaXdDdDhZTVI3V0xSc2ozUWJXQ0xneTZPeUtWSUlqWGNTNHFFNUpDVnVmVGQzamJMS0NpcmV0T2NVNmdQaFZMNFRDbkNsTXFObDdVWlktYXk1d2hzeG5OSmpYTnBEYkF0enBDZkFYZENvS0RNbUpVVkZ6MzZYa1VvUmFF?oc=5",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The title 'Citi Private Banking Job' indicates a job posting or search result, not a layoff event report.",
+      "rejection_reason": "job-posting"
     },
     {
       "original_company": "Singapore's 23-year-old Malaysian Buffet Restaurant To Close Its Doors - Vnexpress",
-      "llm_company": "Singapore's 23-year-old Malaysian Buffet Restaurant To Close Its Doors - Vnexpress",
+      "llm_company": "Malaysian Buffet Restaurant",
       "source_link": "https://e.vnexpress.net/news/business/companies/singapore-s-23-year-old-malaysian-buffet-restaurant-to-close-its-doors-5147423.html",
       "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Follow-up coverage of a confirmed restaurant closure in Singapore."
     },
     {
       "original_company": "Semiconductor Equipment Maker Asa's Winding-up Bid Puts Workforce Stability Under Pressure — The Wire",
-      "llm_company": "Semiconductor Equipment Maker Asa's Winding-up Bid Puts Workforce Stability Under Pressure — The Wire",
+      "llm_company": "Asa",
       "source_link": "https://www.workforceobserver.com/wire/company/2026/12/semiconductor-equipment-maker-asa-s-winding-up-bid-puts-workforce-stability-under-pressure",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "The article concerns a winding-up bid (a legal proceeding) that merely 'puts workforce stability under pressure' — no actual layoff or retrenchment is announced. The company name 'Asa' appears to be a truncated fragment (possibly a corporate suffix like 'ASA') rather than an identifiable company, there is no evident Singapore nexus, and the source is not an established credible outlet.",
+      "rejection_reason": "vague"
     },
     {
       "original_company": "Advanced Systems Automation Faces Winding-up Application From Former Sponsor As Trading Suspension Woes Deepen | Lianhe Zaobao",
-      "llm_company": "Advanced Systems Automation Faces Winding-up Application From Former Sponsor As Trading Suspension Woes Deepen | Lianhe Zaobao",
+      "llm_company": "Advanced Systems Automation",
       "source_link": "https://www.zaobao.com.sg/en/finance/singapore/advanced-systems-automation-faces-financial-and-delisting-risks-former-sponsor-seeks-winding",
       "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "A winding-up application implies the company is closing, which constitutes a layoff event, though the specific number of Singapore jobs cut is not disclosed."
     },
     {
       "original_company": "Tsuruha Stock To Exit Singapore After Weak Profitability",
-      "llm_company": "Tsuruha Stock To Exit Singapore After Weak Profitability",
+      "llm_company": "Tsuruha Holdings",
       "source_link": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/tsuruha-stock-to-exit-singapore-after-weak-profitability/70551095",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "Tsuruha, the Japanese drugstore chain, is reported to be exiting the Singapore market due to weak profitability — an announced future market closure that implies job losses at its Singapore operations, so it is classified as rumored. No headcount figures are disclosed and the source snippet is thin, hence medium confidence."
     },
     {
       "original_company": "突发！连锁咖啡品牌关闭新加坡全部门店 咖啡网 12月05日更新",
       "llm_company": "突发！连锁咖啡品牌关闭新加坡全部门店 咖啡网 12月05日更新",
       "source_link": "https://www.gafei.com/kafeibiji-147615",
-      "verdict": "needs_review",
+      "verdict": "rejected",
       "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "provider": "zai",
+      "notes": "The provided title is generic ('Chain coffee brand') without a specific company name, making it impossible to identify the entity.",
+      "rejection_reason": "vague"
     },
     {
       "original_company": "Louis Dreyfus Hedge Fund Edesia Said To Close Singapore Office - Gulf News",
-      "llm_company": "Louis Dreyfus Hedge Fund Edesia Said To Close Singapore Office - Gulf News",
+      "llm_company": "Edesia (Louis Dreyfus hedge fund)",
       "source_link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNUG5kX191dVNpTzhjNlVvSDNYMlJPOW5BTWtKQzh3ODZ3bkRkWm40aFU1WF9KSm8yMGQ3bjllOWtlWnFqYTc2dWpGVTQ3V2o1TnFJbk5BSkVsY20xdE1NeG52TXFTM0VQU3lLU2FOMXF3eHdUVVo2VWxZMnRCVFVVYnp0bVNpUWthM1VvLUo2d3NJZFVfQUFBMTd2LU9YYnB6LUFwbnFBcHU2LXIxV0ZB0gHCAUFVX3lxTFAwWWVVcUJtTFJhenFTNFpIUG1JNXhIRTZsU0psZHZYZ2k1UEU2OUFnRXhqOUNZdnVrbDRJS3dPSEc5YUM1dmozNmhGSDFqQ2RLal8tZDcwb3lsX0dVUng5X2dxOVc5Y1I2Y3l5LWhjZjNHMWpBM0tVS241M2o3SWlFalJVdjdnYTNFRHR3enRZeTVtNWp5YUJjbmN5aHBPNjlkYXhXSXFIS1laVlF6UkNLRGZYSGJ3OXBMSHVlWTBZNl93?oc=5",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "Gulf News reports that Edesia, a Louis Dreyfus-backed hedge fund, is 'said to' be closing its Singapore office — a reported/anticipated closure implying job losses, but not officially confirmed and with no headcount disclosed. The 'said to' phrasing makes this a rumored Singapore closure rather than a confirmed one."
     },
     {
       "original_company": "Panasonic To Shut Down Shah Alam Factory, Around 400 Jobs Affected - Trp | The Rakyat Post",
-      "llm_company": "Panasonic To Shut Down Shah Alam Factory, Around 400 Jobs Affected - Trp | The Rakyat Post",
+      "llm_company": "Panasonic",
       "source_link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaWZJeFc0MVc1WG12bEtMcHlCXzVoU2l0ME1pMy1fQnFFZmlkdlNrRnhDRGMwX1ZDVGdTUmg2NVlrWHhQYWNWYWFkR1ZFQ19FYWYxb3U1aWVhR3U3WUpEaF8xTDdoZjZObU9zTUVDSHBiTDJSMVFNYk5iQ2ZvSG1wZEpPU2NjNGdGekxlV2FGcVhid0ZuR1VUSEhwNW10bVM3M0RVbUYycnJjNmRvRWM0RG5B?oc=5",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The factory being shut is in Shah Alam, Selangor, Malaysia, and the ~400 affected jobs are Malaysian roles — there is no Singapore nexus. This is a separate Malaysia event, not follow-up coverage of the Singapore Panasonic AVC Networks closure, so it is rejected and no event_id is linked.",
+      "rejection_reason": "not-sg"
     },
     {
       "original_company": "Moroccan Agritech Startup Shuts Down After Funding Shortfall - Freshplaza",
-      "llm_company": "Moroccan Agritech Startup Shuts Down After Funding Shortfall - Freshplaza",
+      "llm_company": "Unknown (unnamed Moroccan agritech startup)",
       "source_link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNemFrMm9xMzlYU0xyMmE4V1dSemJfck1HZ1pNNjFXdjJjaVlLTFJkSEU5QkN0SWZXUXZidlM4ejViZ0o5MGVadFBEZUZWenVuUmtYTEg2MGprSDU4ZGtlX0pWRWtXX3NOVmRnWVFjc3E2bUxBYWsyRnRXWjlyX0FsMzZISHRUaDNNTTlBd0RkRlR4ZDdnUUs1dkEzdGdpYWFCRkZlY3g0LWI1T25ibmQzNQ?oc=5",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article concerns a Moroccan agritech startup shutting down after a funding shortfall; there is no Singapore nexus (no Singapore entity, office, or operations mentioned). Additionally, the company is not specifically named in the title, only described generically as a 'Moroccan Agritech Startup'.",
+      "rejection_reason": "not-sg"
     },
     {
       "original_company": "Anz Exits Sme Business In Five Asian Countries",
-      "llm_company": "Anz Exits Sme Business In Five Asian Countries",
+      "llm_company": "ANZ",
       "source_link": "https://theedgemalaysia.com/article/anz-exits-sme-business-five-asian-countries-cuts-around-100-jobs",
       "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "ANZ announced the exit of its SME business in five Asian countries, cutting around 100 jobs. Singapore is one of the five Asian countries."
     },
     {
       "original_company": "Chugai Expands Singapore R&d Base With Further Investment In Drug Discovery | Lianhe Zaobao",
-      "llm_company": "Chugai Expands Singapore R&d Base With Further Investment In Drug Discovery | Lianhe Zaobao",
+      "llm_company": "Chugai Pharmabody Research (Chugai Pharmaceutical)",
       "source_link": "https://www.zaobao.com.sg/en/finance/singapore/chugai-pharmabody-research-ceo-futa-mimoto-singapore-regions-best-base-drug-rd",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The article covers Chugai's expansion of its Singapore R&D base with further investment in drug discovery — a growth/investment announcement, the opposite of a layoff. No job cuts, retrenchment, or closure are reported.",
+      "rejection_reason": "job-posting"
     },
     {
       "original_company": "Novo Nordisk Trims Danish Ranks Under Doustdar Overhaul As Awiqli Debuts In",
-      "llm_company": "Novo Nordisk Trims Danish Ranks Under Doustdar Overhaul As Awiqli Debuts In",
+      "llm_company": "Novo Nordisk",
       "source_link": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/novo-nordisk-trims-danish-ranks-under-doustdar-overhaul-as-awiqli-debuts-in-singapore/70589526",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article reports on job cuts in Denmark; the mention of Singapore refers to a new subsidiary debut, not a layoff.",
+      "rejection_reason": "not-sg"
     },
     {
       "original_company": "Multi-currency Mobile Wallet Ichange Hit By Cyber Breach; Card Services Remain Down - The Business Times",
-      "llm_company": "Multi-currency Mobile Wallet Ichange Hit By Cyber Breach; Card Services Remain Down - The Business Times",
+      "llm_company": "iChange",
       "source_link": "https://www.businesstimes.com.sg/companies-markets/multi-currency-mobile-wallet-ichange-hit-cyber-breach-card-services-remain-down",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The article reports a cyber breach at iChange with card services remaining down; it contains no job cuts, retrenchment, or closure, so it is not a layoff event and therefore not follow-up coverage of the tracked layoff event.",
+      "rejection_reason": "vague"
     },
     {
       "original_company": "Thunes To Acquire Denmark's Januar For Cross-border Stablecoin Payments - Fintech",
-      "llm_company": "Thunes To Acquire Denmark's Januar For Cross-border Stablecoin Payments - Fintech",
+      "llm_company": "Thunes",
       "source_link": "https://fintechnews.sg/143121/digitalassets/thunes-januar/",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article covers Thunes' acquisition of Denmark's Januar for cross-border stablecoin payments; no job cuts, retrenchment, or closure are reported. This is M&A news, not a layoff event.",
+      "rejection_reason": "vague"
     },
     {
       "original_company": "Vinnie Chan",
       "llm_company": "Vinnie Chan",
       "source_link": "https://exa.ai/library/person/y0b9zcqtytg",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The subject is a person (Vinnie Chan), not a company. A profile page is not a layoff event.",
+      "rejection_reason": "personal"
     },
     {
       "original_company": "Doordash's February",
-      "llm_company": "Doordash's February",
+      "llm_company": "Doordash",
       "source_link": "https://www.workforceobserver.com/wire/company/2026/12/doordash-s-february-cuts-are-geographic-retrenchment-not-an-ai-story",
       "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article reports on Doordash's February 2026 geographic retrenchment, specifically citing 85 Singapore job cuts."
     },
     {
       "original_company": "Ninja Van Ends Consumer-to-consumer Deliveries, Pick-up And Drop-off Services In S'pore | The Straits Times",
-      "llm_company": "Ninja Van Ends Consumer-to-consumer Deliveries, Pick-up And Drop-off Services In S'pore | The Straits Times",
+      "llm_company": "Ninja Van",
       "source_link": "https://www.straitstimes.com/business/ninja-van-to-end-pick-up-drop-off-services-and-consumer-to-consumer-deliveries-in-singapore",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "confirmed",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Ninja Van is ending consumer-to-consumer and pick-up-and-drop-off services in Singapore, which implies job losses."
     },
     {
       "original_company": "Ninja Van Will End Its Pick-up And Drop-off Service, As Well As… — Mothership — Tg.me",
-      "llm_company": "Ninja Van Will End Its Pick-up And Drop-off Service, As Well As… — Mothership — Tg.me",
+      "llm_company": "Ninja Van",
       "source_link": "https://tg.me/mothershipsg/35448",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Rate limit exceeded: free-models-per-min.  | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "Ninja Van, a Singapore-headquartered logistics company, announced it will end its pick-up and drop-off (PUDO) service. As an announced future closure of a Singapore business operation that implies job losses, it is classified as rumored per the closure rules; no headcount was disclosed in the available snippet."
     },
     {
       "original_company": "Diane Wong",
       "llm_company": "Diane Wong",
       "source_link": "https://exa.ai/library/person/jmw6k94p60b",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Rate limit exceeded: free-models-per-min.  | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "This is a person profile page from Exa's library, not a news article about a layoff. No specific company, layoff event, or Singapore nexus is identifiable; the 'company' field is an individual's name.",
+      "rejection_reason": "vague"
     },
     {
       "original_company": "As Shopee And Peers Split The Pie, A Logistics Unicorn That Lost Usd 100 Million Shuts Its Indonesia Business — Belugaglobal",
-      "llm_company": "As Shopee And Peers Split The Pie, A Logistics Unicorn That Lost Usd 100 Million Shuts Its Indonesia Business — Belugaglobal",
+      "llm_company": "Ninja Van",
       "source_link": "https://global.baijingapp.com/article/ninja-van-exits-indonesia-logistics-unicorn",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "Although Ninja Van is a Singapore-headquartered logistics firm, the event described is the shutdown of its Indonesia business, meaning the implied job losses are in Indonesia, not Singapore. This tracker counts Singapore jobs only, so a foreign-office closure with no stated Singapore impact has no Singapore nexus.",
+      "rejection_reason": "not-sg"
     },
     {
       "original_company": "Ninja Van To End Pick-up, Drop-off Services And Consumer-to-consumer Deliveries In Singapore - The Business Times",
-      "llm_company": "Ninja Van To End Pick-up, Drop-off Services And Consumer-to-consumer Deliveries In Singapore - The Business Times",
+      "llm_company": "Ninja Van",
       "source_link": "https://www.businesstimes.com.sg/singapore/ninja-van-end-pick-drop-services-and-consumer-consumer-deliveries-singapore",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "Ninja Van (Singapore-headquartered logistics firm) announced it will end pick-up/drop-off services and C2C deliveries in Singapore — a service-line wind-down that implies job losses, though no headcount is disclosed. Classified as rumored because it is an announced future closure rather than one already completed."
     },
     {
       "original_company": "Swiggy's Instamart Plans 340 Job",
-      "llm_company": "Swiggy's Instamart Plans 340 Job",
+      "llm_company": "Swiggy (Instamart)",
       "source_link": "https://www.techinasia.com/news/swiggys-instamart-plans-340-job-cuts-restructuring",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Swiggy's Instamart is an India-based quick-commerce unit and the planned 340 job cuts are part of an India restructuring; there is no Singapore entity, office, or workforce involved, so the scraped 'SG' headcount is a misattribution.",
+      "rejection_reason": "not-sg"
     },
     {
       "original_company": "Ninja Van Ends Singapore C2c And 800+ Pudo Services In December | Eebsing | Ebbsing",
-      "llm_company": "Ninja Van Ends Singapore C2c And 800+ Pudo Services In December | Eebsing | Ebbsing",
+      "llm_company": "Ninja Van",
       "source_link": "https://www.eebsing.com/en/news/singapore-ninja-van-ends-pudo-c2c-parcel-deliveries-dec-en-20261205",
       "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Ninja Van is ending C2C and PUDO services in Singapore, which implies job losses at the affected outlets and service lines."
     },
     {
       "original_company": "Kartavya Bhola, Ph.d",
-      "llm_company": "Kartavya Bhola, Ph.d",
+      "llm_company": "Kartavya Bhola",
       "source_link": "https://exa.ai/library/person/6d7b7dzrqvp",
-      "verdict": "needs_review",
-      "confidence": "low",
-      "provider": "none",
-      "notes": "All providers failed: openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error | openrouter: HTTP 429: Provider returned error"
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The subject is a person (Kartavya Bhola), not a company. The source is a personal profile page.",
+      "rejection_reason": "personal"
+    },
+    {
+      "original_company": "Exxonmobil To Close Steam Cracker In Singapore By June - Industrial Info Resources",
+      "llm_company": "ExxonMobil",
+      "source_link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPa3JNek8wbVJWU0tteWFzcUI5YWN1bjlab2ZCZmxVVjZpaFdOb0ZpTjhyUk9xV29GQ2c3VTJZdl9TZzVLUzNCaWl3ZU1QbWJ4WS1icXZWU1RoUVlHR2lWVlo1QkFRcUlweEEycnNtSGR6X3pKbDE5NnRGSHZMTkJoSFJyNzU2aU1vaFJEQ3ZCeDZEV0N4dkdFMi1waFMtQzM2TXFXQ2xvLXhsZw?oc=5",
+      "verdict": "rumored",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article announces the future closure of a steam cracker in Singapore by June 2026. As this is a planned/future closure, it is classified as rumored."
+    },
+    {
+      "original_company": "【シンガポール】ninja Vanが個人向け配送サービスを終了へ | メイド・イン・ジャパンの海外販路開拓支援ならkamo Consultancy",
+      "llm_company": "Ninja Van",
+      "source_link": "https://kamobs.com/south-east-news/singapore/ninja-van-2.html/2026/12/07/",
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "zai",
+      "notes": "The title indicates a future closure of a personal delivery service, which counts as a rumored layoff event."
+    },
+    {
+      "original_company": "Jeylani Peer",
+      "llm_company": "Jeylani Peer",
+      "source_link": "https://exa.ai/library/person/ky18hf7t44l",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "This is a person profile page from Exa's library, not a news article about a layoff. No company is named (the title is an individual's name), no layoff event is described, and there is no Singapore nexus.",
+      "rejection_reason": "vague"
+    },
+    {
+      "original_company": "Kla Opens Ang Mo Kio Expansion, Making Singapore Its Largest Global Manufacturing Base - Forbes",
+      "llm_company": "KLA",
+      "source_link": "https://forbesasiapacific.com/kla-opens-ang-mo-kio-expansion-making-singapore-its-largest-global-manufacturing-base/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article describes a new facility expansion in Ang Mo Kio, which indicates hiring rather than job cuts.",
+      "rejection_reason": "job-posting"
+    },
+    {
+      "original_company": "Headlines",
+      "llm_company": "GlobalFoundries",
+      "source_link": "https://www.singaporelawwatch.sg/Headlines/Ex-employee-sues-GlobalFoundries-for-at-least-528k-alleging-wrongful-dismissal",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "Article covers a single ex-employee's lawsuit against GlobalFoundries alleging wrongful dismissal, not a layoff or retrenchment event. No job cuts are announced or reported.",
+      "rejection_reason": "legal"
+    },
+    {
+      "original_company": "'fairchild Closure Won't Dampen Penang's Growth'",
+      "llm_company": "Fairchild Semiconductor",
+      "source_link": "https://theedgemalaysia.com/article/%E2%80%98fairchild-closure-won%E2%80%99t-dampen-penang%E2%80%99s-growth%E2%80%99",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "zai",
+      "notes": "The article concerns Fairchild's plant closure in Penang, Malaysia, and its economic impact on Penang — there is no Singapore nexus. Despite the shared word 'Penang', this is unrelated to the Singapore restaurant Penang Place (event penang-place-2026-11), so it is not follow-up coverage of that event and no event_id is returned.",
+      "rejection_reason": "not-sg"
     }
   ]
 }
