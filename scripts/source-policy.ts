@@ -23,6 +23,10 @@ export const REPUTABLE_DOMAINS = [
   'citywire.com',
   'law.asia',
   'asiaasset.com',
+  'zaobao.com',
+  'cnbc.com',
+  'afr.com',
+  'theedgemalaysia.com',
 ];
 
 const ARCHIVE_HOSTS = ['web.archive.org', 'archive.ph', 'archive.is'];
