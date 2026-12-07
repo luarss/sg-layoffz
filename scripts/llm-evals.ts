@@ -8,11 +8,20 @@
 //   DEEPSEEK_API_KEY=sk-... npm run eval:llm -- --samples 10  (10 from each category)
 //   DEEPSEEK_API_KEY=sk-... npm run eval:llm -- --golden     (frozen curated set, gated)
 
-import fs from 'node:fs';
 import { readCsv } from '../src/lib/csv';
 import { LayoffEntry } from '../src/lib/types';
-import { ProviderConfig, getProviderChain, callJsonWithChain, describeChain } from './llm-provider';
-import { SYSTEM_PROMPT, buildUserPrompt, parseModelVerdict, type ModelVerdict } from './llm-prompt';
+import { getProviderChain, describeChain } from './llm-provider';
+import { type ModelVerdict } from './llm-prompt';
+import {
+  evaluateEntry,
+  goldenGateFailures,
+  loadGoldenCases,
+  runGoldenCases,
+  scoreGolden,
+  type GoldenMetrics,
+  type GoldenResult,
+  type Ratio,
+} from './golden-eval';
 import { VAGUE_COMPANY, HEDGE_NOTES } from './validate';
 import { isAcceptVerdict } from '../src/lib/verdict';
 
@@ -94,35 +103,6 @@ function categoriseRejected(e: LayoffEntry): string {
   return 'other';
 }
 
-const EVAL_ATTEMPTS_PER_PROVIDER = 3;
-
-function allProvidersFailedVerdict(entry: LayoffEntry): ModelVerdict {
-  return {
-    verdict: 'needs_review',
-    confidence: 'low',
-    company: entry.company,
-    industry: 'Other',
-    date_announced: entry.date_announced,
-    date_reported: entry.date_reported,
-    jobs_cut_sg: null,
-    jobs_cut_global: null,
-    pct_workforce: null,
-    event_id: null,
-    notes: 'All providers failed',
-  };
-}
-
-async function evaluateEntry(chain: ProviderConfig[], entry: LayoffEntry): Promise<ModelVerdict> {
-  const { value } = await callJsonWithChain(chain, {
-    system: SYSTEM_PROMPT,
-    user: buildUserPrompt(entry),
-    parse: (raw) => parseModelVerdict(raw)?.verdict ?? null,
-    attempts: EVAL_ATTEMPTS_PER_PROVIDER,
-    log: () => {},
-  });
-  return value ?? allProvidersFailedVerdict(entry);
-}
-
 // ---- Sampling ---------------------------------------------------------------
 // Seeded RNG so a run is reproducible (a stable CI signal that doesn't flap from
 // random sampling). Override with `--seed <n>`; defaults to a fixed seed.
@@ -189,184 +169,80 @@ function pct(n: number, d: number): string {
   return d === 0 ? 'n/a' : `${((n / d) * 100).toFixed(1)}%`;
 }
 
-// ---- Main -------------------------------------------------------------------
-// ---- Golden set (frozen, gated) --------------------------------------------
-// A version-controlled set of hard, hand-labeled cases (data/eval-golden.json).
-// Unlike the sampled CSV eval, this pool never drifts, so its pass/fail is a
-// stable regression signal. It gates on three things the sampled eval can't:
-//   - 3-way verdict accuracy (confirmed/rumored/rejected), not just accept/reject
-//   - tier match, isolating over-confident rumored→confirmed upgrades
-//   - global-figure leakage: a worldwide headcount confirmed AND scoped to SG,
-//     the exact pattern that inflates the site's confirmed-only totalJobsCut
-interface GoldenCase {
-  id: string;
-  company: string;
-  date_announced: string;
-  jobs_cut: number | null;
-  pct_workforce: number | null;
-  source_link: string;
-  notes: string;
-  expected_verdict: 'confirmed' | 'rumored' | 'rejected';
-  category: string;
-  expected_scope: 'singapore' | 'partial' | 'global' | null;
-  global_figure: boolean;
+function ratioText(r: Ratio): string {
+  return `${pct(r.hits, r.total)} (${r.hits}/${r.total})`;
 }
 
-// Gate thresholds. Recalibrated to the current default model's (deepseek-v4-flash)
-// proven floor: the flash tier over-hedges hard cases to needs_review, so the
-// original 0.85/0.80 gate failed on model drift rather than a real repo regression.
-// accept/verdict are set to the observed floor with headroom for run-to-run
-// variance; tierMatch and the scope-leak count stay strict because those catch the
-// dangerous failure (rumored→confirmed upgrades, global headcounts scoped to SG)
-// that actually inflate the site's totals — and the model still holds them.
-const GOLDEN_GATES = {
-  acceptAccuracy: 0.75, // accept-vs-reject
-  verdictAccuracy: 0.65, // 3-way confirmed/rumored/rejected
-  tierMatch: 0.75, // confirmed-vs-rumored among accepted
-  maxScopeLeaks: 0, // global headcount confirmed AND scoped "singapore"
-};
-
-function goldenToEntry(c: GoldenCase): LayoffEntry {
-  // The golden fixture carries a single jobs_cut plus a global_figure flag. Feed it to
-  // the model as the scraped value on the correct side of the SG/global split so the
-  // input mirrors what production triage sees.
-  return {
-    company: c.company,
-    date_announced: c.date_announced,
-    date_reported: c.date_announced,
-    jobs_cut_sg: c.global_figure ? null : c.jobs_cut,
-    jobs_cut_global: c.global_figure ? c.jobs_cut : null,
-    pct_workforce: c.pct_workforce,
-    industry: 'Other',
-    source_link: c.source_link,
-    notes: c.notes,
-    status: 'confirmed', // unused by the prompt
-    event_id: '',
-  };
-}
-
-async function runGolden(): Promise<void> {
-  const path = `${process.cwd()}/data/eval-golden.json`;
-  const { cases } = JSON.parse(fs.readFileSync(path, 'utf-8')) as { cases: GoldenCase[] };
-
-  const chain = getProviderChain();
-  console.log(`\nLLM Golden Eval — chain: ${describeChain(chain)}`);
-  console.log(`Frozen set: ${cases.length} curated cases (data/eval-golden.json)\n`);
-
-  type Row = { c: GoldenCase; v: ModelVerdict };
-  const results: Row[] = [];
-  let done = 0;
-
-  async function run(c: GoldenCase) {
-    const v = await evaluateEntry(chain, goldenToEntry(c));
-    results.push({ c, v });
-    done++;
-    process.stdout.write(`\r  Progress: ${done}/${cases.length}`);
-  }
-
-  const tasks = cases.map((c) => () => run(c));
-  const CONCURRENCY = 3;
-  for (let i = 0; i < tasks.length; i += CONCURRENCY) {
-    await Promise.all(tasks.slice(i, i + CONCURRENCY).map((t) => t()));
-  }
-  console.log('\n');
-
-  const accepts = isAcceptVerdict;
-
-  // ---- core metrics ----
-  const verdictCorrect = results.filter((r) => r.v.verdict === r.c.expected_verdict).length;
-  const acceptCorrect = results.filter(
-    (r) => accepts(r.v.verdict) === accepts(r.c.expected_verdict)
-  ).length;
-
-  // ---- tier (accepted on both sides) ----
-  const tierRows = results.filter(
-    (r) => accepts(r.c.expected_verdict) && accepts(r.v.verdict)
-  );
-  const tierMatch = tierRows.filter((r) => r.v.verdict === r.c.expected_verdict).length;
-  const overConfident = tierRows.filter(
-    (r) => r.c.expected_verdict === 'rumored' && r.v.verdict === 'confirmed'
-  );
-  const underConfident = tierRows.filter(
-    (r) => r.c.expected_verdict === 'confirmed' && r.v.verdict === 'rumored'
-  );
-
-  // ---- scope (global-figure handling) ----
-  const globalCases = results.filter((r) => r.c.global_figure);
-  const scopeLeaks = globalCases.filter(
-    (r) => r.v.verdict === 'confirmed' && r.v.headcount_scope === 'singapore'
-  );
-  const scopeRecognised = globalCases.filter(
-    (r) => r.v.headcount_scope === 'global' || r.v.headcount_scope === 'partial'
-  );
-  const scopeLabeled = results.filter((r) => r.c.expected_scope != null);
-  const scopeExact = scopeLabeled.filter((r) => r.v.headcount_scope === r.c.expected_scope);
-
-  const n = results.length;
+function printGoldenMetrics(metrics: GoldenMetrics): void {
   console.log('='.repeat(60));
   console.log('GOLDEN METRICS');
   console.log('='.repeat(60));
-  console.log(`  Accept/reject accuracy : ${pct(acceptCorrect, n)} (${acceptCorrect}/${n})`);
-  console.log(`  3-way verdict accuracy : ${pct(verdictCorrect, n)} (${verdictCorrect}/${n})`);
-  console.log(`  Tier match (accepted)  : ${pct(tierMatch, tierRows.length)} (${tierMatch}/${tierRows.length})`);
-  console.log(`    over-confident  : ${overConfident.length} (rumored → confirmed)`);
-  console.log(`    under-confident : ${underConfident.length} (confirmed → rumored)`);
-  console.log(`  Scope recognised (global figs) : ${pct(scopeRecognised.length, globalCases.length)} (${scopeRecognised.length}/${globalCases.length})`);
-  console.log(`  Scope exact (all labeled)      : ${pct(scopeExact.length, scopeLabeled.length)} (${scopeExact.length}/${scopeLabeled.length})`);
-  console.log(`  Global-figure leaks (→SG)      : ${scopeLeaks.length}`);
+  console.log(`  Accept/reject accuracy : ${ratioText(metrics.accept)}`);
+  console.log(`  3-way verdict accuracy : ${ratioText(metrics.verdict)}`);
+  console.log(`  Tier match (accepted)  : ${ratioText(metrics.tier)}`);
+  console.log(`    over-confident  : ${metrics.overConfident.length} (rumored → confirmed)`);
+  console.log(`    under-confident : ${metrics.underConfident.length} (confirmed → rumored)`);
+  console.log(`  SG headcount accuracy  : ${ratioText(metrics.headcount)}`);
+  console.log(`  Scope recognised (global figs) : ${ratioText(metrics.scopeRecognised)}`);
+  console.log(`  Scope exact (all labeled)      : ${ratioText(metrics.scopeExact)}`);
+  console.log(`  Global-figure leaks (→SG)      : ${metrics.scopeLeaks.length}`);
+}
 
-  // ---- per-category ----
-  const cats = [...new Set(results.map((r) => r.c.category))].sort();
+function printGoldenCategories(results: GoldenResult[]): void {
   console.log('\n' + '='.repeat(60));
   console.log('PER-CATEGORY (3-way verdict accuracy)');
   console.log('='.repeat(60));
-  for (const cat of cats) {
-    const rows = results.filter((r) => r.c.category === cat);
+  for (const category of [...new Set(results.map((r) => r.c.category))].sort()) {
+    const rows = results.filter((r) => r.c.category === category);
     const ok = rows.filter((r) => r.v.verdict === r.c.expected_verdict).length;
-    console.log(`  ${cat.padEnd(22)} ${pct(ok, rows.length).padStart(7)} (${ok}/${rows.length})`);
+    console.log(`  ${category.padEnd(22)} ${pct(ok, rows.length).padStart(7)} (${ok}/${rows.length})`);
   }
+}
 
-  // ---- errors ----
+function printGoldenErrors(results: GoldenResult[], metrics: GoldenMetrics): void {
   const errors = results.filter((r) => r.v.verdict !== r.c.expected_verdict);
   if (errors.length > 0) {
     console.log('\n' + '='.repeat(60));
     console.log('ERRORS');
     console.log('='.repeat(60));
     for (const e of errors) {
-      console.log(
-        `  [${e.c.expected_verdict} → ${e.v.verdict}] ${e.c.id}: ${e.c.company.slice(0, 60)}`
-      );
+      console.log(`  [${e.c.expected_verdict} → ${e.v.verdict}] ${e.c.id}: ${e.c.company.slice(0, 60)}`);
     }
   }
-  if (scopeLeaks.length > 0) {
+  for (const r of metrics.headcountMisses) {
+    console.log(`  [headcount ${r.c.expected_jobs_cut_sg} → ${r.v.jobs_cut_sg}] ${r.c.id}`);
+  }
+  if (metrics.scopeLeaks.length > 0) {
     console.log('\n  Global-figure leaks (confirmed + scoped Singapore):');
-    for (const r of scopeLeaks) console.log(`    - ${r.c.id}: ${r.c.company.slice(0, 60)}`);
+    for (const r of metrics.scopeLeaks) console.log(`    - ${r.c.id}: ${r.c.company.slice(0, 60)}`);
   }
+}
 
-  // ---- gate ----
-  const acceptAcc = acceptCorrect / n;
-  const verdictAcc = verdictCorrect / n;
-  const tierAcc = tierRows.length ? tierMatch / tierRows.length : 1;
-  const fails: string[] = [];
-  if (acceptAcc < GOLDEN_GATES.acceptAccuracy)
-    fails.push(`accept accuracy ${(acceptAcc * 100).toFixed(1)}% < ${GOLDEN_GATES.acceptAccuracy * 100}%`);
-  if (verdictAcc < GOLDEN_GATES.verdictAccuracy)
-    fails.push(`verdict accuracy ${(verdictAcc * 100).toFixed(1)}% < ${GOLDEN_GATES.verdictAccuracy * 100}%`);
-  if (tierAcc < GOLDEN_GATES.tierMatch)
-    fails.push(`tier match ${(tierAcc * 100).toFixed(1)}% < ${GOLDEN_GATES.tierMatch * 100}%`);
-  if (scopeLeaks.length > GOLDEN_GATES.maxScopeLeaks)
-    fails.push(`${scopeLeaks.length} global-figure leak(s) > ${GOLDEN_GATES.maxScopeLeaks}`);
-
+function printGoldenGate(failures: string[]): void {
   console.log('\n' + '='.repeat(60));
-  if (fails.length === 0) {
-    console.log('Golden eval — ✓ PASS');
-  } else {
-    console.log('Golden eval — ✗ FAIL');
-    for (const f of fails) console.log(`  - ${f}`);
-  }
+  console.log(failures.length === 0 ? 'Golden eval — ✓ PASS' : 'Golden eval — ✗ FAIL');
+  for (const failure of failures) console.log(`  - ${failure}`);
   console.log('='.repeat(60) + '\n');
+}
 
-  if (fails.length > 0) process.exit(1);
+async function runGolden(): Promise<void> {
+  const cases = loadGoldenCases();
+  const chain = getProviderChain();
+  console.log(`\nLLM Golden Eval — chain: ${describeChain(chain)}`);
+  console.log(`Frozen set: ${cases.length} curated cases (data/eval-golden.json)\n`);
+
+  const results = await runGoldenCases(chain, cases, {
+    onProgress: (done) => process.stdout.write(`\r  Progress: ${done}/${cases.length}`),
+  });
+  console.log('\n');
+
+  const metrics = scoreGolden(results);
+  printGoldenMetrics(metrics);
+  printGoldenCategories(results);
+  printGoldenErrors(results, metrics);
+  const failures = goldenGateFailures(metrics);
+  printGoldenGate(failures);
+  if (failures.length > 0) process.exit(1);
 }
 
 async function main() {
