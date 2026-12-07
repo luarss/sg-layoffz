@@ -18,6 +18,7 @@ export interface ReviewEntry extends LayoffEntry {
   review_id: string;
   candidate_urls: string;
   snippet: string;
+  source_text?: string;
 }
 
 export interface AggregateStats {

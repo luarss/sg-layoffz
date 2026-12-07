@@ -15,6 +15,16 @@ vi.mock('../src/lib/csv', async (importOriginal) => ({
   },
 }));
 
+const cachedQuotes = vi.hoisted(() => ({ calls: [] as unknown[][] }));
+
+vi.mock('../scripts/headcount-grounding', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../scripts/headcount-grounding')>()),
+  cacheSourceQuotes: (entries: unknown[]) => {
+    cachedQuotes.calls.push(entries);
+    return 0;
+  },
+}));
+
 import {
   dedupeHits,
   hitToReviewEntry,
@@ -61,6 +71,11 @@ function candidate(over: Partial<ReviewEntry> = {}): ReviewEntry {
 }
 
 describe('hitToReviewEntry', () => {
+  it('keeps the full headline and snippet as verbatim source text', () => {
+    const entry = hitToReviewEntry(hit({ snippet: 'x'.repeat(400) }), 0);
+    expect(entry.source_text).toBe(`Acme cuts 120 jobs in Singapore - The Straits Times. ${'x'.repeat(400)}`);
+  });
+
   it('formats a Google News entry with a bare timestamp id and bare fingerprint note', () => {
     const entry = hitToReviewEntry(hit(), 3);
     expect(entry.review_id).toMatch(/^\d+-3$/);
@@ -121,6 +136,7 @@ describe('ingestCandidates', () => {
       'rejected.csv': [layoff({ company: 'Noise', source_link: 'https://rejected.com/x' })],
     };
     csvFiles.appended = [];
+    cachedQuotes.calls = [];
     logs = [];
     vi.spyOn(console, 'log').mockImplementation((line: string) => {
       logs.push(line);
@@ -149,6 +165,7 @@ describe('ingestCandidates', () => {
     expect(written.map((e) => e.source_link)).toEqual(['https://new.com/zalora', 'https://new.com/grab']);
     expect(written[1].notes).toBe(`[gn:grab] | ${POTENTIAL_DUPLICATE_NOTE}`);
     expect(logs).toContain('SCRAPE_RESULT:source=google_news,new_entries=2,duplicates=5,potential_dupes=1');
+    expect(cachedQuotes.calls).toEqual([written]);
   });
 
   it('skips the queue write when nothing is new', () => {

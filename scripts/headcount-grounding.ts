@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import Papa from 'papaparse';
-import { LayoffEntry } from '../src/lib/types';
+import { LayoffEntry, ReviewEntry } from '../src/lib/types';
 import { normalizeUrl } from './url-normalize';
 
 export type SourceQuotes = Map<string, string[]>;
@@ -58,4 +58,43 @@ export function groundingCoverage(entries: LayoffEntry[], quotes: SourceQuotes):
     confirmedHeadcounts: confirmed.length,
     withSourceText: confirmed.filter((entry) => sourceTextFor(entry, quotes).length > 0).length,
   };
+}
+
+export interface SourceQuote {
+  source_link: string;
+  quote: string;
+}
+
+function quoteFor(entry: ReviewEntry): SourceQuote | null {
+  const quote = (entry.source_text ?? '').replace(/\s+/g, ' ').trim();
+  if (!entry.source_link || numbersIn(quote).length === 0) return null;
+  return { source_link: entry.source_link, quote };
+}
+
+export function newSourceQuotes(entries: ReviewEntry[], existing: SourceQuotes): SourceQuote[] {
+  const fresh: SourceQuote[] = [];
+  const seen = new Set<string>();
+  for (const entry of entries) {
+    const candidate = quoteFor(entry);
+    if (!candidate) continue;
+    const url = normalizeUrl(candidate.source_link);
+    const key = `${url}\n${candidate.quote}`;
+    if (seen.has(key) || (existing.get(url) ?? []).includes(candidate.quote)) continue;
+    seen.add(key);
+    fresh.push(candidate);
+  }
+  return fresh;
+}
+
+export function cacheSourceQuotes(
+  entries: ReviewEntry[],
+  filePath = path.join(process.cwd(), 'data', SOURCE_QUOTES_FILE)
+): number {
+  const fresh = newSourceQuotes(entries, readSourceQuotes(filePath));
+  if (fresh.length === 0) return 0;
+  const rows = Papa.unparse(fresh, { header: false, newline: '\n' });
+  const existing = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : 'source_link,quote\n';
+  const separator = existing.endsWith('\n') ? '' : '\n';
+  fs.writeFileSync(filePath, `${existing}${separator}${rows}\n`);
+  return fresh.length;
 }
