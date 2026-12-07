@@ -380,7 +380,7 @@ async function main() {
 
   const summary = {
     run_date: todayIso(),
-    providers: chain.map((p) => ({ name: p.name, model: p.model })),
+    providers: chain.map((p) => ({ name: p.name, model: p.model, models: p.models })),
     timed_out: timedOut,
     total: summaryRows.length,
     confirmed: summaryRows.filter((r) => r.verdict === 'confirmed').length,

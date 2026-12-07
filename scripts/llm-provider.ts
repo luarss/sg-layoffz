@@ -4,6 +4,11 @@ export { rateLimitWaitMs } from 'tollfree';
 export type { ChatClient } from 'tollfree';
 
 export const DEFAULT_OPENROUTER_MODEL = 'google/gemma-4-31b-it:free';
+export const OPENROUTER_FALLBACK_MODELS = [
+  DEFAULT_OPENROUTER_MODEL,
+  'google/gemma-4-26b-a4b-it:free',
+  'nvidia/nemotron-3-ultra-550b-a55b:free',
+];
 
 export type ProviderConfig = ChainProvider;
 export type ChatProvider = ChainProvider;
@@ -33,18 +38,20 @@ function requestLimits(): Pick<ChainSpec, 'timeoutMs' | 'maxRetries'> {
   return { timeoutMs: REQUEST_TIMEOUT_MS, maxRetries: REQUEST_MAX_RETRIES };
 }
 
+function openrouterModels(): string[] {
+  const override = process.env.OPENROUTER_MODEL;
+  const models = override ? [override, ...OPENROUTER_FALLBACK_MODELS] : OPENROUTER_FALLBACK_MODELS;
+  return [...new Set(models)];
+}
+
 function chainSpecs(): ChainSpec[] {
-  const specs: ChainSpec[] = [{ name: 'deepseek', model: process.env.DEEPSEEK_MODEL || 'deepseek-v4-flash', ...requestLimits() }];
-  if (process.env.MIMO_BASE_URL) {
-    specs.push({ name: 'mimo', keyEnv: 'MIMO_API_KEY', model: process.env.MIMO_MODEL || 'mimo-v2.5', ...requestLimits() });
-  }
-  specs.push({
-    name: 'openrouter',
-    model: process.env.OPENROUTER_MODEL || DEFAULT_OPENROUTER_MODEL,
-    headers: OPENROUTER_HEADERS,
-    ...requestLimits(),
-  });
-  return specs;
+  return [
+    { name: 'deepseek', model: process.env.DEEPSEEK_MODEL || 'deepseek-v4-flash', ...requestLimits() },
+    { name: 'mimo', model: process.env.MIMO_MODEL || 'mimo-v2.5', ...requestLimits() },
+    { name: 'zai', ...requestLimits() },
+    { name: 'nvidia', ...requestLimits() },
+    { name: 'openrouter', models: openrouterModels(), headers: OPENROUTER_HEADERS, ...requestLimits() },
+  ];
 }
 
 export function getProviderChain(): ProviderConfig[] {
@@ -55,7 +62,9 @@ export function getProviderChain(): ProviderConfig[] {
     throw new Error(
       'No LLM provider configured. Set at least one of:\n' +
       '  DEEPSEEK_API_KEY\n' +
-      '  MIMO_API_KEY + MIMO_BASE_URL\n' +
+      '  MIMO_API_KEY (or XIAOMI_API_KEY)\n' +
+      '  ZAI_API_KEY\n' +
+      '  NVIDIA_API_KEY\n' +
       '  OPENROUTER_API_KEY'
     );
   }
@@ -67,7 +76,7 @@ export function injectedProvider(name: string, client: ChatClient, model: string
 }
 
 export function describeChain(chain: ChatProvider[]): string {
-  return chain.map((provider) => `${provider.name}(${provider.model})`).join(' → ');
+  return chain.map((provider) => `${provider.name}(${provider.models.join(' | ')})`).join(' → ');
 }
 
 export async function callJsonWithChain<T>(
