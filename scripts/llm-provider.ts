@@ -25,7 +25,7 @@ export interface JsonCallOptions<T> {
   wait?: (ms: number) => Promise<void>;
 }
 
-const MAX_TOKENS = 4096;
+const MAX_TOKENS = 8192;
 const REQUEST_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS) || 120_000;
 const REQUEST_MAX_RETRIES = Number.isFinite(Number(process.env.LLM_MAX_RETRIES))
   ? Number(process.env.LLM_MAX_RETRIES)
@@ -49,7 +49,7 @@ function openrouterModels(): string[] {
 function chainSpecs(): ChainSpec[] {
   return [
     { name: 'deepseek', model: process.env.DEEPSEEK_MODEL || 'deepseek-v4-flash', ...requestLimits() },
-    { name: 'mimo', model: process.env.MIMO_MODEL || 'mimo-v2.5', ...requestLimits() },
+    { name: 'mimo', model: process.env.MIMO_MODEL || 'mimo-v2.6-flash', ...requestLimits() },
     { name: 'zai', models: ZAI_FREE_MODELS, ...requestLimits() },
     { name: 'nvidia', models: NVIDIA_MODELS, ...requestLimits() },
     { name: 'openrouter', models: openrouterModels(), headers: OPENROUTER_HEADERS, ...requestLimits() },
