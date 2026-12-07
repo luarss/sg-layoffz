@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ChatClient,
   DEFAULT_OPENROUTER_MODEL,
+  OPENROUTER_FALLBACK_MODELS,
   callJsonWithChain,
   describeChain,
   getProviderChain,
@@ -13,60 +14,98 @@ describe('getProviderChain', () => {
     vi.unstubAllEnvs();
   });
 
+  const KEY_ENVS = ['DEEPSEEK_API_KEY', 'MIMO_API_KEY', 'XIAOMI_API_KEY', 'ZAI_API_KEY', 'NVIDIA_API_KEY', 'OPENROUTER_API_KEY'];
+
+  function clearEnv() {
+    for (const name of [...KEY_ENVS, 'LLM_PROVIDER', 'MIMO_BASE_URL', 'OPENROUTER_MODEL', 'DEEPSEEK_MODEL', 'MIMO_MODEL']) {
+      vi.stubEnv(name, '');
+    }
+  }
+
   function stubAllKeys() {
-    vi.stubEnv('LLM_PROVIDER', '');
+    clearEnv();
     vi.stubEnv('DEEPSEEK_API_KEY', 'd');
     vi.stubEnv('MIMO_API_KEY', 'm');
-    vi.stubEnv('MIMO_BASE_URL', 'https://mimo.example/v1');
+    vi.stubEnv('ZAI_API_KEY', 'z');
+    vi.stubEnv('NVIDIA_API_KEY', 'n');
     vi.stubEnv('OPENROUTER_API_KEY', 'o');
-    vi.stubEnv('OPENROUTER_MODEL', '');
-    vi.stubEnv('DEEPSEEK_MODEL', '');
-    vi.stubEnv('MIMO_MODEL', '');
+  }
+
+  function onlyOpenRouter() {
+    clearEnv();
+    vi.stubEnv('LLM_PROVIDER', 'openrouter');
+    vi.stubEnv('OPENROUTER_API_KEY', 'test-key');
   }
 
   it('defaults OpenRouter to a served free model, not the retired owl-alpha slug', () => {
-    vi.stubEnv('LLM_PROVIDER', 'openrouter');
-    vi.stubEnv('OPENROUTER_API_KEY', 'test-key');
-    vi.stubEnv('OPENROUTER_MODEL', '');
+    onlyOpenRouter();
     const [openrouter] = getProviderChain();
     expect(openrouter.model).toBe(DEFAULT_OPENROUTER_MODEL);
-    expect(openrouter.model).not.toBe('openrouter/owl-alpha');
-    expect(openrouter.model.endsWith(':free')).toBe(true);
+    expect(openrouter.models).not.toContain('openrouter/owl-alpha');
+    expect(openrouter.models.every((model) => model.endsWith(':free'))).toBe(true);
   });
 
-  it('honours an OPENROUTER_MODEL override', () => {
-    vi.stubEnv('LLM_PROVIDER', 'openrouter');
-    vi.stubEnv('OPENROUTER_API_KEY', 'test-key');
+  it('rotates OpenRouter through several free models', () => {
+    onlyOpenRouter();
+    expect(getProviderChain()[0].models).toEqual(OPENROUTER_FALLBACK_MODELS);
+    expect(OPENROUTER_FALLBACK_MODELS.length).toBeGreaterThan(1);
+  });
+
+  it('tries an OPENROUTER_MODEL override first, then the fallbacks', () => {
+    onlyOpenRouter();
     vi.stubEnv('OPENROUTER_MODEL', 'some/other-model');
-    expect(getProviderChain()[0].model).toBe('some/other-model');
+    expect(getProviderChain()[0].models).toEqual(['some/other-model', ...OPENROUTER_FALLBACK_MODELS]);
   });
 
-  it('orders DeepSeek → MiMo → OpenRouter with the expected models', () => {
+  it('does not repeat an override that is already a fallback', () => {
+    onlyOpenRouter();
+    vi.stubEnv('OPENROUTER_MODEL', DEFAULT_OPENROUTER_MODEL);
+    expect(getProviderChain()[0].models).toEqual(OPENROUTER_FALLBACK_MODELS);
+  });
+
+  it('orders DeepSeek → MiMo → Z.ai → NVIDIA → OpenRouter', () => {
     stubAllKeys();
-    expect(describeChain(getProviderChain())).toBe(
-      `deepseek(deepseek-v4-flash) → mimo(mimo-v2.5) → openrouter(${DEFAULT_OPENROUTER_MODEL})`
+    expect(getProviderChain().map((provider) => provider.name)).toEqual(['deepseek', 'mimo', 'zai', 'nvidia', 'openrouter']);
+  });
+
+  it('describes every model in the chain', () => {
+    stubAllKeys();
+    expect(describeChain(getProviderChain())).toContain(
+      `openrouter(${OPENROUTER_FALLBACK_MODELS.join(' | ')})`
     );
   });
 
-  it('uses the MiMo base URL and requires it to include MiMo', () => {
+  it('includes MiMo without a base URL override and accepts the XIAOMI_API_KEY alias', () => {
+    clearEnv();
+    vi.stubEnv('XIAOMI_API_KEY', 'x');
+    const [mimo] = getProviderChain();
+    expect(mimo.name).toBe('mimo');
+    expect(mimo.apiKey).toBe('x');
+    expect(mimo.baseUrl).toBe('https://api.xiaomimimo.com/v1');
+  });
+
+  it('honours a MIMO_BASE_URL override', () => {
     stubAllKeys();
+    vi.stubEnv('MIMO_BASE_URL', 'https://mimo.example/v1');
     expect(getProviderChain()[1].baseUrl).toBe('https://mimo.example/v1');
-    vi.stubEnv('MIMO_BASE_URL', '');
-    expect(getProviderChain().map((provider) => provider.name)).toEqual(['deepseek', 'openrouter']);
+  });
+
+  it('skips providers without a key', () => {
+    clearEnv();
+    vi.stubEnv('ZAI_API_KEY', 'z');
+    vi.stubEnv('OPENROUTER_API_KEY', 'o');
+    expect(getProviderChain().map((provider) => provider.name)).toEqual(['zai', 'openrouter']);
   });
 
   it('applies request limits and OpenRouter attribution headers', () => {
     stubAllKeys();
     const chain = getProviderChain();
     expect(chain.every((provider) => provider.timeoutMs === 120_000 && provider.maxRetries === 1)).toBe(true);
-    expect(chain[2].headers['X-Title']).toBe('sg-layoffz');
+    expect(chain[chain.length - 1].headers['X-Title']).toBe('sg-layoffz');
   });
 
   it('throws when no provider has a key', () => {
-    vi.stubEnv('LLM_PROVIDER', '');
-    vi.stubEnv('DEEPSEEK_API_KEY', '');
-    vi.stubEnv('MIMO_API_KEY', '');
-    vi.stubEnv('OPENROUTER_API_KEY', '');
+    clearEnv();
     expect(() => getProviderChain()).toThrow(/No LLM provider configured/);
   });
 });
