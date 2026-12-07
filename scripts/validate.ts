@@ -11,6 +11,7 @@ import { isSafeHttpUrl } from '../src/lib/safeUrl';
 import { extractGnFingerprint } from './deduplicate';
 import { normalizeUrl } from './url-normalize';
 import { DOUBLE_COUNT_REVIEW_WINDOW_DAYS, SAME_EVENT_WINDOW_DAYS } from './same-event';
+import { COVERAGE_RATIO, CoverageGap, findCoverageGaps } from './coverage-alarm';
 
 const SUPERSEDED_RUMOR_WINDOW_DAYS = 30;
 const MIN_NAME_SPLIT_KEY_LENGTH = 4;
@@ -36,7 +37,8 @@ export type IntegrityWarningType =
   | 'possible-same-event'
   | 'same-day-same-event'
   | 'name-split'
-  | 'headline-company';
+  | 'headline-company'
+  | 'coverage-gap';
 
 export interface IntegrityWarning {
   type: IntegrityWarningType;
@@ -49,6 +51,8 @@ export interface IntegrityWarning {
 // Integrity finding types that are promoted to hard errors (block `npm run validate`
 // with exit 1) rather than staying advisory.
 const HARD_INTEGRITY_ERROR_TYPES = new Set<IntegrityWarningType>(['same-day-same-event', 'headline-company']);
+
+const BASELINE_EXEMPT_TYPES = new Set<IntegrityWarningType>(['coverage-gap']);
 
 const PER_ROW_ADVISORY_TYPES = new Set<IntegrityWarningType>([
   'unarchived-confirmed',
@@ -641,6 +645,21 @@ function perRowAdvisories(item: IndexedEntry, now: string, confirmedEventIds: Se
   return warnings;
 }
 
+function coverageWarning(gap: CoverageGap): IntegrityWarning {
+  const window = `${gap.trailingMonths[0]}..${gap.trailingMonths[gap.trailingMonths.length - 1]}`;
+  return {
+    type: 'coverage-gap',
+    eventIds: [],
+    rows: [],
+    identity: gap.month,
+    message: `Coverage gap: ${gap.month} has ${gap.count} rows, below ${COVERAGE_RATIO * 100}% of the trailing median ${gap.trailingMedian} (${window}) — check that scraping and triage ran that month`,
+  };
+}
+
+export function findCoverageWarnings(entries: LayoffEntry[], now: string = today()): IntegrityWarning[] {
+  return findCoverageGaps(entries, now.slice(0, 7)).map(coverageWarning);
+}
+
 export function checkIntegrity(
   entries: LayoffEntry[],
   distinctPairs: Set<string> = readDistinctEventPairs(),
@@ -664,6 +683,7 @@ export function checkIntegrity(
     ...findUnarchivedConfirmed(indexed),
     ...findDuplicateSources(indexed),
     ...indexed.flatMap((item) => perRowAdvisories(item, now, confirmedEventIds)),
+    ...findCoverageWarnings(entries, now),
   ];
 }
 
@@ -860,13 +880,22 @@ export function newWarnings(current: IntegrityWarning[], baseline: IntegrityWarn
   return current.filter((w) => !known.has(warningFingerprint(w)));
 }
 
+export function blockingRegressions(current: IntegrityWarning[], baseline: IntegrityWarning[]): IntegrityWarning[] {
+  return newWarnings(current, baseline).filter((w) => !BASELINE_EXEMPT_TYPES.has(w.type));
+}
+
 function reportBaselineRegressions(filename: string, ref: string, current: IntegrityWarning[]): IntegrityWarning[] {
   const baseline = warningsAtRef(ref, filename);
-  const added = newWarnings(current, baseline);
+  const added = blockingRegressions(current, baseline);
+  const advisory = newWarnings(current, baseline).length - added.length;
   const resolved = newWarnings(baseline, current).length;
   console.log(
-    `\nBaseline ${ref}: ${baseline.length} warning(s) then, ${current.length} now — ${added.length} new, ${resolved} resolved`
+    `\nBaseline ${ref}: ${baseline.length} warning(s) then, ${current.length} now — ${added.length} new, ${resolved} resolved` +
+      (advisory > 0 ? `, ${advisory} new advisory (not blocking)` : '')
   );
+  for (const w of newWarnings(current, baseline).filter((w) => !added.includes(w))) {
+    console.warn(`  [${w.type}] ${w.message}`);
+  }
   if (added.length === 0) return added;
   console.error(`❌ ${added.length} integrity warning(s) are new relative to ${ref}:`);
   for (const w of added) console.error(`  [${w.type}] ${rowLabel(w)}${w.message}`);
@@ -896,10 +925,16 @@ export function parseCliArgs(args: string[]): CliOptions {
 
 // CLI entry point — only when run directly (tsx scripts/validate.ts), not when
 // imported by another script (e.g. scripts/llm-evals.ts reuses the predicates).
+function annotateCoverageGaps(warnings: IntegrityWarning[]): void {
+  if (process.env.GITHUB_ACTIONS !== 'true') return;
+  for (const w of warnings) if (w.type === 'coverage-gap') console.log(`::warning::${w.message}`);
+}
+
 function main(): number {
   const options = parseCliArgs(process.argv.slice(2));
   if (options.baselineRef) assertGitRef(options.baselineRef);
   const { valid, warnings } = validateCsv(options.file, { verbose: options.verbose });
+  annotateCoverageGaps(warnings);
   const regressions = options.baselineRef ? reportBaselineRegressions(options.file, options.baselineRef, warnings) : [];
   return valid && regressions.length === 0 ? 0 : 1;
 }
