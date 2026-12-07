@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { findCoverageGaps, median, monthlyRowCounts, shiftMonth } from '../scripts/coverage-alarm';
+import { findCoverageGaps, median, monthlyEventCounts, shiftMonth } from '../scripts/coverage-alarm';
 import { blockingRegressions, findCoverageWarnings, newWarnings, warningFingerprint } from '../scripts/validate';
 import { LayoffEntry } from '../src/lib/types';
 
@@ -37,8 +37,23 @@ describe('month helpers', () => {
     expect(median([1, 2, 3, 4])).toBe(2.5);
   });
 
-  it('counts rows per month and ignores MOM reference rows and malformed dates', () => {
-    const counts = monthlyRowCounts([
+  it('counts each event once, in the month it was first announced', () => {
+    const counts = monthlyEventCounts([
+      row('2026-09-10', 1, { event_id: 'ubisoft-2026-09' }),
+      row('2026-09-20', 2, { event_id: 'ubisoft-2026-09' }),
+      row('2026-10-05', 3, { event_id: 'ubisoft-2026-09' }),
+      row('2026-10-06', 4),
+    ]);
+    expect([...counts].sort()).toEqual([['2026-09', 1], ['2026-10', 1]]);
+  });
+
+  it('counts rows without an event_id individually', () => {
+    const counts = monthlyEventCounts([row('2026-08-01', 1, { event_id: '' }), row('2026-08-02', 2, { event_id: '' })]);
+    expect([...counts]).toEqual([['2026-08', 2]]);
+  });
+
+  it('counts events per month and ignores MOM reference rows and malformed dates', () => {
+    const counts = monthlyEventCounts([
       row('2026-08-01', 1),
       row('2026-08-20', 2, { status: 'rumored' }),
       row('2026-08-21', 3, { status: 'reference' }),
