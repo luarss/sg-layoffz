@@ -38,7 +38,7 @@ import {
   type ClusterNode,
 } from './cluster';
 import { screenTriageBatch, datasetAnalyzer, type TriageCandidate } from './triage-guard';
-import { ALL_PROVIDERS_FAILED_PREFIX } from './triage-health';
+import { ALL_PROVIDERS_FAILED_PREFIX, tallyProviderErrors } from './triage-health';
 
 interface SummaryRow {
   original_company: string;
@@ -183,7 +183,7 @@ async function evaluateEntry(
   entry: LayoffEntry,
   eventIndex: Map<string, EventHint[]>,
   clusterHint: ClusterHint
-): Promise<{ verdict: ModelVerdict; provider: string }> {
+): Promise<{ verdict: ModelVerdict; provider: string; errors: string[] }> {
   const hints = selectEventHints(entry, eventIndex, clusterHint);
   const hintedIds = hintedEventIds(hints);
   const { value, provider, errors } = await callJsonWithChain(chain, {
@@ -192,9 +192,9 @@ async function evaluateEntry(
     parse: (raw) => parseModelVerdict(raw, hintedIds),
   });
 
-  if (!value) return { verdict: allProvidersFailedVerdict(entry, errors), provider };
+  if (!value) return { verdict: allProvidersFailedVerdict(entry, errors), provider, errors };
   if (value.discardedEventId) logDiscardedEventId(entry, value.discardedEventId, hintedIds);
-  return { verdict: withEntryDefaults(value.verdict, entry), provider };
+  return { verdict: withEntryDefaults(value.verdict, entry), provider, errors };
 }
 
 async function main() {
@@ -258,6 +258,7 @@ async function main() {
   // modest to avoid provider rate limits; override with TRIAGE_CONCURRENCY.
   const concurrency = Math.max(1, Number(process.env.TRIAGE_CONCURRENCY) || 5);
   let processed = 0;
+  const errorsPerCall: string[][] = [];
 
   for (let start = 0; start < queue.length; start += concurrency) {
     if (Date.now() - startedAt > budgetMs) {
@@ -277,6 +278,8 @@ async function main() {
         evaluateEntry(chain, entry, eventIndex, clusterHints.get(start + k) ?? NO_CLUSTER_HINT)
       )
     );
+
+    errorsPerCall.push(...results.map((result) => result.errors));
 
     for (let k = 0; k < window.length; k++) {
       const entry = window[k];
@@ -388,6 +391,7 @@ async function main() {
     rejected: summaryRows.filter((r) => r.verdict === 'rejected').length,
     needs_review: summaryRows.filter((r) => r.verdict === 'needs_review').length,
     remaining_queue: remaining.length,
+    provider_errors: tallyProviderErrors(errorsPerCall),
     rows: summaryRows,
   };
 

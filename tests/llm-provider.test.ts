@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   ChatClient,
   DEFAULT_OPENROUTER_MODEL,
+  NVIDIA_MODELS,
   OPENROUTER_FALLBACK_MODELS,
+  ZAI_FREE_MODELS,
   callJsonWithChain,
   describeChain,
   getProviderChain,
@@ -66,6 +68,17 @@ describe('getProviderChain', () => {
   it('orders DeepSeek → MiMo → Z.ai → NVIDIA → OpenRouter', () => {
     stubAllKeys();
     expect(getProviderChain().map((provider) => provider.name)).toEqual(['deepseek', 'mimo', 'zai', 'nvidia', 'openrouter']);
+  });
+
+  it('pins Z.ai and NVIDIA to models their APIs still serve, not the stale tollfree defaults', () => {
+    stubAllKeys();
+    const chain = getProviderChain();
+    const zai = chain.find((provider) => provider.name === 'zai');
+    const nvidia = chain.find((provider) => provider.name === 'nvidia');
+    expect(zai?.models).toEqual(ZAI_FREE_MODELS);
+    expect(zai?.models).not.toContain('glm-4-flash');
+    expect(nvidia?.models).toEqual(NVIDIA_MODELS);
+    expect(nvidia?.models).not.toContain('nvidia/nemotron-3-super-120b-a12b');
   });
 
   it('describes every model in the chain', () => {
