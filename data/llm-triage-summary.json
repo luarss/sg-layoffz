@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-07",
+  "run_date": "2026-12-08",
   "providers": [
     {
       "name": "deepseek",
@@ -10,9 +10,9 @@
     },
     {
       "name": "mimo",
-      "model": "mimo-v2.5",
+      "model": "mimo-v2.6-flash",
       "models": [
-        "mimo-v2.5"
+        "mimo-v2.6-flash"
       ]
     },
     {
@@ -42,315 +42,398 @@
     }
   ],
   "timed_out": false,
-  "total": 31,
-  "confirmed": 1,
-  "rumored": 6,
-  "rejected": 18,
-  "needs_review": 6,
-  "remaining_queue": 6,
+  "total": 39,
+  "confirmed": 4,
+  "rumored": 2,
+  "rejected": 33,
+  "needs_review": 0,
+  "remaining_queue": 0,
   "provider_errors": {
-    "deepseek: HTTP 402: Insufficient Balance": 31,
-    "mimo: HTTP 400: Unsupported model mimo-v2.5": 31,
-    "zai: HTTP 429: The service may be temporarily overloaded, please try again later": 60,
-    "zai: HTTP 429: Rate limit reached for requests": 27,
-    "zai: response truncated (finish_reason=length)": 8
+    "deepseek: HTTP 402: Insufficient Balance": 39
   },
   "rows": [
-    {
-      "original_company": "Singapore's Firth Investment Management Shuts Down - Asia Asset Management",
-      "llm_company": "Firth Investment Management",
-      "source_link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNXzd1anhseG40bVJzZVppcjFCQ3k4QVFfUllmV0VtdUdhc09nRTlzS2dFVlB3SW5OR081QnRjVzdFMXBZQjJkVG96LXVUMGdicTdCV1FteFMxNGxvOUlKWXRSeVZwalRMTlR4eHdIRnVkQmctQk9rbmhGTUNLb05CWVdXLUN4WGtsLUlCSmV6RVA2UkNXMkpDdHZR?oc=5",
-      "verdict": "needs_review",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Singapore-based Firth Investment Management has shut down, implying job losses."
-    },
-    {
-      "original_company": "Citi Private Banking Job",
-      "llm_company": "Citi",
-      "source_link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNNDRITUhpS0dqaXdDdDhZTVI3V0xSc2ozUWJXQ0xneTZPeUtWSUlqWGNTNHFFNUpDVnVmVGQzamJMS0NpcmV0T2NVNmdQaFZMNFRDbkNsTXFObDdVWlktYXk1d2hzeG5OSmpYTnBEYkF0enBDZkFYZENvS0RNbUpVVkZ6MzZYa1VvUmFF?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The title 'Citi Private Banking Job' indicates a job posting or search result, not a layoff event report.",
-      "rejection_reason": "job-posting"
-    },
-    {
-      "original_company": "Singapore's 23-year-old Malaysian Buffet Restaurant To Close Its Doors - Vnexpress",
-      "llm_company": "Malaysian Buffet Restaurant",
-      "source_link": "https://e.vnexpress.net/news/business/companies/singapore-s-23-year-old-malaysian-buffet-restaurant-to-close-its-doors-5147423.html",
-      "verdict": "needs_review",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Follow-up coverage of a confirmed restaurant closure in Singapore."
-    },
-    {
-      "original_company": "Semiconductor Equipment Maker Asa's Winding-up Bid Puts Workforce Stability Under Pressure — The Wire",
-      "llm_company": "Asa",
-      "source_link": "https://www.workforceobserver.com/wire/company/2026/12/semiconductor-equipment-maker-asa-s-winding-up-bid-puts-workforce-stability-under-pressure",
-      "verdict": "rejected",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "The article concerns a winding-up bid (a legal proceeding) that merely 'puts workforce stability under pressure' — no actual layoff or retrenchment is announced. The company name 'Asa' appears to be a truncated fragment (possibly a corporate suffix like 'ASA') rather than an identifiable company, there is no evident Singapore nexus, and the source is not an established credible outlet.",
-      "rejection_reason": "vague"
-    },
-    {
-      "original_company": "Advanced Systems Automation Faces Winding-up Application From Former Sponsor As Trading Suspension Woes Deepen | Lianhe Zaobao",
-      "llm_company": "Advanced Systems Automation",
-      "source_link": "https://www.zaobao.com.sg/en/finance/singapore/advanced-systems-automation-faces-financial-and-delisting-risks-former-sponsor-seeks-winding",
-      "verdict": "needs_review",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "A winding-up application implies the company is closing, which constitutes a layoff event, though the specific number of Singapore jobs cut is not disclosed."
-    },
-    {
-      "original_company": "Tsuruha Stock To Exit Singapore After Weak Profitability",
-      "llm_company": "Tsuruha Holdings",
-      "source_link": "https://www.ad-hoc-news.de/boerse/news/nebenwerte/tsuruha-stock-to-exit-singapore-after-weak-profitability/70551095",
-      "verdict": "rumored",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "Tsuruha, the Japanese drugstore chain, is reported to be exiting the Singapore market due to weak profitability — an announced future market closure that implies job losses at its Singapore operations, so it is classified as rumored. No headcount figures are disclosed and the source snippet is thin, hence medium confidence."
-    },
-    {
-      "original_company": "突发！连锁咖啡品牌关闭新加坡全部门店 咖啡网 12月05日更新",
-      "llm_company": "突发！连锁咖啡品牌关闭新加坡全部门店 咖啡网 12月05日更新",
-      "source_link": "https://www.gafei.com/kafeibiji-147615",
-      "verdict": "rejected",
-      "confidence": "low",
-      "provider": "zai",
-      "notes": "The provided title is generic ('Chain coffee brand') without a specific company name, making it impossible to identify the entity.",
-      "rejection_reason": "vague"
-    },
-    {
-      "original_company": "Louis Dreyfus Hedge Fund Edesia Said To Close Singapore Office - Gulf News",
-      "llm_company": "Edesia (Louis Dreyfus hedge fund)",
-      "source_link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNUG5kX191dVNpTzhjNlVvSDNYMlJPOW5BTWtKQzh3ODZ3bkRkWm40aFU1WF9KSm8yMGQ3bjllOWtlWnFqYTc2dWpGVTQ3V2o1TnFJbk5BSkVsY20xdE1NeG52TXFTM0VQU3lLU2FOMXF3eHdUVVo2VWxZMnRCVFVVYnp0bVNpUWthM1VvLUo2d3NJZFVfQUFBMTd2LU9YYnB6LUFwbnFBcHU2LXIxV0ZB0gHCAUFVX3lxTFAwWWVVcUJtTFJhenFTNFpIUG1JNXhIRTZsU0psZHZYZ2k1UEU2OUFnRXhqOUNZdnVrbDRJS3dPSEc5YUM1dmozNmhGSDFqQ2RLal8tZDcwb3lsX0dVUng5X2dxOVc5Y1I2Y3l5LWhjZjNHMWpBM0tVS241M2o3SWlFalJVdjdnYTNFRHR3enRZeTVtNWp5YUJjbmN5aHBPNjlkYXhXSXFIS1laVlF6UkNLRGZYSGJ3OXBMSHVlWTBZNl93?oc=5",
-      "verdict": "rumored",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "Gulf News reports that Edesia, a Louis Dreyfus-backed hedge fund, is 'said to' be closing its Singapore office — a reported/anticipated closure implying job losses, but not officially confirmed and with no headcount disclosed. The 'said to' phrasing makes this a rumored Singapore closure rather than a confirmed one."
-    },
-    {
-      "original_company": "Panasonic To Shut Down Shah Alam Factory, Around 400 Jobs Affected - Trp | The Rakyat Post",
-      "llm_company": "Panasonic",
-      "source_link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaWZJeFc0MVc1WG12bEtMcHlCXzVoU2l0ME1pMy1fQnFFZmlkdlNrRnhDRGMwX1ZDVGdTUmg2NVlrWHhQYWNWYWFkR1ZFQ19FYWYxb3U1aWVhR3U3WUpEaF8xTDdoZjZObU9zTUVDSHBiTDJSMVFNYk5iQ2ZvSG1wZEpPU2NjNGdGekxlV2FGcVhid0ZuR1VUSEhwNW10bVM3M0RVbUYycnJjNmRvRWM0RG5B?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The factory being shut is in Shah Alam, Selangor, Malaysia, and the ~400 affected jobs are Malaysian roles — there is no Singapore nexus. This is a separate Malaysia event, not follow-up coverage of the Singapore Panasonic AVC Networks closure, so it is rejected and no event_id is linked.",
-      "rejection_reason": "not-sg"
-    },
-    {
-      "original_company": "Moroccan Agritech Startup Shuts Down After Funding Shortfall - Freshplaza",
-      "llm_company": "Unknown (unnamed Moroccan agritech startup)",
-      "source_link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNemFrMm9xMzlYU0xyMmE4V1dSemJfck1HZ1pNNjFXdjJjaVlLTFJkSEU5QkN0SWZXUXZidlM4ejViZ0o5MGVadFBEZUZWenVuUmtYTEg2MGprSDU4ZGtlX0pWRWtXX3NOVmRnWVFjc3E2bUxBYWsyRnRXWjlyX0FsMzZISHRUaDNNTTlBd0RkRlR4ZDdnUUs1dkEzdGdpYWFCRkZlY3g0LWI1T25ibmQzNQ?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Article concerns a Moroccan agritech startup shutting down after a funding shortfall; there is no Singapore nexus (no Singapore entity, office, or operations mentioned). Additionally, the company is not specifically named in the title, only described generically as a 'Moroccan Agritech Startup'.",
-      "rejection_reason": "not-sg"
-    },
     {
       "original_company": "Anz Exits Sme Business In Five Asian Countries",
       "llm_company": "ANZ",
       "source_link": "https://theedgemalaysia.com/article/anz-exits-sme-business-five-asian-countries-cuts-around-100-jobs",
-      "verdict": "needs_review",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "ANZ announced the exit of its SME business in five Asian countries, cutting around 100 jobs. Singapore is one of the five Asian countries."
-    },
-    {
-      "original_company": "Chugai Expands Singapore R&d Base With Further Investment In Drug Discovery | Lianhe Zaobao",
-      "llm_company": "Chugai Pharmabody Research (Chugai Pharmaceutical)",
-      "source_link": "https://www.zaobao.com.sg/en/finance/singapore/chugai-pharmabody-research-ceo-futa-mimoto-singapore-regions-best-base-drug-rd",
       "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The article covers Chugai's expansion of its Singapore R&D base with further investment in drug discovery — a growth/investment announcement, the opposite of a layoff. No job cuts, retrenchment, or closure are reported.",
-      "rejection_reason": "job-posting"
-    },
-    {
-      "original_company": "Novo Nordisk Trims Danish Ranks Under Doustdar Overhaul As Awiqli Debuts In",
-      "llm_company": "Novo Nordisk",
-      "source_link": "https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/novo-nordisk-trims-danish-ranks-under-doustdar-overhaul-as-awiqli-debuts-in-singapore/70589526",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Article reports on job cuts in Denmark; the mention of Singapore refers to a new subsidiary debut, not a layoff.",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "ANZ is exiting its SME business in five Asian countries with ~100 job cuts, but the article is a snippet with no discernible mention of a Singapore operation or Singapore-based roles, so the Singapore nexus rule fails.",
       "rejection_reason": "not-sg"
     },
     {
-      "original_company": "Multi-currency Mobile Wallet Ichange Hit By Cyber Breach; Card Services Remain Down - The Business Times",
-      "llm_company": "iChange",
-      "source_link": "https://www.businesstimes.com.sg/companies-markets/multi-currency-mobile-wallet-ichange-hit-cyber-breach-card-services-remain-down",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The article reports a cyber breach at iChange with card services remaining down; it contains no job cuts, retrenchment, or closure, so it is not a layoff event and therefore not follow-up coverage of the tracked layoff event.",
-      "rejection_reason": "vague"
-    },
-    {
-      "original_company": "Thunes To Acquire Denmark's Januar For Cross-border Stablecoin Payments - Fintech",
-      "llm_company": "Thunes",
-      "source_link": "https://fintechnews.sg/143121/digitalassets/thunes-januar/",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Article covers Thunes' acquisition of Denmark's Januar for cross-border stablecoin payments; no job cuts, retrenchment, or closure are reported. This is M&A news, not a layoff event.",
-      "rejection_reason": "vague"
-    },
-    {
-      "original_company": "Vinnie Chan",
-      "llm_company": "Vinnie Chan",
-      "source_link": "https://exa.ai/library/person/y0b9zcqtytg",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The subject is a person (Vinnie Chan), not a company. A profile page is not a layoff event.",
-      "rejection_reason": "personal"
-    },
-    {
-      "original_company": "Doordash's February",
-      "llm_company": "Doordash",
-      "source_link": "https://www.workforceobserver.com/wire/company/2026/12/doordash-s-february-cuts-are-geographic-retrenchment-not-an-ai-story",
-      "verdict": "needs_review",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Article reports on Doordash's February 2026 geographic retrenchment, specifically citing 85 Singapore job cuts."
-    },
-    {
-      "original_company": "Ninja Van Ends Consumer-to-consumer Deliveries, Pick-up And Drop-off Services In S'pore | The Straits Times",
-      "llm_company": "Ninja Van",
-      "source_link": "https://www.straitstimes.com/business/ninja-van-to-end-pick-up-drop-off-services-and-consumer-to-consumer-deliveries-in-singapore",
+      "original_company": "Business Insider's Singapore Bureau Loses Nearly Half Its Staff In Global Layoffs - People Matters Global",
+      "llm_company": "Business Insider",
+      "source_link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMUtsUFF3bDZBWlZnTm1Jb2pKUFVydm41R3RLbnVIczhEVmZzQUx3WS1YVkZ6dmVWYm81S0owZXRGYlhneWpSM21OYkotTWxNVmdfZUZiNGU3czJiRkFzbk1zcWs4dFVhT1ROWnBDaU1NaTBBT2ljOXpSOTBPLVFmcnhQdkRTTmFRekE2NmF2Q1FIWDRZakF4RHhvRGJsVjVOZk1YOGN3c0YwMjF5Sy1keWs1UjdRa19UamF0LTQ2S0E2VnVyc2pNT2RWM01sWmo1VFlTcXdvUzl3V3Bzbmc?oc=5",
       "verdict": "confirmed",
       "confidence": "high",
-      "provider": "zai",
-      "notes": "Ninja Van is ending consumer-to-consumer and pick-up-and-drop-off services in Singapore, which implies job losses."
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the Business Insider global layoffs; Singapore bureau reportedly lost nearly half its staff, indicating a real Singapore-affected cut. No specific headcount disclosed for Singapore or globally."
     },
     {
-      "original_company": "Ninja Van Will End Its Pick-up And Drop-off Service, As Well As… — Mothership — Tg.me",
-      "llm_company": "Ninja Van",
-      "source_link": "https://tg.me/mothershipsg/35448",
-      "verdict": "rumored",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "Ninja Van, a Singapore-headquartered logistics company, announced it will end its pick-up and drop-off (PUDO) service. As an announced future closure of a Singapore business operation that implies job losses, it is classified as rumored per the closure rules; no headcount was disclosed in the available snippet."
-    },
-    {
-      "original_company": "Diane Wong",
-      "llm_company": "Diane Wong",
-      "source_link": "https://exa.ai/library/person/jmw6k94p60b",
+      "original_company": "'can't Figure Out What The Next Step Is For Me' — Singaporean, 32, Struggles To Find His Footing After",
+      "llm_company": "'can't Figure Out What The Next Step Is For Me' — Singaporean, 32, Struggles To Find His Footing After",
+      "source_link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWktFcmMwOEZJZ3lxT2s1VU41azlyT0J5ZU4ySXg4Z3hBdVN1WDBTT3RMMmxLamlWYjA2NHpDNVVZS1dOVlV6U1VnWWhBM1BYbmJ4S2QyVTFuTjF2NWVqYVNrLUpJbFN1NlhXTXBEcDNZNnpENWJBQmpzUzZEQ3ZwUUpLQVI3dzZNNUtFWUpuSjVndzFzVmJldWxPcGI2dTMyeFVxTzNiU25yQlJNeHZpR21sa0o2Q3JGUkRHSUd6cEZEc2xKLTZnalpHU2w5TWdE?oc=5",
       "verdict": "rejected",
       "confidence": "high",
-      "provider": "zai",
-      "notes": "This is a person profile page from Exa's library, not a news article about a layoff. No specific company, layoff event, or Singapore nexus is identifiable; the 'company' field is an individual's name.",
-      "rejection_reason": "vague"
-    },
-    {
-      "original_company": "As Shopee And Peers Split The Pie, A Logistics Unicorn That Lost Usd 100 Million Shuts Its Indonesia Business — Belugaglobal",
-      "llm_company": "Ninja Van",
-      "source_link": "https://global.baijingapp.com/article/ninja-van-exits-indonesia-logistics-unicorn",
-      "verdict": "rejected",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "Although Ninja Van is a Singapore-headquartered logistics firm, the event described is the shutdown of its Indonesia business, meaning the implied job losses are in Indonesia, not Singapore. This tracker counts Singapore jobs only, so a foreign-office closure with no stated Singapore impact has no Singapore nexus.",
-      "rejection_reason": "not-sg"
-    },
-    {
-      "original_company": "Ninja Van To End Pick-up, Drop-off Services And Consumer-to-consumer Deliveries In Singapore - The Business Times",
-      "llm_company": "Ninja Van",
-      "source_link": "https://www.businesstimes.com.sg/singapore/ninja-van-end-pick-drop-services-and-consumer-consumer-deliveries-singapore",
-      "verdict": "rumored",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "Ninja Van (Singapore-headquartered logistics firm) announced it will end pick-up/drop-off services and C2C deliveries in Singapore — a service-line wind-down that implies job losses, though no headcount is disclosed. Classified as rumored because it is an announced future closure rather than one already completed."
-    },
-    {
-      "original_company": "Swiggy's Instamart Plans 340 Job",
-      "llm_company": "Swiggy (Instamart)",
-      "source_link": "https://www.techinasia.com/news/swiggys-instamart-plans-340-job-cuts-restructuring",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Swiggy's Instamart is an India-based quick-commerce unit and the planned 340 job cuts are part of an India restructuring; there is no Singapore entity, office, or workforce involved, so the scraped 'SG' headcount is a misattribution.",
-      "rejection_reason": "not-sg"
-    },
-    {
-      "original_company": "Ninja Van Ends Singapore C2c And 800+ Pudo Services In December | Eebsing | Ebbsing",
-      "llm_company": "Ninja Van",
-      "source_link": "https://www.eebsing.com/en/news/singapore-ninja-van-ends-pudo-c2c-parcel-deliveries-dec-en-20261205",
-      "verdict": "needs_review",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Ninja Van is ending C2C and PUDO services in Singapore, which implies job losses at the affected outlets and service lines."
-    },
-    {
-      "original_company": "Kartavya Bhola, Ph.d",
-      "llm_company": "Kartavya Bhola",
-      "source_link": "https://exa.ai/library/person/6d7b7dzrqvp",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The subject is a person (Kartavya Bhola), not a company. The source is a personal profile page.",
+      "provider": "mimo",
+      "notes": "Personal anecdote about an individual's job search struggles after unemployment; no named company or layoff event.",
       "rejection_reason": "personal"
     },
     {
-      "original_company": "Exxonmobil To Close Steam Cracker In Singapore By June - Industrial Info Resources",
-      "llm_company": "ExxonMobil",
-      "source_link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPa3JNek8wbVJWU0tteWFzcUI5YWN1bjlab2ZCZmxVVjZpaFdOb0ZpTjhyUk9xV29GQ2c3VTJZdl9TZzVLUzNCaWl3ZU1QbWJ4WS1icXZWU1RoUVlHR2lWVlo1QkFRcUlweEEycnNtSGR6X3pKbDE5NnRGSHZMTkJoSFJyNzU2aU1vaFJEQ3ZCeDZEV0N4dkdFMi1waFMtQzM2TXFXQ2xvLXhsZw?oc=5",
-      "verdict": "rumored",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "Article announces the future closure of a steam cracker in Singapore by June 2026. As this is a planned/future closure, it is classified as rumored."
-    },
-    {
-      "original_company": "【シンガポール】ninja Vanが個人向け配送サービスを終了へ | メイド・イン・ジャパンの海外販路開拓支援ならkamo Consultancy",
-      "llm_company": "Ninja Van",
-      "source_link": "https://kamobs.com/south-east-news/singapore/ninja-van-2.html/2026/12/07/",
-      "verdict": "rumored",
-      "confidence": "medium",
-      "provider": "zai",
-      "notes": "The title indicates a future closure of a personal delivery service, which counts as a rumored layoff event."
-    },
-    {
-      "original_company": "Jeylani Peer",
-      "llm_company": "Jeylani Peer",
-      "source_link": "https://exa.ai/library/person/ky18hf7t44l",
+      "original_company": "'well The Job Market Is That Bad': Millennial Worker With 10 Years Of Experience Says He's Been",
+      "llm_company": "'well The Job Market Is That Bad': Millennial Worker With 10 Years Of Experience Says He's Been",
+      "source_link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZmYxZU5yT25ndWdyNnFIRmpzUEFvc0xQbUJ4UVlPc08yZDRsTnYyVjZDZzBJaGpDXzhtRGNoaElqRG0zMThMOHRFNFE3czhTbU9IbXplR3M1LWxkNzlTTjZ5WlRLbF9ERDgxWGhieHFTSnR5UHFKQVJhRm5iRzJzU1c1OTF3SXhic1ZWOHExSFkycEx0Z3NzWVAzZmtlR0F0MkxXTl9oaXVqQWIyMGI2ZHlnU24yMml2eTAtUXNNR1VsdmtOMzR1VzVUSlJYRVBwRVZwYTBOWDBxaXhVdGk4eTJn?oc=5",
       "verdict": "rejected",
       "confidence": "high",
-      "provider": "zai",
-      "notes": "This is a person profile page from Exa's library, not a news article about a layoff. No company is named (the title is an individual's name), no layoff event is described, and there is no Singapore nexus.",
+      "provider": "mimo",
+      "notes": "Personal anecdote/first-person story about a millennial worker's job search struggles, not a layoff event by a specific named company.",
+      "rejection_reason": "personal"
+    },
+    {
+      "original_company": "Facing",
+      "llm_company": "Facing",
+      "source_link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMmlwZU81cDJheE42UDY2MjNHRElnZnpEWVhTYTM2QmhIVjBVbGxfNm83YWZFLWlEMGNqRUNEVU5abkp6cDlvOUFYRklGY2JkdF96OEM3Y1FCa19pXzZacllkTjZQUVdOT3N4NVV0SWlkVG9uX3c1X2pQQXNUZGZpa2FDbGlXbHVCVjAxQ0J1cDgtd0x6Sk8zS094WFd0b3VXaG1nRDYtTWkwRnY2OU1fb3JMX2pTMzNrOWtsdmhSSQ?oc=5",
+      "verdict": "rejected",
+      "confidence": "low",
+      "provider": "mimo",
+      "notes": "The article snippet contains only a vague fragment ('facing retrenchment in singapore here s') with no identifiable company, no specifics, and appears to be generic commentary or incomplete content rather than a credible layoff report.",
       "rejection_reason": "vague"
     },
     {
-      "original_company": "Kla Opens Ang Mo Kio Expansion, Making Singapore Its Largest Global Manufacturing Base - Forbes",
-      "llm_company": "KLA",
-      "source_link": "https://forbesasiapacific.com/kla-opens-ang-mo-kio-expansion-making-singapore-its-largest-global-manufacturing-base/",
+      "original_company": "Lufthansa Plans 1,000 Job",
+      "llm_company": "Lufthansa",
+      "source_link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB1YVhROF9Ea0JrZTFERENJcDFMUUdpNlV6aGg2UmhsTFEtXzRsTFNLbVhCTGUwcGxIR0pxUmJzZ2czNVBQeTN1N0xxQXFYajJlY2RTb1JMX2ttU3VRSks2dmE4d1Q0Y0dCRjN3dnVzbFQ2SEE?oc=5",
+      "verdict": "rejected",
+      "confidence": "low",
+      "provider": "mimo",
+      "notes": "Only a headline snippet about Lufthansa job cuts with no Singapore nexus; Lufthansa is a foreign airline and no Singapore office or operations involvement is indicated.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Over 700 Employees Left Jobless After Pune It Firm Allegedly Shuts Down Without Notice - People Matters - Hr News",
+      "llm_company": "Pune IT firm (unnamed)",
+      "source_link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcmpqNkctLUhYX2dsV1FyNFZ6NTVFdjBYcTdzWmkwUTJTdnBaYjBTQ25Yb25qbVJzRTg3NHd1LWFNeF9YZm9Yc19PZzRiUDNVRE9XM3oySzRjVTd2RU9BQnNwSkwzWTU5aWVseHFXTWN1ZWxLUlFNLVduZDR5OG11QUZKZkt0bXJKeV9HUUhaWlVXQ0szMVJWT0lacHVkRjdYTFc4M1dHMTJjUWlNaXBnZ0EtUnJXdElsV1RVdW1McEE0VUhlS255elB0VzRnem5C?oc=5",
       "verdict": "rejected",
       "confidence": "high",
-      "provider": "zai",
-      "notes": "Article describes a new facility expansion in Ang Mo Kio, which indicates hiring rather than job cuts.",
+      "provider": "mimo",
+      "notes": "Article concerns an unnamed Pune IT firm shutting down in India with 700+ employees laid off; there is no Singapore nexus and the company is not specifically identified.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Salesforce To Spend Hundreds Of Millions On Anthropic Tokens Amid Hiring Freeze - People Matters - Hr News",
+      "llm_company": "Salesforce",
+      "source_link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNRHk5VDdCanVMcXA3QnpxdDVURnlvcnV0V1pVT1psVTN0NWttb1c0dFJ0T1FWX0lqZl9QUEJVZGZOZk05SjBPNURBT1RxeHYwRG1LMS1hMmhOYzhMWHcxVXppNTltZ29RbG1KX0dxdndkUEFGUF9aU1pQbkdsVW5fSzhybHVwM2Q4MVFyLVpXV29YUzBoX29KMnFCVThKeHd0Y2VtMjNONDFWZldOc3hVc2ZxM040R3RmMjRaODdjNlEyb0V4UHRJSkJZMzFkSWtUckY5TmE2Zw?oc=5",
+      "verdict": "rejected",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Article is about Salesforce spending on Anthropic tokens and a hiring freeze, not an announced layoff event with Singapore nexus.",
       "rejection_reason": "job-posting"
     },
     {
-      "original_company": "Headlines",
-      "llm_company": "GlobalFoundries",
-      "source_link": "https://www.singaporelawwatch.sg/Headlines/Ex-employee-sues-GlobalFoundries-for-at-least-528k-alleging-wrongful-dismissal",
+      "original_company": "Nike Is",
+      "llm_company": "Nike",
+      "source_link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQMGR2N09RXzJlS3lUSHZjQ3pyLUdwV1ViMGlvSWR5WWJCd0oxYUhReWpIMXBMb3Y1d1J6Q1JpS2hIT1JrZDhZcV9PZzk5WU90WTBWTHR5dktub1FJc3VocmJLZjYzSEY1NmlOV2x5aW93NV8yZ1BQTmRkZms0VXFNYURSVQ?oc=5",
+      "verdict": "confirmed",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of Nike's announced cut of 1,400 corporate jobs; a named multinational with Singapore operations. Headcount is corporate/global, not Singapore-specific."
+    },
+    {
+      "original_company": "Vertical Oceans Aims To Grow Sustainable Shrimp In Huge 'aqua Towers' Inside Cities - Techcrunch",
+      "llm_company": "Vertical Oceans",
+      "source_link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOVURSRnA0TXBlb2RzOWNCelNCV2ZmdHl2RDh6bE9JUU9Ocm56eEs4NXZueVdOeEw4akxkOUJlNWJwbzN6eFhYZ3VJWlNPRGtlZnJwMDFBVG9TcVpJQTRqNmdBMDFIU0t0ZEpDLVVldmNsWVlWWmNJRzNxM0FHX3VpQUZPdEtBQXU3djZJVDUya05zWUNHbGphZVFRdVNMUlRiQlM5X2NVRm9JTXNaU0NSN0N1U3R4TVU?oc=5",
       "verdict": "rejected",
       "confidence": "high",
-      "provider": "zai",
-      "notes": "Article covers a single ex-employee's lawsuit against GlobalFoundries alleging wrongful dismissal, not a layoff or retrenchment event. No job cuts are announced or reported.",
+      "provider": "mimo",
+      "notes": "Article is about a startup's shrimp farming business plan, not about any layoff or job cuts event.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Southeast Asia–focused Go-ventures Closes $240m Second Fund, Rebrands As Argor Capital - Techcrunch",
+      "llm_company": "Argor Capital",
+      "source_link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPRUNTY0djTFpxZzVYNEZ4RXd5cS10MG10NjlJZUV5cFZuS1FIekpMRmYzQUt1MVVSWUU2bGRfU09kY1FyUUhLZjF3N1E2TDE1ZXNTREtQZ3dNU1BlSmlVa2s5eWJLLUx2Mk1vQTVDM1FZTHptQWh1N0FEWC1TZ25nY3lmTEtjd0d3R0VOaV9VYzRtcy1OWWJGUzc3NnJRUWJTWnNiU1ljUUNGX2tRMnNOTUxQcHZsN3oyc3Bn?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a venture capital fund closing and rebranding, with no mention of layoffs or job cuts.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Meta-backed Hupo Finds Growth After Pivot To Ai Sales Coaching From Mental Wellness - Techcrunch",
+      "llm_company": "Hupo",
+      "source_link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOW15LUNRaHVzejZsN0UzeDh1WFdIYUNtZjVSVGRycnZQTVdEWDdmQnJfVjg2UTJGN2tIU3A4MTFtWnIwdzhQWVE5SE9USktkX1poSE9vNEdJZXBUdm1DRVhRODBva3NNb1NFcnFHRWhRaDRWQ05fMHpsdUNzY0hPQjdZNjl5OU96WDYta0E5Q1FrcmRpZzZuSkpub2pFRnNVaXRqSXFYNk5IdWNmdWhVZFVtbEgzakFMZEE?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a company's business pivot to AI sales coaching, not a layoff event; no Singapore nexus or job cuts mentioned.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Charles Schwab Backs Singapore's Qapita, A Carta Challenger - Techcrunch",
+      "llm_company": "Qapita",
+      "source_link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOUHQ1X2M2Q3hnc1ZlalpZc3hVdTVtMU9iOEg1aUtzbld4QlZ5ck5GOG9vQW8xSk9wZ1lCdGs4LWV3WGVmdUx0b1B6Wk9VblRBQWZSQ2lYQ2NaVXhqNFFvejdUVG1YeFYyV3NNWkFlc1pXLUIwMjc0MEU5eC1LckZJU202OC1iRWtHMmY4MVdDRDZya3FXanJNVWMwWVgzR25yYkUtYVBWcW9QVmVtZ21uVWdjNm5SdURYWGVSWHRLbF83T2o5X3JGVlZjQXFrdG1DYnNpYg?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about Charles Schwab investing in Singapore's Qapita, a funding/investment story with no layoff event mentioned.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Yann Lecun's Ami Labs Raises $1.03b To Build World Models - Techcrunch",
+      "llm_company": "Ami Labs",
+      "source_link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObER1eGxPbkVSWG5oVExEXzIxZHUxbDJkc2puSk1GM3NqRE1malBDT0FHTUU1b2xROFRYZ2RsZW5MazF1U1FObi1sVnpWb3dIVXAxYnFaLW9pa013THcwZmUzT3dDWEN1XzlCQVBQd1F6ZlBpMDRmQ0t6ZXNNOHFlNmYwcjV5R0MtM0M2WWEzenh4Y05LWUVlLXhJOHJJdw?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a $1.03b fundraising round for an AI startup, not a layoff event, and has no Singapore nexus.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Japan's Health Tech Ubie Wants To Fuel Its Us Expansion With $19m Series C Extension - Techcrunch",
+      "llm_company": "Ubie",
+      "source_link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNXA1ek1XREtLLTlDQzR3WGJqYjhKdGxoeFRCRHRxMTdTekM1Z3M3c2JMU1EySEdZdnVmSXFiQWVZVFplbEh3aC1pY3I2LXRsUHRCUHI2SkpHbXp4c21qcmpXZUVvbWRlcnB2bU1IeHRJV1dHc29RZ25JTHRnNFpObXo5N2liQlRvQTQzQnBiemhZYi1xS0VmSlhtYUVVeXlQeWZpWG9TNHh6X1NJTTF4OTQwM01RSzB6MGc?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a Series C funding round for Ubie's US expansion, not a layoff event; no Singapore nexus either.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Conntour Raises $7m From General Catalyst, Yc To Build An Ai Search Engine For Security Video Systems - Techcrunch",
+      "llm_company": "Conntour",
+      "source_link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQSGNBUHlTaXRveWpXTW1mXzJIdTZEaUtSbXJhYU5FZ2NGV0NzZzJITTRQS0FfdzMtWVdrWFkwLUlNMGRtZWs3ZXNWWkY1aDdtYTNmbGh2bF96NWMzQWVaWnVBY1BkVFlMLVhVMmktM1BvZEl5OWtGWFJvdjVKNkF5U2lpWXJyUmVEU2haMHdwWEFKNXNqT242NTVNcll1bHZXZE9qcjNPUjlCTV9YTGpGUUNzZzZMSnhuT0taazVMZ0FxY0p4YTh6cmVqczIyblk?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Funding announcement for an AI startup; no layoff, job cuts, or Singapore nexus involved.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Irish Fintech Nomupay Lands $40m At A $290m Valuation From Softbank - Techcrunch",
+      "llm_company": "Nomupay",
+      "source_link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOT2pfWHBnbjlvOWFVX0dMbUhhcTU5S1g5Zks2SUJLT0VGamVqdWg5bldUZlRVSlJaOWNZdVNRZm5lWHJobW5HN0pqbWpkRmhNaDVpcFl4eDRQRWFySUc1OENkSFpuYVZjTzZBaVZacm9pRUItYWpMS3RSRmVpN2lrSWw2U0VhYW41aEJsaERsTnkxRENqa25fX2I3LVdSZmVyUjJRdTNjbS1meUJXRG1NRHR4N3pwTjdXbkNsN3plSHYwa0xIbm1SZUxTUUxVcHB3NlVZNzAxUlFIU3lOX2lWeks4TkN1Zw?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is a funding announcement about a $40m raise at $290m valuation, not a layoff or closure event, and involves an Irish company with no clear Singapore nexus.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Brick Closes $8.5m Seed To Enable Open Finance Across Southeast Asia - Techcrunch",
+      "llm_company": "Brick",
+      "source_link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMExlYm13RE52bTVwTWJXd3FTeWRMSmQ5RmFYakdGcjZZWThISnVWQ25wYlRNUEZ2eWlWNTQ2bkRpYzkyS2l2bGJPSnNoZF9lWjAwaERtOXM1OXJUMktBX2ctYlJNLWJDbVdmQ2s2YUl6MVo2bGZ5TzB6X0lVdEtxa2xyMjdZUDlaNm9UUlRFN0QzZGZ3VXJkYWpmYVFLZkIwYkYySw?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a startup raising a seed funding round, not a layoff event.",
+      "rejection_reason": "job-posting"
+    },
+    {
+      "original_company": "India Eyes Global Quantum Computer Push — And Qpiai Is Its Chosen Vehicle - Techcrunch",
+      "llm_company": "QpiAI",
+      "source_link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQWUxZ1JGQUQ2YzU1VUd5UWx6SzA5Wnk3amFpb3dsUDlaenYwZ1BXZGpDR0xUVHVmVDFZcy05ZmZCTDlRUGNHV1NkeHduVUx5OGo5TE16OXlyR1I5Vmg1dndBVWc4d3lueGVZU3JBVFFuZDRiZmpKVER1VFBKZnA5UHl2SDFZWmxTSmZjSUtXX2pCemRDcGpia0M3cnhYMjdqOU40NXZtQjdHZw?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about India's quantum computing ambitions and a company called QpiAI; no layoff event and no Singapore nexus.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Elevenlabs Raises $500m From Sequoia At An $11 Billion Valuation - Techcrunch",
+      "llm_company": "ElevenLabs",
+      "source_link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPY185VEVVR21GZ29CSnRKNVlqTG1sMEZUakh2eGVEZUthQkNJek1aQTRfQXc1WllFTHV5THRLN0VHTXVidzJfUFBJNFBDYXJPbV9LYWhtb3hvelNsZF9vWUd6eUN0T3pKZnJDWkN6LXJla21YY3J1Y01Od0NBTXFPTmdsZEphMTUzUE1XZkJOMkhNV3F6eXlKMzNGTlNhZw?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Funding/valuation announcement with no layoff content and no Singapore nexus.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Clipto Uses Ai To Search Terabytes Of Video And Is Now Valued At $250m - Techcrunch",
+      "llm_company": "Clipto",
+      "source_link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbS10UDU1cVZrZXdYNmVTV1NFUjBPTW53OXJsaTliSmMwbmY5RlhCczJzN3ctZjIxc3BfNXRmYXJGM0pHS3J6eWdmWDhvc0EtSDV2US1mNVZGYUI2dzhlYl9RQXVpdW45TS1VQ2RrNU1DbjVYM1A4VmduamNHVWhDeFFsN0IwMnNWek0zY1RqRHYxNTZwOGFpWDIxSkZ6bnMwRktOQw?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a company valuation and product capabilities, with no layoff event mentioned and no Singapore nexus.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Exclusive: Inmobi Eyes $10 Billion Valuation In 2025 India Ipo - Techcrunch",
+      "llm_company": "InMobi",
+      "source_link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMkxnTktwZ2RWQkNlMWxvblNHUkVQcHk3S3ZyRTJjd2ZlZWJZaXctUDJpY3pXQ0ZqdmxXaUc4RDk0dUY2bXBGT2pDZFZtXzYtUGI1X05DVUJfUHkxU2JBU3hhYmJJeE1pR1lzUnA1ajduSjItSjJJeFpCemlvZlc3Ri1FQU83aVE4QjlRaE1B?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about InMobi's potential IPO valuation plans, not a layoff event, and has no Singapore layoff nexus.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Puma Consolidates Emerging Markets In Singapore Hub — The Fabric Brief",
+      "llm_company": "Puma",
+      "source_link": "https://thefabricbrief.com/articles/puma-consolidates-emerging-markets-under-new-singapore-hub",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article describes Puma consolidating emerging markets under a new Singapore hub — an organizational restructuring announcement with no reported job cuts or retrenchments.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "News From Liberty Specialty Markets - Liberty",
+      "llm_company": "Liberty Specialty Markets",
+      "source_link": "https://www.libertyinternational.com/sg/newsroom",
+      "verdict": "rejected",
+      "confidence": "low",
+      "provider": "mimo",
+      "notes": "The snippet is a generic newsroom link with no layoff content, company announcement, or Singapore-specific job-cut information.",
+      "rejection_reason": "vague"
+    },
+    {
+      "original_company": "Deloitte In Talks To Acquihire Rocket's 50-member Team Ahead Of Shutdown: Report - Startup In Brief",
+      "llm_company": "Rocket",
+      "source_link": "https://startupinbrief.com/news/deloitte-in-talks-to-acquihire-rockets-50-member-team-ahead-of-shutdown-report",
+      "verdict": "rejected",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Article is about an acquihire of a 50-member team ahead of a shutdown, not a layoff announcement; no clear Singapore nexus is evident for the named company.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Rocket Layoffs 2026",
+      "llm_company": "Rocket Layoffs 2026",
+      "source_link": "https://mitchellake.com/intelligence/wire/rocket-layoffs-2026-11-30",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Search-result snippet with no specific named company, no layoff details, and no Singapore nexus.",
+      "rejection_reason": "vague"
+    },
+    {
+      "original_company": "Business Insider To",
+      "llm_company": "Business Insider",
+      "source_link": "https://theindependent.sg/business-insider-to-lay-off-nearly-half-of-its-singapore-staff-in-latest-global-job-cuts",
+      "verdict": "rumored",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the Business Insider Singapore job cuts; article states nearly half of Singapore staff to be laid off as part of global cuts. No specific headcount disclosed. Source not on the reputable-source list, so rumored."
+    },
+    {
+      "original_company": "Binance Archives - Fintech",
+      "llm_company": "Binance",
+      "source_link": "https://fintechnews.sg/tag/binance/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is a tag/archive page aggregating multiple articles about Binance rather than a report of a specific layoff event.",
+      "rejection_reason": "aggregator"
+    },
+    {
+      "original_company": "Dcs Brings Stablecoin Payments To Gamers On Onestore Global - Fintech",
+      "llm_company": "DCS",
+      "source_link": "https://fintechnews.sg/143423/digitalassets/dcs-onestore-global-stablecoin-payments/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a stablecoin payments partnership, not a layoff or closure event.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Pak Hin Andre Lee",
+      "llm_company": "Pak Hin Andre Lee",
+      "source_link": "https://exa.ai/library/person/w26lspz1xgz",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is a person profile page, not a layoff event; no company, announcement, or Singapore layoff nexus is described.",
+      "rejection_reason": "personal"
+    },
+    {
+      "original_company": "Chris Ng",
+      "llm_company": "Chris Ng",
+      "source_link": "https://exa.ai/library/person/9ryw4bh6g2p",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "The source is a person-page aggregator snippet for an individual named Chris Ng with no company, layoff event, or Singapore nexus described.",
+      "rejection_reason": "vague"
+    },
+    {
+      "original_company": "Seatrium To Continue Hiring Fresh Grads Despite Recent Layoffs - The Business Times",
+      "llm_company": "Seatrium",
+      "source_link": "https://www.businesstimes.com.sg/companies-markets/seatrium-continue-hiring-fresh-grads-despite-recent-layoffs",
+      "verdict": "confirmed",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the reported Seatrium layoffs; the article confirms recent cuts at the Singapore company while noting continued fresh-graduate hiring. No headcount disclosed."
+    },
+    {
+      "original_company": "Ninja Van Stops Pudo Deliveries In Singapore, Slims Down Other Markets - Cep Research",
+      "llm_company": "Ninja Van",
+      "source_link": "https://www.cep-research.com/2026/12/07/ninja-van-stops-pudo-deliveries-in-singapore-slims-down-other-markets/",
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the Ninja Van Pudo delivery cessation in Singapore, treated as a closure/layoff event. No headcount disclosed in this snippet. Source not on the reputable-source list, so rumored."
+    },
+    {
+      "original_company": "Ninja Van本月底停止逾800个自取寄件点服务 网购包裹继续送货上门 | 联合早报",
+      "llm_company": "Ninja Van",
+      "source_link": "https://www.zaobao.com.sg/news/singapore/story20261204-10106431",
+      "verdict": "confirmed",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the Ninja Van event: closure of 800+ self-collection points in Singapore by end of December, implying job losses though headcount is unstated."
+    },
+    {
+      "original_company": "Singapore Is Now A Key Player In The Global Chip Industry. What's Next For The Sector? | The Straits Times",
+      "llm_company": "Singapore Semiconductor Industry",
+      "source_link": "https://www.straitstimes.com/multimedia/graphics/2026/12/singapore-semiconductor/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is a commentary/analysis piece about Singapore's position in the global chip industry, not a report of a specific layoff event at a named company.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Inside Kpmg's Relentless Year Of Global Job",
+      "llm_company": "KPMG",
+      "source_link": "https://www.cityam.com/inside-kpmgs-relentless-year-of-global-job-cuts/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is a year-in-review commentary/overview of KPMG's global job cuts rather than a specific, dated layoff event with a Singapore nexus.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Apac Consulting Talent Pulse: Issue #1",
+      "llm_company": "Apac Consulting Talent Pulse: Issue #1",
+      "source_link": "https://www.millfieldfox.com/post/apac-consulting-talent-pulse-issue-1-december-2026",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is a market commentary/talent pulse newsletter about APAC consulting hiring trends, not a specific layoff event at a named company.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Singapore's Employment Claims Tribunals: Redundancy - Genuine Restructuring",
+      "llm_company": "Singapore's Employment Claims Tribunals: Redundancy - Genuine Restructuring",
+      "source_link": "https://www.clydeco.com/en/insights/2026/11/singapore-s-employment-claims-tribunals-redundancy",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Legal commentary/insight piece on redundancy claims and Employment Claims Tribunals, not a specific layoff event at a named company.",
       "rejection_reason": "legal"
     },
     {
-      "original_company": "'fairchild Closure Won't Dampen Penang's Growth'",
-      "llm_company": "Fairchild Semiconductor",
-      "source_link": "https://theedgemalaysia.com/article/%E2%80%98fairchild-closure-won%E2%80%99t-dampen-penang%E2%80%99s-growth%E2%80%99",
+      "original_company": "London Stock Exchange",
+      "llm_company": "London Stock Exchange",
+      "source_link": "https://layoffsg.com/feed?event=6b166fd937d17e3a56e7bc54",
       "verdict": "rejected",
-      "confidence": "high",
-      "provider": "zai",
-      "notes": "The article concerns Fairchild's plant closure in Penang, Malaysia, and its economic impact on Penang — there is no Singapore nexus. Despite the shared word 'Penang', this is unrelated to the Singapore restaurant Penang Place (event penang-place-2026-11), so it is not follow-up coverage of that event and no event_id is returned.",
+      "confidence": "low",
+      "provider": "mimo",
+      "notes": "The snippet is an aggregated feed item with no article content, no clear Singapore nexus, and only a scraped figure; London Stock Exchange is a foreign entity with no stated Singapore office event here.",
       "rejection_reason": "not-sg"
     }
   ]
