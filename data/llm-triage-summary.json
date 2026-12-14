@@ -1,5 +1,5 @@
 {
-  "run_date": "2026-12-13",
+  "run_date": "2026-12-14",
   "providers": [
     {
       "name": "deepseek",
@@ -42,119 +42,187 @@
     }
   ],
   "timed_out": false,
-  "total": 11,
+  "total": 18,
   "confirmed": 2,
-  "rumored": 3,
-  "rejected": 5,
-  "needs_review": 1,
-  "remaining_queue": 1,
+  "rumored": 6,
+  "rejected": 10,
+  "needs_review": 0,
+  "remaining_queue": 0,
   "provider_errors": {
-    "deepseek: HTTP 402: Insufficient Balance": 11
+    "deepseek: HTTP 402: Insufficient Balance": 18
   },
   "rows": [
     {
-      "original_company": "Chung Hwa Plans Johor Move For Lower-value Sauce Production",
-      "llm_company": "Chung Hwa",
-      "source_link": "https://finance.aseancoverage.com/news/chung-hwa-plans-johor-production-move-as-singapore-manufacturers-reshape-operations/n8491",
-      "verdict": "rejected",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "The article is about relocating lower-value sauce production to Johor, a business operations reshaping story with no announced job cuts or closure of a Singapore outlet.",
-      "rejection_reason": "vague"
-    },
-    {
-      "original_company": "Two Indoor Playgrounds Close Abruptly, Allegedly Owing Salaries To At Least 23 Employees | Lianhe Zaobao",
-      "llm_company": "Unnamed indoor playground operator (two outlets)",
-      "source_link": "https://www.zaobao.com.sg/en/news/singapore/two-indoor-playgrounds-close-abruptly-allegedly-owing-salaries-least-23-employees",
-      "verdict": "needs_review",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "Two Singapore indoor playgrounds closed abruptly, with at least 23 employees allegedly owed salaries. Classified as confirmed (a completed closure with stated headcount), though the company itself is unnamed in the source."
-    },
-    {
-      "original_company": "Business Insider's Singapore Bureau Loses Nearly Half Its Staff In Global Layoffs",
-      "llm_company": "Business Insider",
-      "source_link": "https://me.peoplemattersglobal.com/news/workforce-planning/business-insiders-singapore-bureau-loses-nearly-half-its-staff-in-global-layoffs-53790",
-      "verdict": "rumored",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "Follow-up coverage of the Business Insider global layoffs, reporting that its Singapore bureau lost nearly half its staff. Specific headcount for Singapore not disclosed in the snippet. Source not on the reputable-source list, so rumored."
-    },
-    {
-      "original_company": "Singapore's Labour Force Participation Rate Has Been Declining Since 2021 Owing To Ageing Population | Human Resources Online",
-      "llm_company": "Singapore's Labour Force Participation Rate Has Been Declining Since 2021 Owing To Ageing Population | Human Resources Online",
-      "source_link": "https://www.humanresourcesonline.net/singapore-s-labour-force-participation-rate-has-been-declining-since-2021-owing-to-ageing-population",
+      "original_company": "Singapore's Tech Salaries Mostly Jumped In 2022, New Report Shows - Cnbc",
+      "llm_company": "Singapore's Tech Salaries Mostly Jumped In 2022, New Report Shows - Cnbc",
+      "source_link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZGJGSXlvcG14Vk5GT1U2RTRBaWRXXzVSaTBzdU4xSVp6MUFYVXctcGJsYnNwUGVuc2VaSDBXZDFXbDFKSmtFbWZzTWZrMkVPUGpta3hzbVFURXc3ZVpXZjJBSFRnN1A4amFVOTJPN3JDMV9PeXNCbk4xbS1iYVJPMjVtN2RjTVR2WVpVX09rellaWjVpd0ZHemowNk5LaDVrcGfSAacBQVVfeXFMTTk3OG41ZFFaSmFpUER6MjRYb2VPNV9VOHJxUXQ0dkpnZ296NTdBY2NzVmV4YnVNVWJOOV8tcXZZRWFNY1h0Tmx2cVBieGlkbEFQNk1TMjRZSXFzQW5xWFdnSmRsSXBOZDhNWmh0SnExU3YxNjRvamdQcXJEMTZ5LXdZdkoybk83ZjhHZzRLdjdSc3pNckpySlkyM18tb0c0c3RrLXZzSUE?oc=5",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Article is a labour market statistics piece about Singapore's declining labour force participation rate due to ageing population, not a layoff event at any company.",
+      "notes": "Article is about Singapore tech salary trends in 2022, a labor market statistics/overview piece with no layoff event or named company.",
       "rejection_reason": "statistics"
     },
     {
-      "original_company": "Mom Investigating Crystal Jade Central Kitchen Operator; 34 Ex-workers File Claims - The Business Times",
-      "llm_company": "Crystal Jade",
-      "source_link": "https://www.businesstimes.com.sg/singapore/mom-investigating-crystal-jade-central-kitchen-operator-34-ex-workers-file-claims",
-      "verdict": "confirmed",
+      "original_company": "Worldwide: Ramadan Will Bring Immigration Processing Delays - Fragomen",
+      "llm_company": "Fragomen",
+      "source_link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNN3NEeUhhZDVvMWFjOW5RQnZNdTdsLTh2QTduVkc4Ti1WUmhhQTd3QVBZYzZXOEFBbXR5M09kdGVRbHF0aVBJOGRvNjR1MFlCN1dZTk5kZ3RlXzU5Z2FKWTVZWVZQcGw3TTcxMGxPYWcwYjl5SnpxTjhPbWZmRTExb3NEc2VKZUJZdUZvWDJhYUNGNVU4aVU5eV9LTFpXZw?oc=5",
+      "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Follow-up coverage of the tracked Crystal Jade central kitchen event: MOM is investigating and 34 ex-workers have filed claims, confirming the Singapore job cuts."
+      "notes": "Article is about immigration processing delays during Ramadan, not a layoff or closure event at any company.",
+      "rejection_reason": "commentary"
     },
     {
-      "original_company": "Cimb To Announce Mss Outcome Earliest By Mid-june",
-      "llm_company": "CIMB",
-      "source_link": "https://theedgemalaysia.com/article/cimb-announce-mss-outcome-earliest-mid-june",
+      "original_company": "Spotify",
+      "llm_company": "Spotify",
+      "source_link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5kaUNaTVZuNW5VZ0c1WGh1Uy04TVBCc05mUm55V3RUSFBLTk5BNzg5MHpXeWVXckxHUmtnMEliT3FXbV9QcEdZaE13bmNpWXBoWEROaHJyS3d5dTFkbHdBR0xkc2ZPc0hYVGtpMFh3RXZpeThhc1FEdFFRazRSaTQ?oc=5",
+      "verdict": "confirmed",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the Spotify layoff event dated 2026-12-09; snippet indicates staff cuts at an office. Treated as duplicate follow-up of the tracked event with no separate later round indicated."
+    },
+    {
+      "original_company": "Kpmg Prepares To",
+      "llm_company": "KPMG",
+      "source_link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOSWZkVzNYM3BJOGp6RGpOY2p3LWVEZGMwRnl0Mm4wNjBLVUw3M3Rpbl9MbXZ0S3lHcll4S216YmhPaUI1UjhLQzg0QmdmNXhlNHZTVDFZVmRpQjNuRndhejRmWFZrNlpqcVg1UlVqeVFtbHc3LWRIYWhuenJHeG1WVjdmSVYwUG8?oc=5",
+      "verdict": "confirmed",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of the KPMG staff cut event; snippet indicates KPMG preparing to cut staff, matching the tracked event."
+    },
+    {
+      "original_company": "Cool Japan Fund's Closure Leaves Southeast Asian Startups Lamenting Loss - Nikkei Asia",
+      "llm_company": "Cool Japan Fund",
+      "source_link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUHlVbXAxeWpCVWlxdENTQnVCczBObUR0RFFHVXRTVmZPR2pxQmlCeHRfVFJxNi12R0syQTVlZ2VEQnpjanFuV245VmNWUTdaaFVYa2MtbjVCcHFwTDZ4Y1NrUUtIeGg0LVJTV25DUHpyV0tqMmV5Vmg1T1UxazA3WTVkWVBXalMxbnd3YmhNcnVBbXVMaUpLVmc1dUhUWFhzMGVrU0ZDZ1VtWVVvY2hJZVcteFI?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article concerns the closure of a Japanese government-backed investment fund and its impact on Southeast Asian startups — no Singapore layoff or closure event with a named Singapore entity is described.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Meta Exe",
+      "llm_company": "Meta",
+      "source_link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQQ0diekFyb2NtR2cxZm41T2JwNEVJMEppbk5mN09yREt0RXY2RXZ1alBReWowVVFUXzA2dXVWRkFMZTB3LUNZZ3REc0owMXRIMXhpajJrTzVraDFGSFRCMlE0UzQzaTV6Ml9aTmIwT0poQlNHSWRaUWNPR1BhdnZZMUkzR2ViMGIwelNZckdCNUtOS0JvQjVyblJZR3A0cnM0MlhvbmtYMktLdEtjcElDcFdpblJKc1JrYzJDa3VSTE1hTDQ?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about a Meta executive leaving to join OpenAI, not a layoff or retrenchment event in Singapore.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Crypto Startup Pillow, Backed By Accel And Quona, To Discontinue All Services - Techcrunch",
+      "llm_company": "Pillow",
+      "source_link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE91cXRZN3pLekNqTEpYYnpPUHZrWF82UkhRcElfdEd1WUdCejJMWUxOTDJnbWo2V29MOFNIUXZPUlZza0JvSEhhaTE2VUc0ZE04RUFfcFZleU1jMWh4VDU0U2xvOA?oc=5",
       "verdict": "rejected",
       "confidence": "medium",
       "provider": "mimo",
-      "notes": "Article concerns CIMB's Malaysian Staff Separation (MSS) scheme outcome, a foreign operation with no clear Singapore nexus and no specific layoff event announced.",
+      "notes": "Article covers a crypto startup discontinuing all services, but no clear Singapore nexus is indicated (Pillow operates from Dubai/India) and no layoff event is reported.",
       "rejection_reason": "not-sg"
     },
     {
-      "original_company": "Epson's Tuas Plant Sells For S$43.08m, 22% Below Asking, As C&i Caveats Double To S$151.0m; Weekly Caveats 1–4 Dec 2026 | Propertyatlas",
-      "llm_company": "Epson",
-      "source_link": "https://propertyatlas.sg/news/epson-tuas-plant-tuas-link-4-s43-08m-weekly-caveats-1-4-dec-2026/",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Article is a weekly property caveats/transaction report about the sale of Epson's Tuas plant site, not a layoff or closure announcement. No job cuts reported.",
-      "rejection_reason": "not-sg"
-    },
-    {
-      "original_company": "晶苑中央厨房因欠薪违规遭调查 — News4me",
-      "llm_company": "Crystal Jade",
-      "source_link": "https://www.news4me.sg/zh/article/crystal-jade-central-kitchen-investigated-for-unpaid-salary-offences-51173b815803",
+      "original_company": "Seatrium To Keep Hiring Fresh Graduates After",
+      "llm_company": "Seatrium",
+      "source_link": "https://hrforwardasia.com/seatrium-to-keep-hiring-fresh-graduates-after-cutting-about-220-singapore-jobs/",
       "verdict": "rumored",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Follow-up coverage of the tracked Crystal Jade central kitchen unpaid salary investigation event, which implies job losses at the Singapore operation. Source not on the reputable-source list, so rumored."
+      "notes": "Follow-up coverage of the Seatrium event dated 2026-11-24, confirming about 220 Singapore jobs cut; no separate later round described. Source not on the reputable-source list, so rumored."
     },
     {
-      "original_company": "Crystal Jade Đong Cua Mot Nua Nha Hang Tai Singapore | Fnbinsider",
-      "llm_company": "Crystal Jade",
-      "source_link": "https://fnbinsider.com/article/crystal-jade-dong-mot-nua-nha-hang-singapore-bai-hoc-chuoi-fb-viet-nam",
+      "original_company": "Seatrium Akan Terus Ambil Lulusan Baru Susulan Langkah Pemberhentian Pekerja, Berita Ekonomi Kerja - Beritaharian.sg",
+      "llm_company": "Seatrium",
+      "source_link": "https://www.beritaharian.sg/ekonomi-kerja/seatrium-akan-terus-ambil-lulusan-baru-susulan-langkah-pemberhentian-pekerja",
       "verdict": "rumored",
       "confidence": "medium",
       "provider": "mimo",
-      "notes": "Article reports closure of half of a Crystal Jade restaurant in Singapore, which qualifies as a layoff event; treated as follow-up coverage of the existing event. Source not on the reputable-source list, so rumored."
+      "notes": "Follow-up coverage confirming Seatrium's retrenchment exercise while noting it will continue hiring new graduates; no specific headcount disclosed. Source not on the reputable-source list, so rumored."
     },
     {
-      "original_company": "Crystal Jade At Tampines 1 Closes - Mothership.sg - News From Singapore, Asia And Around The World",
-      "llm_company": "Crystal Jade",
-      "source_link": "https://mothership.sg/2026/12/crystal-jade-tampines-1-close/",
-      "verdict": "confirmed",
-      "confidence": "high",
+      "original_company": "Airasia Move Preps Job",
+      "llm_company": "Airasia Move",
+      "source_link": "https://finimize.com/content/airasia-move-preps-job-cuts-after-costs-outpaced-sales",
+      "verdict": "rumored",
+      "confidence": "low",
       "provider": "mimo",
-      "notes": "Closure of a specific named Crystal Jade outlet at Tampines 1 in Singapore, classified as a layoff event per closure rules. Headcount not disclosed."
+      "notes": "Headline indicates Airasia Move is preparing job cuts after costs outpaced sales; details are thin and no Singapore-specific figures or clear Singapore nexus are provided, so classified as rumored pending further reporting."
     },
     {
-      "original_company": "Popular To Return To Jurong Point On 18 December For A Limited Time | Lianhe Zaobao",
-      "llm_company": "Popular",
-      "source_link": "https://www.zaobao.com.sg/en/news/singapore/popular-return-jurong-point-18-december-limited-time",
+      "original_company": "Indus Battle Royale Developer Supergaming To Shut Down Its Indian Company",
+      "llm_company": "Supergaming",
+      "source_link": "https://www.sportstiger.com/esports/indus-battle-royale-developer-supergaming-to-shut-down-its-indian-company/",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Article is about a store returning to Jurong Point for a limited time, not a closure or layoff event.",
+      "notes": "Closure of Supergaming's Indian company has no Singapore nexus; the event is entirely foreign.",
       "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Tech Funding Plunges 95% To $26m In November | Singapore Business Review",
+      "llm_company": "Tech Funding Plunges 95% To $26m In November | Singapore Business Review",
+      "source_link": "https://sbr.com.sg/markets-investing/in-focus/tech-funding-plunges-95-26m-in-november",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about tech funding plunge statistics, not a layoff event; commentary/statistics article with no specific layoff.",
+      "rejection_reason": "statistics"
+    },
+    {
+      "original_company": "Singapore",
+      "llm_company": "Singapore",
+      "source_link": "https://recruitersinsider.com/singapore-retrenchments-q3-2026-labour-market-data-2027/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is a labour market statistics/overview piece on Singapore retrenchment figures, not a specific company layoff event.",
+      "rejection_reason": "statistics"
+    },
+    {
+      "original_company": "Singapore: 12% Of",
+      "llm_company": "N/A",
+      "source_link": "https://focus-50.com/en/news/singapore-mandatory-retrenchment-benefits-study",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "The article covers a study/statistics about retrenchment benefits paid by employers in Singapore — it is a labour market statistic, not a specific layoff event by a named company.",
+      "rejection_reason": "statistics"
+    },
+    {
+      "original_company": "Standard Chartered To",
+      "llm_company": "Standard Chartered",
+      "source_link": "https://www.xix.ai/ainews/standard-chartered-to-cut-nearly-8000-jobs-as-ai-replaces-lowvalue-roles.html",
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Reported plan to cut nearly 8,000 jobs globally as AI replaces low-value roles; Standard Chartered has Singapore operations, so there is a Singapore nexus, but the headcount is global and the cuts are framed as a future plan rather than already underway."
+    },
+    {
+      "original_company": "Bank Of Singapore To Expand Hiring In 2027, Targets Wealthy Taiwanese Clients Amid Ai Boom - The Economic Times",
+      "llm_company": "Bank of Singapore",
+      "source_link": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/bank-of-singapore-to-expand-hiring-in-2027-targets-wealthy-taiwanese-clients-amid-ai-boom/articleshow/136517908.cms",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Article is about Bank of Singapore expanding hiring in 2027, not cutting jobs.",
+      "rejection_reason": "job-posting"
+    },
+    {
+      "original_company": "Singapore's Homegrown Restaurant Chain Crystal Jade Shuts 11th Local Outlet This Year - Vnexpress",
+      "llm_company": "Crystal Jade",
+      "source_link": "https://e.vnexpress.net/news/business/companies/singapore-s-homegrown-restaurant-chain-crystal-jade-shuts-11th-local-outlet-this-year-5154908.html",
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Closure of an 11th Singapore outlet this year by Crystal Jade, treated as a confirmed layoff event per closure rules; headcount not disclosed. Follow-up coverage of the existing event. Source not on the reputable-source list, so rumored."
+    },
+    {
+      "original_company": "Singapore F&b Closures Near 3,000 As The Hainan Story Shuts | Capital Times",
+      "llm_company": "The Hainan Story",
+      "source_link": "https://capitaltimes.asia/life-arts/food-drink/hainan-story-closures-singapore-food-beverage-shutdowns/",
+      "verdict": "rumored",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Follow-up coverage of The Hainan Story (Hotel Boss) closure, a Singapore F&B outlet shutdown implying job losses; headcount not disclosed. Source not on the reputable-source list, so rumored."
     }
   ]
 }
