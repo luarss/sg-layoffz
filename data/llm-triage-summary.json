@@ -42,260 +42,207 @@
     }
   ],
   "timed_out": false,
-  "total": 25,
+  "total": 20,
   "confirmed": 4,
-  "rumored": 1,
-  "rejected": 20,
-  "needs_review": 0,
-  "remaining_queue": 0,
+  "rumored": 2,
+  "rejected": 12,
+  "needs_review": 2,
+  "remaining_queue": 2,
   "provider_errors": {
-    "deepseek: HTTP 402: Insufficient Balance": 25
+    "deepseek: HTTP 402: Insufficient Balance": 20
   },
   "rows": [
     {
-      "original_company": "The Visa Story Is Not About Layoffs But About Two Revolutions - Bizbeat",
-      "llm_company": "Visa",
-      "source_link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQR1FVVzRyeWV3cERSOGFSYUttVmlYQjlucjUwZjVTQjZtQnctOUkzc3AzbWhKQThzaTktS09GWmZUTjNiTm1hZ1ZnbFZBY2h6MEFvTEktRlNkUjJieE5YT1owOV9sejJVRFY5cmZvekZMY3ExOWlOTDhVYzI1RHBxeDFJZkZJQ0pReGdzQThxd0JzNUFNc0swMDZXOE92dU1GNF9SNUJoZkc1dzk0RGpkS2FBVG9mQ0U?oc=5",
+      "original_company": "Data Storytelling Platform Kontinentalist To Cease Operations By End-jan 2027, 17 Employees Laid Off - The Straits Times",
+      "llm_company": "Kontinentalist",
+      "source_link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPYllocktBZzVfNzdVa1Utei1SUEVaOWNzTVhET0RfQk5BOWRPajRrSnBZNHFGeGxHWklzWGQyTEhpb1BxLVVyZ3lZamFjcmZFalE4YUVBTDBrMmpXQzFSMWN6SmJpVjdXckNxQXpIajJjN2QxSjZqLV9paE83bHVsMzRyeGs4ME9SbWRXYTZJSmhxenRaNTUzcDlXQjRPTDdOZGxQSk1RUmFya210VXdKOF9NZVV5MVFlR050Mk1QbGMwSnEwOGdnMW1KSWtUUGNVMVlJ?oc=5",
+      "verdict": "confirmed",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Singapore data storytelling firm Kontinentalist announced ceasing operations by end-Jan 2027 with 17 employees laid off; Straits Times coverage of the already-tracked event."
+    },
+    {
+      "original_company": "Retrenchments Are Due To Restructuring, Not Ai: Jasmin Lau - Yahoo Finance",
+      "llm_company": "Retrenchments Are Due To Restructuring, Not Ai: Jasmin Lau - Yahoo Finance",
+      "source_link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONTE4VXpfV2tETVNtTU9xSHpOcTBvOXQxbjVwZ2R2UEJpS1lnVUZTdmJ3Q0hSYmVPOXMtZ19zZHh0LU5BX0x2Y0hTanlvaGN6bWZtTjdQSmJwa0t6VGgxNngzeUJHd0lYa1ZGbUNtejBtM3hnaEREYzNXVzNMMkh1MXNtajVpczd6UHBHUGZZN0Q?oc=5",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Commentary/analysis piece explicitly framed as not about layoffs; no layoff event described.",
+      "notes": "Commentary/opinion piece about the causes of retrenchments in general, attributed to a MOM official; no specific named company or layoff event.",
       "rejection_reason": "commentary"
     },
     {
-      "original_company": "Partners Group Said To",
-      "llm_company": "Partners Group",
-      "source_link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPMFEyWURfcWhQdWxZY0cxZ3g4ZnpIb29xMWFXZE9PbDhyX1lWWEdPendVNkVPX24ya2hWLXVIMlR4eXdlWkRRV1RpbEl5SklBd2xmUzV4NGE3Tm53YUtCVU9hMmgtV3JDcHFLWVdwMXprUFlCX2l0N2taWXRCVmxEbTRwMA?oc=5",
-      "verdict": "rumored",
-      "confidence": "low",
+      "original_company": "Ai Anxiety Moves From Layoff Worries To Existential Fears - Yahoo News",
+      "llm_company": "Ai Anxiety Moves From Layoff Worries To Existential Fears - Yahoo News",
+      "source_link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBkbDJ4eVhkd3pQUHVVX2x5ZnRkdEtyODhEdzNzNE5jb0VqV0xkQW1UUllaUmlJcWxrc2VqdkxYWHRkNHB2Q2s1bGJDR1NtZ2dBemhselJzenBoLUw3MVNnM3YtYlFmUUVvZWVHY09kWnZQMzJIUHY5eEoyYkQ?oc=5",
+      "verdict": "rejected",
+      "confidence": "high",
       "provider": "mimo",
-      "notes": "Headline indicates Partners Group is 'said to cut jobs', a reported/planned cut rather than confirmed. No Singapore-specific figure or detail is given, but the snippet is too thin to verify scope."
+      "notes": "Commentary/opinion piece about AI anxiety and layoff worries in general, with no specific named company or actual layoff event.",
+      "rejection_reason": "commentary"
     },
     {
-      "original_company": "Video Game Company Electronic Arts Set To",
-      "llm_company": "Electronic Arts",
-      "source_link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxONGNnWWZMSndlVXNDVmdranFlLVlnX25mMnFFcmotTS1sVDN0YjZCSE1TbUI4bjdaWHhmejBVUnc5VHVJbm5sc1ZHWW5TaE5KcmExR0dpT2c4QWhtaXFLX3dUUXRjRE9oVndmczV6SnNtcGhCUDdNY25fTGJlTWR5Znh4RFA5UUVXanpr?oc=5",
+      "original_company": "Lazada Layoffs Put Spotlight On Potential Ipo, Growing Competition In South-east Asia - The Straits Times",
+      "llm_company": "Lazada",
+      "source_link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbzY4b25DQ2VCdGttYVVqT0k0eDhrdExqWjFYVEdwc1lWUEpySVl6cEs1TkJXc1YxcjhxMlV2d2EzN3hRaEgyTEhNVkNCa0hiR1BmWGVwYUFDZEpPZHFMZlFLNWllSVFUZUF3cWRNMXRsOFlpcXdzSERyb0JTSU9TandVOF9pMjk4bVRwSFFvdzJYY291dHRWSWhFS090NU4tS2pSMmVVcC11YkJhUlc2bzZwd0FheHczRzZwaXlZY1BMWXdrMzFnczAyb09XMGJ3SUtIZVpubw?oc=5",
       "verdict": "confirmed",
-      "confidence": "low",
+      "confidence": "high",
       "provider": "mimo",
-      "notes": "Article title indicates EA is set to cut 400 jobs (scraped figure), but the snippet gives no Singapore-specific headcount and no explicit Singapore nexus detail in the extracted text."
+      "notes": "Follow-up Straits Times coverage of Lazada's early January 2024 layoffs; no separate headcount disclosed in this piece, treated as coverage of the existing event."
     },
     {
-      "original_company": "Rising Workload Driving Singaporeans Away - Human Resources Director",
+      "original_company": "Hiring Freeze Felt As Hk Banks Focus On Talent Development - Asian Banking And Finance",
       "llm_company": "N/A",
-      "source_link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUGtCNDctbThUdW94clNCb0FOeGdQUlNBbFZ0X21mb0hwcHFYMWFUVFRqT2E4Y2FrMW5fVmJfcGlpZ1c4WlF2OTVZb2w1djFhM2VrUGcyVlJlT2JTRjVUbGY2RnozVWxMYW5CSkdsSHlRMVIwYzBpendVZG1POG11MTBCTDRZRmhtZXBnQjZUVzd3dHJRakhlUFUxWmk2U25EZExSWXdwS2h1Z3lYMTRVdQ?oc=5",
+      "source_link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTWVXakxxci1qRW9xa2VaaF9NYjQ0R0hFTW5BeTNPMVNrUXVDXzMwbE5velFsR3FxTEkxZEhkT25ibUpIelhPbzlYZGZjZE9ZdGc5elR6SXA0ZnhrT0xWTjk5dy1fbHRVNnBnVVJlZV9obi1LOVU0ME92Q054NDlWNWExSU1rbVVoVzEyM0F0UmNfUkNZaGhoQnVUV3d6ZFNVbzNRY1RENnJBejd5QTdhdmZn?oc=5",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "This is a commentary/market overview piece about workload trends driving Singaporeans to leave jobs, not a layoff event at a named company.",
-      "rejection_reason": "commentary"
-    },
-    {
-      "original_company": "Fresh Grads May Earn More, But S'pore Has Fewer Entry-level Jobs In 2026: Report - Vulcan Post",
-      "llm_company": "Fresh Grads May Earn More, But S'pore Has Fewer Entry-level Jobs In 2026: Report - Vulcan Post",
-      "source_link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9WeWFicnVCVXp1TTlnb3VuRlVwM2YwWGZDeE9VbUYzX3IxNE1xLXlVVDZlVEVlNk5iaVNYTy1lS3FnMVJfSFBCUE15MW92Y1c0VF9NdnJyWGZnQ3VleWVHdVRfODdtZlc5amRmNjZJcWQ3RXVRbjE2WQ?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Article about graduate salaries and fewer entry-level jobs is a labour market report/statistics, not a layoff event by a specific company.",
-      "rejection_reason": "statistics"
-    },
-    {
-      "original_company": "Singapore Labour Market Adds 10,700 Jobs In Q2, Unemployment Stays At 2% - People Matters Global",
-      "llm_company": "Singapore Labour Market Adds 10,700 Jobs In Q2, Unemployment Stays At 2% - People Matters Global",
-      "source_link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbE9PNHkwNlhsUnp5ZFdjNVVTaDdlQy1wNVpZV1NiWktWMldmSVphczlTNXpMZHpBQXFSWDRmNThFVG10ZlQyVExsMDVBTjdxRUlNVnlCS2ZSbHdManZReUdpUTNVUUpHWVRGWVJDVkFSWWE4ZHdDd2lSdl91ZjVMWnVDdGNNbVRMa3o3TDhsV21VYVIzbndCWjdTMHcxNU5NdW4zdUpYSWMwbV8xY0g2aVpjcTVRMk01Wk9PRDFGblVFUndneHlKTDZFcHBURXdDRnlhaA?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "This is a labour market statistics article about overall employment and unemployment figures, not a layoff event at a specific company.",
-      "rejection_reason": "statistics"
-    },
-    {
-      "original_company": "Polygon",
-      "llm_company": "Polygon",
-      "source_link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPWHY0RHdpSTdadzlNS3JPSHR4d3N1b3lUc3kwYnIyS0E1MmhVTl9qZC14dzRaak9lUXVpR2hLYWM1NDRRYXhPUWp1MDhKeEdsLUVrR09DSUJWTXlfeTJSVVZSU1QtWll5aF9wRDV5Q0FuZ0psRXZuZHJYbTZfRlBsRXBIQjA?oc=5",
-      "verdict": "confirmed",
-      "confidence": "low",
-      "provider": "mimo",
-      "notes": "Article reports Polygon cutting jobs for the second time; however, snippet gives no headcount and no explicit Singapore nexus beyond the submission context."
-    },
-    {
-      "original_company": "Ubisoft To Close Trials Studio Redlynx, Downsize Ubisoft Singapore - Game Developer",
-      "llm_company": "Ubisoft Singapore",
-      "source_link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVjFGb3VvSFVCYW9kWk5PTWpNV1dzbDhPREJuLTZrLVdSdnhoeXEwem5oSUZRUlJwclQ1NnRidXZTVU1RazBoRFY0alJkU3huYUxjWnBaS04xRnJNVE51V0lxWFhGUjl0WTYtSlU5Mmh1dzg1bUVjRGhSdlo1ME9QNVRpVGRPaUZLVnFpT2ZELUdLdF9hQ2k2MnlHZ1Z4MHhweEo5dGswdw?oc=5",
-      "verdict": "confirmed",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Article reports closure of Redlynx and downsizing of Ubisoft Singapore, an announced restructuring affecting Singapore staff; headcount not disclosed."
-    },
-    {
-      "original_company": "Spotify To",
-      "llm_company": "Spotify",
-      "source_link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVGJuNFhyNml0ODA5R0FhdlFqYmJmNFJXMTlVY0VTTF9nMGFDVF9FaE5CUnZPT1d1UHdkU2VNejQwSVJ3dW14MlQ3NDkzRlRFQUh1YWpRZy1HNkhHX2VXRGkxaEJsWDVBUjM0alN6cWl6b2xBRFN2U3pOTmxCa0tSWFItS3VyZUgyZmhRTnhpOEJqNVUzRXUzYUdGcU51U2pPM0p1WjlHT3FIV09DREloaGZpcWZTUTl0RGpFejhzX3phdm9kWkFOQUNTay1nMEptOFdtYdIB2gFBVV95cUxQMmJFRlVaQW5iN2NNdk5GdXRiOW55aXJZMkFSSi0xR2VWd2Y4X09rSGxRZi1UZGV6MDZFRWF6TXNrc1M2a05VaDRQT2haUjVEX25iMkNLSWkwWFRPSFUzdnRqQ1FiZFVyMkl5YmlRa1hVWEdzRmJxR3VDejRuSXVmd3lDV2h0V3RPd3p5MDZGTFlBdnBGSmM0RUhTV2l0aFFoSXhWY2hWTlJvMnVXYmxtaGFCSFpxSlVJdVpOY0RJSTVmM1VRMmwtU0ZoLWZuVGZuYnJwUDFMYW5yUQ?oc=5",
-      "verdict": "confirmed",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "Follow-up coverage of Spotify's announced 400 global job cuts; no Singapore-specific headcount given, so the figure is recorded as global."
-    },
-    {
-      "original_company": "Layoff Tracker: From Amazon To Netflix, These Companies Are",
-      "llm_company": "Layoff Tracker: From Amazon To Netflix, These Companies Are",
-      "source_link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOcGJZZElYUlhudHF6UnBhaVFxSTREc1NVdm1uaUF6dUZGU1BNQ196VkZmdDFBaENabjRabmE5VzV2UlgwNzVHZVRmdkNTZ0RGMktacXNITlhreFYzTVQ2QW9ER0stXzB1TzJoMl9SZkNTS3hMUUFGQ2dvQXRlWHNoU2VkRGI5ZDNFWjhLbXdVTHhJZ2pnWkh0RWRWNGFnRTI2bjh1WUFEdnZ3XzJocHd4QnNNbHpfRWVMUHNNNlVTVmZUS0RkbEg1bDJWWVdNeFnSAdQBQVVfeXFMTW00YnBSdHFmRVVmWFRLN3RMTlkxY21kNHctS3A0dGNjaFc3Qy00WktJSlAzQjZnTld3bUx5RXZhMm1iMWVYeGdhSU93VXl4V2xKOG1od1R5RllsdGU3bHVVV3dhSFJ5R2stS2hRS2pjNXVLZGZXeDZTQm5BY3VHZ3ZHVG9LQXUtbU9iTlhSN2gzTGRFNUFFMWFWckx2WTdkZ3o4ZzNjOGp5OTkxbHNwcnRvYlgxaUF2TURlaXFYWW9TeWtSTjlQQW1rUjhUVHlvUWVLSEU?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Aggregator layoff tracker covering multiple companies (Amazon to Netflix) rather than a single specific named event; no Singapore-specific layoff event described.",
-      "rejection_reason": "aggregator"
-    },
-    {
-      "original_company": "Pfizer To Shut Two Manufacturing Plants In India - Yahoo Finance",
-      "llm_company": "Pfizer",
-      "source_link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQUWxhaTVhNmlZVk50bjU3Y1ppb1U4OF9VSVBDYUE2aDJpdUtrY2UwMWt4bTI1S2wyamZLLUF1N0JqZ2FmTlFSN3NoRFc1c0xuRWZiVU9EQzRYODI1bm8xb0lYV2NDbzlKZ1VfYjFBWnN2VU9UOUM0MURtWlNwT1FobEhWeWxKeUdFXzlGcGZtSkd3T0VnM3BlbTVNTF9wUTVDNEE?oc=5",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Pfizer is shutting manufacturing plants in India with no Singapore nexus.",
+      "notes": "Article is about hiring freezes and talent development at Hong Kong banks, not a layoff event; no Singapore nexus and no job cut figures.",
       "rejection_reason": "not-sg"
     },
     {
-      "original_company": "Sg Movers｜seatrium Ltd Falls 2.31% Amid Restructuring And Broker Target",
-      "llm_company": "Seatrium Ltd",
-      "source_link": "https://www.itiger.com/news/1133644210",
-      "verdict": "rejected",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "Article is a share-price/market commentary about Seatrium's stock falling amid restructuring and a broker target, not a report of a layoff event.",
-      "rejection_reason": "commentary"
-    },
-    {
-      "original_company": "Seatrium Layoffs And",
-      "llm_company": "Seatrium",
-      "source_link": "https://ailayoffs.org/companies/seatrium",
-      "verdict": "rejected",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "The source is an aggregator/listing page (ailayoffs.org) rather than a credible news report of a specific layoff event, with no details on headcount, dates, or announcement. Cannot be verified as a distinct confirmed event; if treated as coverage it would link to seatrium-2026-11.",
-      "rejection_reason": "aggregator"
-    },
-    {
-      "original_company": "Why More Chinese Firms Are Trimming Singapore Plans – But Staying Put | South China Morning Post",
-      "llm_company": "Chinese Firms in Singapore (general)",
-      "source_link": "https://www.scmp.com/week-asia/economics/article/3377769/why-more-chinese-firms-are-trimming-singapore-plans-staying-put",
+      "original_company": "Federal Agencies Can Only Hire One New Employee For Every 4 That Leave Under Trump's Latest Exe",
+      "llm_company": "Federal Agencies Can Only Hire One New Employee For Every 4 That Leave Under Trump's Latest Exe",
+      "source_link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPN05IR3RyN1dLcE9VQU1jcTB0VThBUVZ6WjRRS3FPSjBKYTRnMmJhNXZtLVBzYWJ0WEhFSUhhTlBaSnBHR2tWQmdQMDFYbWMzNUR0Y2c2NE5NeTgtdGozQlZjOEdEOTdWWHR5TWVxZXNUZmZFWE5zaWY2YnR6SzZ0anVaVlF4QzJIZlZ6bmZCM0Q1Sngz?oc=5",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Commentary/analysis piece about Chinese firms generally trimming Singapore expansion plans; no specific named company, no layoff event, and it is a market overview rather than a specific event.",
-      "rejection_reason": "commentary"
+      "notes": "About US federal hiring policy under Trump; no Singapore nexus or specific Singapore company.",
+      "rejection_reason": "not-sg"
     },
     {
-      "original_company": "Graduated, Sold Or Buried: The Fate Of 48 Southeast Asian Startups That Raised Seed In 2023 – Creationsforu",
-      "llm_company": "Various",
-      "source_link": "https://creationsforu.com/graduated-sold-or-buried-the-fate-of-48-southeast-asian-startups-that-raised-seed-in-2023/",
+      "original_company": "Sequoia Capital Southeast Asia Backs Cross-border Payments Startup Tazapay - Techcrunch",
+      "llm_company": "Tazapay",
+      "source_link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8xbnJ6bWd4UW9NTW5PUGQxSUkzMHR5WHA3SU9HWm04cHBXak1ZZmR3d0FoQzV3aEMtWUtLa0ZhSUpvUFQ5MDhhZ0VqRmdTbFZYejNUNg?oc=5",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "Aggregator article covering the fate of 48 Southeast Asian startups, not a single specific layoff event.",
-      "rejection_reason": "aggregator"
-    },
-    {
-      "original_company": "Ai Layoffs In Banking: Are Banks Replacing Workers With Ai?",
-      "llm_company": "Unknown",
-      "source_link": "https://ailayoffs.org/ai-layoffs-in-banking",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Commentary/analysis article about AI-driven layoffs in banking generally, with no specific named company or single layoff event.",
-      "rejection_reason": "commentary"
-    },
-    {
-      "original_company": "Hsbc Plans To Merge Singapore Banking Entities | Perspectify",
-      "llm_company": "HSBC",
-      "source_link": "https://www.perspectify.com/article/961985776/hsbc-plans-to-merge-singapore-banking-entities",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Article is about merging Singapore banking entities, not layoffs; no job cuts, retrenchments, or closures reported.",
-      "rejection_reason": "not-layoff"
-    },
-    {
-      "original_company": "Plants Closed, Plants For Sale: The 2026 Manufacturing Site Shake-up",
-      "llm_company": "Multiple companies",
-      "source_link": "https://www.biospectrumasia.com/analysis/29/28756/plants-closed-plants-for-sale-the-2026-manufacturing-site-shake-up.html",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Aggregator/analysis piece covering plant closures and sales across many unnamed manufacturing companies, with no single specific Singapore layoff event.",
-      "rejection_reason": "aggregator"
-    },
-    {
-      "original_company": "交流站：创业有志但欠薪不可容 | 联合早报",
-      "llm_company": "交流站：创业有志但欠薪不可容 | 联合早报",
-      "source_link": "https://www.zaobao.com.sg/forum/talk/story20261207-10118714",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Forum/commentary piece about startup wage arrears (欠薪), not a specific company layoff announcement.",
-      "rejection_reason": "commentary"
-    },
-    {
-      "original_company": "Singapore Investigates Restaurant Group Crystal Jade's Central Kitchen Operator Over Potential Salary Offenses - Vnexpress",
-      "llm_company": "Crystal Jade",
-      "source_link": "https://e.vnexpress.net/news/business/companies/singapore-investigates-restaurant-group-crystal-jade-s-central-kitchen-operator-over-potential-salary-offenses-5150910.html",
-      "verdict": "rejected",
-      "confidence": "medium",
-      "provider": "mimo",
-      "notes": "Article concerns a government investigation into salary offenses at a central kitchen operator, which is a legal/regulatory matter rather than a layoff event.",
-      "rejection_reason": "legal"
-    },
-    {
-      "original_company": "新加坡22个月近6000家餐饮倒闭",
-      "llm_company": "新加坡22个月近6000家餐饮倒闭",
-      "source_link": "https://sgnews.co/196423.html",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "This is an aggregate statistic about ~6,000 F&B business closures in Singapore over 22 months, not a layoff event at a specific named company.",
-      "rejection_reason": "statistics"
-    },
-    {
-      "original_company": "Aligos Therapeutics Announces Strategic Prioritization Of Its Clinical Hbv Portfolio Including Pevifoscorvir Sodium And Alg-170675 – Singapore Outlook",
-      "llm_company": "Aligos Therapeutics",
-      "source_link": "https://singaporeoutlook.com/aligos-therapeutics-announces-strategic-prioritization-of-its-clinical-hbv-portfolio-including-pevifoscorvir-sodium-and-alg-170675-65923/",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Article is about a strategic portfolio prioritization of clinical HBV assets, not a layoff or closure event; no job cuts mentioned.",
-      "rejection_reason": "commentary"
-    },
-    {
-      "original_company": "Hyphens Pharma Talent Strategy: Hiring And Growth In",
-      "llm_company": "Hyphens Pharma",
-      "source_link": "https://www.mokahr.io/blog/talent-culture-strategy-at-hyphens-pharma/",
-      "verdict": "rejected",
-      "confidence": "high",
-      "provider": "mimo",
-      "notes": "Article is about talent strategy, hiring, and growth at Hyphens Pharma, which is a hiring/talent announcement rather than a layoff event.",
+      "notes": "Article is a funding announcement for startup Tazapay, not a layoff or closure event.",
       "rejection_reason": "job-posting"
     },
     {
-      "original_company": "Hyphens Pharma International (sgx:1j5) Company Profile And Description",
-      "llm_company": "Hyphens Pharma International",
-      "source_link": "https://stockanalysis.com/quote/sgxc/1J5/company/",
+      "original_company": "Crypto Giant Binance Shuts Down Singapore Trading Platform - Forbes",
+      "llm_company": "Binance",
+      "source_link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQUVhfM1phOWRzZzFTc2NINUdQSTRNcHV2XzgxZ1pNQlNCd1A5dE5SZnNfcGxlVjFXbHVTdmVNRkRfSV8xUGVjMHRHUU5HWm5KNmNDazBVbVpvYTl3b0ZTbFBrcmlwSWw0dEdHQ1FpSER4YjhXekFwbzgzMG9WTzNxbnBEelkxQ3lJRDB5UVd6TnNTelU5Y004VlFyUVVsalJjeE9rYVdPT015LXg0LU4zWA?oc=5",
+      "verdict": "confirmed",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Binance announced the shutdown of its Singapore trading platform, a closure event implying local job losses with a clear Singapore nexus. Headcount not disclosed in the snippet."
+    },
+    {
+      "original_company": "Kontinentalist To Cease Operations Amid Ai Pressure, 17 Employees Laid Off | The Straits Times",
+      "llm_company": "Kontinentalist",
+      "source_link": "https://www.straitstimes.com/business/data-storytelling-platform-kontinentalist-to-cease-operations-by-end-jan-2027-17-employees-laid-off",
+      "verdict": "confirmed",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Follow-up Straits Times coverage of Kontinentalist ceasing operations with 17 employees laid off; Singapore-based data storytelling firm, confirmed closure/layoff event."
+    },
+    {
+      "original_company": "Singapore's Kontinentalist Shuts Down, Citing Ai Pressure; All 17 Staff Laid Off | Startup1000",
+      "llm_company": "Kontinentalist",
+      "source_link": "https://www.startup1000.com/news/singapore-s-kontinentalist-shuts-down-citing-ai-pressure-all-17-staff-laid-off",
+      "verdict": "rumored",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Singapore data storytelling startup Kontinentalist shut down and laid off all 17 staff, confirmed as a full closure of a named Singapore company. Article is follow-up coverage dated a day after the tracked event. Source not on the reputable-source list, so rumored."
+    },
+    {
+      "original_company": "Dedoco Revenue 2023: $4.9m Est., $9.4m Raised",
+      "llm_company": "Dedoco",
+      "source_link": "https://getlatka.com/companies/dedoco",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "This is a stock/company profile page, not a layoff report; no job cuts or closure are mentioned.",
+      "notes": "Article is a company revenue/funding profile from Latka with no mention of layoffs, retrenchments, or job cuts in Singapore.",
       "rejection_reason": "commentary"
     },
     {
-      "original_company": "[2026] Sghc 255",
-      "llm_company": "[2026] Sghc 255",
-      "source_link": "https://www.elitigation.sg/gd/s/2026_SGHC_255",
+      "original_company": "Gunvor Group Changes Name To Centalion Group, Moves Headquarters To Singapore | Mining Connection — The Link For All Your Mining Resources",
+      "llm_company": "Gunvor Group / Centalion Group",
+      "source_link": "https://miningconnection.com/gos/news/article/gunvor_group_changes_name_to_centalion_group_moves_headquarters_to_singapor",
       "verdict": "rejected",
       "confidence": "high",
       "provider": "mimo",
-      "notes": "This is a Singapore High Court judgment from the legal repository elitiGation, not a news report of a layoff event. Legal cases and court rulings are explicitly excluded.",
-      "rejection_reason": "legal"
+      "notes": "Article covers a company renaming and relocation of headquarters to Singapore; no layoff, retrenchment, or job-cut event is mentioned.",
+      "rejection_reason": "not-sg"
+    },
+    {
+      "original_company": "Orkt: The Veve Pivot Versus A Fading Core - Orkt Analysis - Everyticker",
+      "llm_company": "Orkt",
+      "source_link": "https://everyticker.com/quote/ORKT/analysis/orkt-the-veve-pivot-versus-a-fading-core-55535",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is an equity/stock analysis opinion piece about a company's business pivot, not a report of a specific layoff event. No layoff announcement, no Singapore nexus, and it fits the commentary rejection category.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Uob Headcount, Turnover And Talent Flows · Workforce.ai",
+      "llm_company": "UOB",
+      "source_link": "https://workforce.ai/company/uob",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is a workforce analytics/HR data profile page about UOB headcount and talent flows, not a report of any layoff event.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "From 4,000 To 400,000: What The World's Biggest Banks Have Actually Said About Ai And Jobs · Fintechbyai",
+      "llm_company": "Fintechbyai",
+      "source_link": "https://fintechbyai.com/blog/ai-jobs-banking-2026/",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "This is a commentary/analysis roundup about what multiple banks have said regarding AI and jobs, not a specific layoff event.",
+      "rejection_reason": "aggregator"
+    },
+    {
+      "original_company": "Manufacturing Outlook: Rising Costs, Unfilled Jobs Stalling Sector's Hiring And Investment, Says Smf - Cna",
+      "llm_company": "Singapore Manufacturers' Federation",
+      "source_link": "https://www.channelnewsasia.com/watch/manufacturing-outlook-rising-costs-unfilled-jobs-stalling-sectors-hiring-and-investment-says-smf-6715456",
+      "verdict": "rejected",
+      "confidence": "high",
+      "provider": "mimo",
+      "notes": "Commentary/report on manufacturing hiring and investment outlook from SMF, not a specific layoff event at a named company.",
+      "rejection_reason": "commentary"
+    },
+    {
+      "original_company": "Good Meat's Singapore Cultivated Meat Assets Up For Auction",
+      "llm_company": "GOOD Meat",
+      "source_link": "https://www.greenqueen.com.hk/good-meat-eat-just-singapore-cultivated-chicken-facility-auction-sale/",
+      "verdict": "rumored",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "GOOD Meat's Singapore cultivated chicken facility assets are being put up for auction, a closure/disposal of Singapore operations implying job losses; headcount not disclosed. Source not on the reputable-source list, so rumored."
+    },
+    {
+      "original_company": "生育率下滑 多家新加坡老牌母婴零售品牌今年纷关店？ | 联合早报",
+      "llm_company": "生育率下滑 多家新加坡老牌母婴零售品牌今年纷关店？ | 联合早报",
+      "source_link": "https://www.zaobao.com.sg/finance/singapore/story20261216-10137492",
+      "verdict": "rejected",
+      "confidence": "medium",
+      "provider": "mimo",
+      "notes": "Aggregator-style commentary covering multiple unnamed/legacy maternity and baby retail brands closing in Singapore; no single specific named company event is identifiable from the headline.",
+      "rejection_reason": "aggregator"
+    },
+    {
+      "original_company": "Is Falling Fertility Rates Behind Wave Of Some Local Baby-goods Store Closures This Year? | Lianhe Zaobao",
+      "llm_company": "Unnamed local baby-goods stores",
+      "source_link": "https://www.zaobao.com.sg/en/finance/singapore/falling-fertility-rates-behind-wave-some-local-baby-goods-store-closures-year",
+      "verdict": "needs_review",
+      "confidence": "low",
+      "provider": "mimo",
+      "notes": "Article appears to be commentary/analysis on falling fertility rates and a wave of baby-goods store closures, with no specific named company or headcount extractable from the snippet."
+    },
+    {
+      "original_company": "What Happens When A Department Store Leaves? Here's Tampines Mall's Answer - Inside Retail Asia",
+      "llm_company": "Tampines Mall",
+      "source_link": "https://insideretail.asia/2026/12/16/what-happens-when-a-department-store-leaves-heres-tampines-malls-answer/",
+      "verdict": "needs_review",
+      "confidence": "low",
+      "provider": "mimo",
+      "notes": "Article about a department store leaving Tampines Mall could imply job losses at the outlet, but the snippet provides no named departing retailer, closure date, or headcount; insufficient detail to classify as a confirmed closure/layoff."
     }
   ]
 }
