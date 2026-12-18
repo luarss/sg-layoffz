@@ -73,4 +73,9 @@ describe('compactSourceUrl preserves the dedup key', () => {
     const changed = sourceLinksIn(filename).filter((url) => normalizeUrl(compactSourceUrl(url)) !== normalizeUrl(url));
     expect(changed).toEqual([]);
   });
+
+  it.each(files)('every source_link in %s is already compact', (filename) => {
+    const loose = sourceLinksIn(filename).filter((url) => compactSourceUrl(url) !== url);
+    expect(loose).toEqual([]);
+  });
 });
