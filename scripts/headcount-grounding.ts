@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Papa from 'papaparse';
 import { LayoffEntry, ReviewEntry } from '../src/lib/types';
-import { normalizeUrl } from './url-normalize';
+import { compactSourceUrl, normalizeUrl } from './url-normalize';
 
 export type SourceQuotes = Map<string, string[]>;
 
@@ -68,7 +68,7 @@ export interface SourceQuote {
 function quoteFor(entry: ReviewEntry): SourceQuote | null {
   const quote = (entry.source_text ?? '').replace(/\s+/g, ' ').trim();
   if (!entry.source_link || numbersIn(quote).length === 0) return null;
-  return { source_link: entry.source_link, quote };
+  return { source_link: compactSourceUrl(entry.source_link), quote };
 }
 
 export function newSourceQuotes(entries: ReviewEntry[], existing: SourceQuotes): SourceQuote[] {

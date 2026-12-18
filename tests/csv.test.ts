@@ -2,7 +2,7 @@ import { describe, it, expect, afterEach } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { readCsv, readCsvRaw } from '../src/lib/csv';
+import { appendCsv, readCsv, readCsvRaw, writeCsv, writeCsvRaw } from '../src/lib/csv';
 import { CSV_HEADERS } from '../src/lib/types';
 
 // readCsv resolves paths against process.cwd()/data, so exercise it from a temp cwd.
@@ -46,5 +46,30 @@ describe('readCsv — string columns stay strings', () => {
     const [row] = readCsvRaw('raw.csv');
     expect(typeof row.company).toBe('string');
     expect(row.jobs_cut_sg).toBe(120);
+  });
+});
+
+describe('CSV writers compact source_link', () => {
+  const tracked = 'https://news.google.com/rss/articles/CBMiAbC?oc=5&hl=en-US&gl=US&ceid=US:en';
+  const compact = 'https://news.google.com/rss/articles/CBMiAbC';
+
+  it('appendCsv strips tracking params from source_link only', () => {
+    withCsvFixture('a.csv', '');
+    appendCsv('a.csv', [{ company: 'Acme', source_link: tracked, notes: tracked }]);
+    const [row] = readCsv('a.csv');
+    expect(row.source_link).toBe(compact);
+    expect(row.notes).toBe(tracked);
+  });
+
+  it('writeCsv strips tracking params from source_link', () => {
+    withCsvFixture('w.csv', '');
+    writeCsv('w.csv', [{ company: 'Acme', source_link: tracked }]);
+    expect(readCsv('w.csv')[0].source_link).toBe(compact);
+  });
+
+  it('writeCsvRaw strips tracking params from source_link', () => {
+    withCsvFixture('r.csv', '');
+    writeCsvRaw('r.csv', [{ company: 'Acme', source_link: tracked }]);
+    expect(readCsvRaw('r.csv')[0].source_link).toBe(compact);
   });
 });
