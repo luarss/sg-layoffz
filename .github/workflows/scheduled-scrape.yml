@@ -74,6 +74,14 @@ jobs:
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
         run: npx tsx scripts/llm-triage.ts
 
+      - name: Upload triage summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: llm-triage-summary
+          path: data/llm-triage-summary.json
+          if-no-files-found: warn
+
       - name: Dedup layoffs.csv
         id: dedup
         if: steps.llm_triage.outcome == 'success'
@@ -124,7 +132,6 @@ jobs:
             data/layoffs.csv
             data/rejected.csv
             data/exa-budget.json
-            data/llm-triage-summary.json
             data/source-quotes.csv
           commit_message: "review: classify scrape/daily candidates — ${{ steps.triage_result.outputs.confirmed || 0 }} confirmed, ${{ steps.triage_result.outputs.rumored || 0 }} rumored, ${{ steps.triage_result.outputs.rejected || 0 }} rejected (${{ steps.count.outputs.date }})"
 
