@@ -86,8 +86,10 @@ ones — never row numbers, so reordering or Wayback-archiving a link is not "ne
 ### 4. Repair corruption directly
 
 For a glued row, split it back into its constituent rows. Recover the lost row's fields
-from `data/llm-triage-summary.json` (search the company name) — it holds the verdict,
-source, and notes the triage produced. If a field like the announcement date isn't
+from the run's triage summary (search the company name) — it holds the verdict,
+source, and notes the triage produced. It is no longer committed: fetch it with
+`gh run download <run-id> -n llm-triage-summary`, use a local `data/llm-triage-summary.json`
+if you ran triage yourself, or recover pre-2026-12-18 copies from git history. If a field like the announcement date isn't
 recorded there, verify it (e.g. a quick web search for the real closure/announcement
 date) rather than fabricating one; `validate` requires `YYYY-MM-DD`. Prefer the most
 reputable source URL available over a low-quality scraped mirror.
