@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import Papa from 'papaparse';
 import { LayoffEntry, CSV_HEADERS } from './types';
+import { compactSourceUrl } from '../../scripts/url-normalize';
 
 function csvPath(filename: string): string {
   return `${process.cwd()}/data/${filename}`;
@@ -68,8 +69,13 @@ export function ensureTrailingNewline(filePath: string): void {
 
 export type CsvEntry = { [K in keyof LayoffEntry]?: unknown };
 
+function cellValue(column: string, value: unknown): unknown {
+  if (column === 'source_link' && typeof value === 'string') return compactSourceUrl(value);
+  return value ?? '';
+}
+
 function toCsvRows(entries: CsvEntry[]): unknown[][] {
-  return entries.map((e) => CSV_HEADERS.map((h) => e[h] ?? ''));
+  return entries.map((e) => CSV_HEADERS.map((h) => cellValue(h, e[h])));
 }
 
 function isMissingOrBlank(filePath: string): boolean {
@@ -143,7 +149,7 @@ export function writeCsvRaw(filename: string, rows: CsvRow[], fields?: string[])
     Papa.unparse(
       {
         fields: cols,
-        data: rows.map((r) => cols.map((c) => r[c] ?? '')),
+        data: rows.map((r) => cols.map((c) => cellValue(c, r[c]))),
       },
       { newline: '\n' }
     )

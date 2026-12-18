@@ -25,3 +25,39 @@ export function normalizeUrl(url: string): string {
   u = u.replace(/\/{2,}/g, '/').replace(/\/+$/, '');
   return u;
 }
+
+const GOOGLE_NEWS_TRACKING_PARAMS = new Set(['oc', 'hl', 'gl', 'ceid']);
+const UNIVERSAL_TRACKING_PARAMS = new Set(['fbclid', 'gclid']);
+
+function hostOf(url: string): string {
+  const match = url.match(/^[a-z][a-z0-9+.-]*:\/\/([^/?#]+)/i);
+  return match ? match[1].toLowerCase() : '';
+}
+
+function isTrackingParam(name: string, host: string): boolean {
+  const key = name.toLowerCase();
+  if (key.startsWith('utm_') || UNIVERSAL_TRACKING_PARAMS.has(key)) return true;
+  return host === 'news.google.com' && GOOGLE_NEWS_TRACKING_PARAMS.has(key);
+}
+
+function paramName(pair: string): string {
+  const separator = pair.indexOf('=');
+  return separator === -1 ? pair : pair.slice(0, separator);
+}
+
+export function compactSourceUrl(url: string): string {
+  if (!url) return url;
+  const host = hostOf(url);
+  if (!host || host === 'web.archive.org') return url;
+  const fragmentStart = url.indexOf('#');
+  const fragment = fragmentStart === -1 ? '' : url.slice(fragmentStart);
+  const beforeFragment = fragmentStart === -1 ? url : url.slice(0, fragmentStart);
+  const queryStart = beforeFragment.indexOf('?');
+  if (queryStart === -1) return url;
+  const base = beforeFragment.slice(0, queryStart);
+  const kept = beforeFragment
+    .slice(queryStart + 1)
+    .split('&')
+    .filter((pair) => pair !== '' && !isTrackingParam(paramName(pair), host));
+  return kept.length > 0 ? `${base}?${kept.join('&')}${fragment}` : `${base}${fragment}`;
+}
