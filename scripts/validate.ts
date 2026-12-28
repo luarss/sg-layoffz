@@ -51,7 +51,8 @@ export type IntegrityWarningType =
   | 'name-split'
   | 'headline-company'
   | 'coverage-gap'
-  | 'ungrounded-headcount';
+  | 'ungrounded-headcount'
+  | 'uncached-headcount';
 
 export interface IntegrityWarning {
   type: IntegrityWarningType;
@@ -63,7 +64,11 @@ export interface IntegrityWarning {
 
 // Integrity finding types that are promoted to hard errors (block `npm run validate`
 // with exit 1) rather than staying advisory.
-const HARD_INTEGRITY_ERROR_TYPES = new Set<IntegrityWarningType>(['same-day-same-event', 'headline-company']);
+const HARD_INTEGRITY_ERROR_TYPES = new Set<IntegrityWarningType>([
+  'same-day-same-event',
+  'headline-company',
+  'ungrounded-headcount',
+]);
 
 const BASELINE_EXEMPT_TYPES = new Set<IntegrityWarningType>(['coverage-gap']);
 
@@ -74,6 +79,7 @@ const PER_ROW_ADVISORY_TYPES = new Set<IntegrityWarningType>([
   'vague-company',
   'cross-file-contradiction',
   'ungrounded-headcount',
+  'uncached-headcount',
 ]);
 
 const NUMERIC_COLUMNS = {
@@ -740,6 +746,19 @@ export function findUngroundedHeadcounts(entries: LayoffEntry[], quotes: SourceQ
     );
 }
 
+export function findUncachedHeadcounts(entries: LayoffEntry[], quotes: SourceQuotes): IntegrityWarning[] {
+  return indexEntries(entries)
+    .filter(({ entry }) => hasConfirmedHeadcount(entry))
+    .filter(({ entry }) => sourceTextFor(entry, quotes).length === 0)
+    .map((item) =>
+      rowWarning(
+        'uncached-headcount',
+        item,
+        `Confirmed headcount with no cached source text: "${item.entry.company}" jobs_cut_sg=${item.entry.jobs_cut_sg} has no quote for ${item.entry.source_link}`
+      )
+    );
+}
+
 export function analyzeDataset(
   entries: LayoffEntry[],
   rejected: LayoffEntry[] | null,
@@ -751,6 +770,7 @@ export function analyzeDataset(
   const findings = checkIntegrity(entries, distinctPairs, allowedNeighbours);
   if (rejected) findings.push(...checkCrossFileContradictions(entries, rejected));
   findings.push(...findUngroundedHeadcounts(entries, quotes));
+  findings.push(...findUncachedHeadcounts(entries, quotes));
   return {
     errors,
     hardIntegrityErrors: findings.filter((w) => HARD_INTEGRITY_ERROR_TYPES.has(w.type)),

@@ -40,6 +40,40 @@ export function numbersIn(text: string): number[] {
   return matches.map((match) => Number(match.replace(/,/g, '')));
 }
 
+const NUMBER_WORDS: Record<string, number> = {
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  thirteen: 13,
+  fourteen: 14,
+  fifteen: 15,
+  sixteen: 16,
+  seventeen: 17,
+  eighteen: 18,
+  nineteen: 19,
+  twenty: 20,
+  thirty: 30,
+  forty: 40,
+  fifty: 50,
+  sixty: 60,
+  seventy: 70,
+  eighty: 80,
+  ninety: 90,
+};
+
+export function numberWordsIn(text: string): number[] {
+  const words = text.toLowerCase().match(/[a-z]+/g) ?? [];
+  return words.filter((word) => word in NUMBER_WORDS).map((word) => NUMBER_WORDS[word]);
+}
+
 export function sourceTextFor(entry: LayoffEntry, quotes: SourceQuotes): string[] {
   return quotes.get(normalizeUrl(String(entry.source_link ?? ''))) ?? [];
 }
@@ -49,7 +83,7 @@ export function hasConfirmedHeadcount(entry: LayoffEntry): boolean {
 }
 
 export function isHeadcountGrounded(headcount: number, texts: string[]): boolean {
-  return texts.some((text) => numbersIn(text).includes(headcount));
+  return texts.some((text) => numbersIn(text).includes(headcount) || numberWordsIn(text).includes(headcount));
 }
 
 export function groundingCoverage(entries: LayoffEntry[], quotes: SourceQuotes): GroundingCoverage {

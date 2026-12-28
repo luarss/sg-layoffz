@@ -54,7 +54,7 @@ describe('screenTriageBatch', () => {
   });
 
   it('holds back a confirmed row from an unrecognised source and keeps the rest', () => {
-    const digg = entry({ date_reported: '2026-10-13', source_link: 'https://digg.com/tech/9hp52169' });
+    const digg = entry({ date_reported: '2026-10-13', jobs_cut_sg: null, source_link: 'https://digg.com/tech/9hp52169' });
     const asiaone = entry({
       date_reported: '2026-10-01',
       source_link: 'https://www.asiaone.com/singapore/muslim-pro-owner-bitsmedia-lays-off-21-staff-retrenchment',
@@ -71,6 +71,22 @@ describe('screenTriageBatch', () => {
     expect(screened.heldBack[0].warnings.map((w) => w.type)).toEqual(['unarchived-confirmed']);
   });
 
+  it('holds back a confirmed headcount that has no cached source text', () => {
+    const uncached = entry({
+      company: 'Acme',
+      event_id: 'acme-2026-09',
+      jobs_cut_sg: 10,
+      source_link: 'https://www.straitstimes.com/business/acme-cuts-10-staff-with-no-cached-quote',
+      notes: 'Acme cut 10 staff.',
+    });
+    const candidates: TriageCandidate[] = [{ target: 'layoffs', row: uncached }];
+
+    const screened = screenTriageBatch([entry()], [], candidates, realAnalyzer);
+
+    expect(screened.accepted).toEqual([]);
+    expect(screened.heldBack[0].warnings.map((w) => w.type)).toEqual(['uncached-headcount']);
+  });
+
   it('holds back a rejected row that contradicts a kept layoffs row', () => {
     const kept = entry();
     const rejectedCopy = entry({ notes: '[LLM rejected: not-sg] not a Singapore layoff' });
@@ -84,7 +100,7 @@ describe('screenTriageBatch', () => {
 
   it('ignores warnings that already exist before the batch', () => {
     const preexisting = entry({ source_link: 'https://digg.com/tech/old' });
-    const fresh = entry({ company: 'Acme', event_id: 'acme-2026-09', notes: 'Acme cut 10 staff.' });
+    const fresh = entry({ company: 'Acme', event_id: 'acme-2026-09', jobs_cut_sg: null, notes: 'Acme cut staff.' });
     const candidates: TriageCandidate[] = [{ target: 'layoffs', row: fresh }];
 
     const screened = screenTriageBatch([preexisting], [], candidates, realAnalyzer);

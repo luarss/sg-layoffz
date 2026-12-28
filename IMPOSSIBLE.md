@@ -18,4 +18,6 @@ Checks from an ambitious run that could not pass honestly. Each entry records wh
 **To unblock the full check:**
 1. Fill `data/source-quotes.csv` with verbatim quotes. The `jobs_cut_sg` backfill in #30 is the natural producer.
 2. ~~Have the scrape/triage path write the snippet for every accepted row with a headcount into the cache, and add the file to the Scheduled Scrape auto-commit `file_pattern`.~~ Done 2026-12-07: `ingestCandidates` caches each new candidate's verbatim headline + snippet when it contains a number. layoffsg.com candidates are excluded because their text is a third-party summary.
-3. Once coverage is near 100%, promote `ungrounded-headcount` to a hard error. Also add a "confirmed headcount with no cached text" warning for new rows only, so the baseline gate stops new ungrounded rows from landing.
+3. ~~Once coverage is near 100%, promote `ungrounded-headcount` to a hard error. Also add a "confirmed headcount with no cached text" warning for new rows only, so the baseline gate stops new ungrounded rows from landing.~~ Done 2026-12-28 (issue #54): coverage is 132 of 132. `ungrounded-headcount` is a hard error. `uncached-headcount` warns when a confirmed row has a Singapore headcount and no cached quote; the triage guard holds such a candidate back and `--baseline` blocks it. Grounding also accepts a count that the source spells as a word (two to twenty, and the tens).
+
+**Status: resolved.** The check now runs as first asked.

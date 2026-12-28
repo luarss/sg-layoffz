@@ -6,7 +6,7 @@ import {
   parseSourceQuotes,
   readSourceQuotes,
 } from '../scripts/headcount-grounding';
-import { analyzeDataset, findUngroundedHeadcounts, newWarnings, warningFingerprint } from '../scripts/validate';
+import { analyzeDataset, findUncachedHeadcounts, findUngroundedHeadcounts, warningFingerprint } from '../scripts/validate';
 import { readCsv } from '../src/lib/csv';
 import { LayoffEntry } from '../src/lib/types';
 
@@ -44,6 +44,12 @@ describe('isHeadcountGrounded', () => {
     expect(isHeadcountGrounded(93, ['Mediacorp is cutting 93 jobs'])).toBe(true);
     expect(isHeadcountGrounded(9, ['Mediacorp is cutting 93 jobs'])).toBe(false);
     expect(isHeadcountGrounded(4000, ['nothing here', 'shed 4,000 roles'])).toBe(true);
+  });
+
+  it('accepts a headcount that the source spells as a word', () => {
+    expect(isHeadcountGrounded(8, ['eight staff were affected'])).toBe(true);
+    expect(isHeadcountGrounded(3, ['let go of three Singapore department heads'])).toBe(true);
+    expect(isHeadcountGrounded(1, ['one of the affected staff'])).toBe(false);
   });
 });
 
@@ -87,18 +93,37 @@ describe('findUngroundedHeadcounts', () => {
   });
 });
 
+describe('findUncachedHeadcounts', () => {
+  const quotes = parseSourceQuotes(QUOTES_CSV);
+
+  it('warns when a confirmed headcount has no cached source text', () => {
+    const warnings = findUncachedHeadcounts([entry({ source_link: 'https://www.example.com/other' })], quotes);
+    expect(warnings.map((w) => w.type)).toEqual(['uncached-headcount']);
+  });
+
+  it('stays silent for cached rows, rumored rows and rows with no headcount', () => {
+    const rows = [
+      entry(),
+      entry({ status: 'rumored', source_link: 'https://www.example.com/other' }),
+      entry({ jobs_cut_sg: null, source_link: 'https://www.example.com/other' }),
+    ];
+    expect(findUncachedHeadcounts(rows, quotes)).toEqual([]);
+  });
+});
+
 describe('grounding against the baseline', () => {
   it('finds every committed confirmed headcount grounded in the committed quote cache', () => {
     const analysis = analyzeDataset(readCsv('layoffs.csv'), null, new Set(), new Set(), readSourceQuotes());
-    expect(analysis.warnings.filter((w) => w.type === 'ungrounded-headcount')).toEqual([]);
+    expect(analysis.hardIntegrityErrors.filter((w) => w.type === 'ungrounded-headcount')).toEqual([]);
+    expect(analysis.warnings.filter((w) => w.type === 'uncached-headcount')).toEqual([]);
+    expect(analysis.grounding.withSourceText).toBe(analysis.grounding.confirmedHeadcounts);
     expect(analysis.grounding.confirmedHeadcounts).toBeGreaterThan(0);
   });
 
-  it('treats a newly added quote that contradicts its row as a new warning', () => {
+  it('treats a quote that contradicts its row as a hard error', () => {
     const rows = [entry({ jobs_cut_sg: 930 })];
-    const before = analyzeDataset(rows, null, new Set(), new Set(), new Map()).warnings;
-    const after = analyzeDataset(rows, null, new Set(), new Set(), parseSourceQuotes(QUOTES_CSV)).warnings;
-    expect(newWarnings(after, before).map(warningFingerprint)).toEqual([
+    const analysis = analyzeDataset(rows, null, new Set(), new Set(), parseSourceQuotes(QUOTES_CSV));
+    expect(analysis.hardIntegrityErrors.map(warningFingerprint)).toEqual([
       'ungrounded-headcount :: straitstimes.com/singapore/mediacorp-cuts-93-jobs',
     ]);
   });
